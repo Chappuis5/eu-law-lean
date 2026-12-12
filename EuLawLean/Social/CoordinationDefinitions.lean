@@ -75,12 +75,11 @@ purposes of Title III, Chapter 1" follow that version (`SicknessBenefits.chapter
 
 Points (d), (g), (h), (j), (k), (m), (n), (na), (o) and (p) refer to national law, to the Geneva
 and New York Conventions or name bodies: they are inputs or names. Point (x) (pre-retirement and
-early old-age benefits) is modelled with Art. 66 in the pull request on the general principles
-of the Regulation (`Social/CoordinationPrinciples`), not here. The content of Annex I (advances of
-maintenance payments and special childbirth and adoption allowances, Art. 1(z)) is an input. What
-national legislation treats as an activity, a period, a member of the family or a benefit is an
-input throughout. Art. 9 (declarations by the Member States) is modelled in
-`Social/CoordinationPrinciples`.
+early old-age benefits) is modelled with Art. 66 in `EuLawLean/Social/CoordinationPrinciples.lean`,
+not here. The content of Annex I (advances of maintenance payments and special childbirth and
+adoption allowances, Art. 1(z)) is an input. What national legislation treats as an activity, a
+period, a member of the family or a benefit is an input throughout. Art. 9 (declarations by the
+Member States) is modelled in `EuLawLean/Social/CoordinationPrinciples.lean`.
 -/
 
 namespace EuLaw.Social.CoordinationDefinitions
