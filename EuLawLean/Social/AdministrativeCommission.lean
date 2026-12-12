@@ -1,5 +1,6 @@
 import EuLawLean.Social.SocialSecurity
 import EuLawLean.Social.ELA
+import EuLawLean.Social.CoordinationPrinciples
 import EuLawLean.Institutions.Population2026
 import EuLawLean.Institutions.Comitology
 import EuLawLean.Institutions.OfficialJournal
@@ -124,8 +125,10 @@ the decisions and recommendations of the Administrative Commission; the particip
 Iceland, Liechtenstein, Norway and Switzerland, which are not "Member States" in the text and
 whose adaptations under the EEA Agreement and the Agreement with Switzerland are not in the
 consolidated text (`seat` returns `none` for them for that reason only); the content of the
-implementing acts under Art. 88b; Art. 87b (transitional provisions), which another module
-covers; whether Regulation (EC) No 859/2003, Regulation (EEC) No 1661/85 or the agreements of
+implementing acts under Art. 88b; Art. 87b (transitional provisions, in
+`EuLaw.Social.CoordinationPrinciples`), which decides which date counts for a person (the date of
+the claim, of the start of a posting, of the birth of a child): `newVersionApplies` takes that
+date as given; whether Regulation (EC) No 859/2003, Regulation (EEC) No 1661/85 or the agreements of
 Art. 90(1)(c) have been repealed or modified (inputs).
 -/
 
@@ -304,6 +307,26 @@ theorem luxembourg_art65 :
 theorem luxembourg_only_three (p : Provision) (h : luxembourgProvision p = false) (day : Date)
     (x : Person) : newVersionApplies p day x = newVersionApplies p day := by
   simp [newVersionApplies, h]
+
+/-- Art. 91, second and fourth paragraphs, agree with `EuLaw.Social.CoordinationPrinciples`, which
+    models the transitional provisions of Art. 87b. -/
+theorem agrees_coordinationPrinciples (prolonged : Bool) :
+    applicationDate = CoordinationPrinciples.generalApplication ∧
+      luxembourgEnd prolonged = CoordinationPrinciples.luxembourgLastDay prolonged :=
+  ⟨rfl, rfl⟩
+
+/-- Art. 91, third and fourth paragraphs, with Art. 87b(6): for an unemployment benefit claimed
+    on `claim` by a person whose last competent Member State was Luxembourg, the new Art. 65
+    applies exactly when `CoordinationPrinciples.unemploymentVersion` selects the new version. -/
+theorem art65_agrees_unemploymentVersion (prolonged : Bool) (claim : Date) :
+    newVersionApplies .art65 claim
+        { lastCompetentLuxembourg := true, luxembourgProlonged := prolonged } = true ↔
+      CoordinationPrinciples.unemploymentVersion claim .LU prolonged true = .reformed := by
+  have hl : luxembourgEnd prolonged = CoordinationPrinciples.luxembourgLastDay prolonged := rfl
+  simp only [newVersionApplies, CoordinationPrinciples.unemploymentVersion, luxembourgProvision,
+    hl, newVersionFrom, point, versionOn]
+  by_cases h1 : claim ≤ CoordinationPrinciples.luxembourgLastDay prolonged <;>
+    by_cases h2 : reformDate ≤ claim <;> simp [h1, h2]
 
 /-- Art. 91, third paragraph, point (1)(d), and Art. 1, point (34), of Regulation (EU) 2026/2359:
     the deletion of Art. 86 applies from 1 November 2026, but not, until 2 November 2031, to a
