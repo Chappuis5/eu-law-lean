@@ -110,13 +110,20 @@
       "12",
       "13",
       "16",
+      "50",
       "52",
+      "53",
+      "54",
+      "55",
       "57",
+      "58",
+      "59",
       "65"
     ],
-    "note": "applicable legislation, pension aggregation and pro rata, unemployment of frontier workers only",
+    "note": "applicable legislation; old-age and survivors' pensions (aggregation, pro rata, overlapping, maximum period, minimum supplement, recalculation); unemployment of frontier workers only",
     "partly": [
       "1",
+      "56",
       "64",
       "91"
     ],

@@ -1815,3 +1815,5 @@ import EuLawLean.Transport.NavigabilityLicences
 import EuLawLean.Transport.NavigabilityLicencesTests
 import EuLawLean.Transport.RhineMembership
 import EuLawLean.Transport.RhineMembershipTests
+import EuLawLean.Social.PensionCoordination
+import EuLawLean.Social.PensionCoordinationTests

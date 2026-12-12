@@ -81,9 +81,10 @@ Assumptions (also stated at each definition):
 
 Not modelled: Art. 11(2), (4) and (5) (cash benefits, vessels, flight crew), Art. 14(5a), (10)
 to (12) of 987/2009 (registered office, 24-month reassessment, non-EU residence and employers),
-procedures (A1 attestations, Arts. 15 to 21 of 987/2009), Art. 16(2), Art. 52(4) and (5) and
-Annex VIII, Art. 58 supplement, Arts. 61 to 63, Art. 65a and the specific Danish, Luxembourg and
-other national rules in the Annexes.
+procedures (A1 attestations, Arts. 15 to 21 of 987/2009), Art. 16(2), Arts. 61 to 63, Art. 65a
+and the specific Danish, Luxembourg and other national rules in the Annexes. The rest of the
+pensions chapter (Arts. 50, 52(2), (4) and (5), 53 to 56, 57(4), 58 and 59) is in
+`EuLawLean/Social/PensionCoordination.lean`.
 -/
 
 namespace EuLaw.Social.SocialSecurity
