@@ -105,10 +105,18 @@
       "91"
     ],
     "covered": [
+      "2",
+      "3",
+      "4",
+      "5",
       "6",
+      "7",
+      "8",
+      "10",
       "11",
       "12",
       "13",
+      "14",
       "16",
       "50",
       "51",
@@ -121,11 +129,16 @@
       "58",
       "59",
       "60",
-      "65"
+      "65",
+      "66",
+      "87",
+      "87a",
+      "87b"
     ],
     "note": "applicable legislation; old-age and survivors' pensions (aggregation, pro rata, overlapping, maximum period, minimum supplement, recalculation); unemployment of frontier workers only",
     "partly": [
       "1",
+      "9",
       "64",
       "91"
     ],
