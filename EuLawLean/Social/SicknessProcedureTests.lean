@@ -44,17 +44,22 @@ def frontierDoc : ResidenceDocument :=
 
 /-! ## Art. 25(1) and (3): document and benefits covered during a stay -/
 
--- On 12 December 2026 the current text applies: the document goes to health care providers, and
--- a stay-related need for long-term care is not covered by Art. 25(3).
+-- On 12 December 2026 the current text applies to every benefit, whatever the date of the
+-- application: the document goes to health care providers, and a stay-related need for long-term
+-- care is not covered by Art. 25(3).
 #guard versionOn ⟨2026, 12, 12⟩ == .current
 #guard presentsDocumentTo (versionOn ⟨2026, 12, 12⟩) .healthCare
 #guard !presentsDocumentTo (versionOn ⟨2026, 12, 12⟩) .longTermCare
 #guard coveredDuringStay (versionOn ⟨2026, 12, 12⟩) .medical true
 #guard !coveredDuringStay (versionOn ⟨2026, 12, 12⟩) .longTermCare true
--- From 2 November 2028 (Art. 97, second paragraph, point (2)(g)) long-term care is covered.
-#guard !coveredDuringStay (versionOn ⟨2028, 11, 1⟩) .longTermCare true
-#guard coveredDuringStay (versionOn ⟨2028, 11, 2⟩) .longTermCare true
-#guard presentsDocumentTo (versionOn ⟨2028, 11, 2⟩) .longTermCare
+-- From 2 November 2028 (Art. 97, second paragraph, point (2)(g)) long-term care is covered, for
+-- long-term care benefits applied for from that date (Art. 87b(5) of the basic Regulation).
+#guard !coveredDuringStay
+  (SicknessBenefits.chapterVersion .longTermCare ⟨2028, 11, 1⟩ ⟨2028, 11, 1⟩) .longTermCare true
+#guard coveredDuringStay
+  (SicknessBenefits.chapterVersion .longTermCare ⟨2028, 11, 2⟩ ⟨2028, 11, 2⟩) .longTermCare true
+#guard presentsDocumentTo
+  (SicknessBenefits.chapterVersion .longTermCare ⟨2028, 11, 2⟩ ⟨2028, 11, 2⟩) .longTermCare
 -- Art. 87b(5) of the basic Regulation, applied by Art. 93: a long-term care benefit applied for
 -- on 1 June 2028 keeps the earlier text during a stay in 2029; one applied for on 1 December 2028
 -- follows the new text.
@@ -92,8 +97,10 @@ def noStayRates : StayCosts := { spainVisit with atStayRates := none }
 -- Para. 8: a bill of 90 is reimbursed 90 even though the competent rates would give 160.
 #guard stayReimbursement { spainVisit with incurred := 90 } .competentAgreed == 90
 
--- Para. 4: a State of stay that reimburses insured persons, applied to directly.
+-- Para. 4: a State of stay that reimburses insured persons, applied to directly; the amount is
+-- the same as under para. 5, only the paying institution differs.
 #guard lawfulRoute { spainVisit with stayReimbursesPersons := true } false .stayInstitution
+#guard stayReimbursement spainVisit .stayInstitution == 120
 #guard payer .stayInstitution == .placeOfStay
 #guard payer .competentAtStayRates == .competent
 
@@ -202,8 +209,6 @@ def trip : TravelStay :=
 -- Certificate sent on 5 May against a national deadline of 7 May.
 #guard certificateInTime ⟨2026, 5, 5⟩ ⟨2026, 5, 7⟩
 #guard !certificateInTime ⟨2026, 5, 8⟩ ⟨2026, 5, 7⟩
--- A certificate from Poland has the same value as one from Germany.
-#guard certificateValid .PL true == certificateValid .DE true
 -- The competent institution pays directly unless it agreed otherwise under Art. 21(1).
 #guard cashPayer false true == .competent
 #guard cashPayer true true == .placeOfResidence
@@ -222,7 +227,9 @@ def trip : TravelStay :=
 /-! ## Art. 30: contributions of pensioners -/
 
 -- Competent State's schedule: 9.1 % of the pension (illustrative). Pensions of 1200 from France
--- and 800 from Germany, deducted 109 and 72 (9 %): within the ceiling of 182 on 2000.
+-- and 800 from Germany, from which 109 and 72 (9 %) are withheld for the competent State (Art. 30
+-- of the basic Regulation lets only the State bearing the cost deduct): within the ceiling of 182
+-- on 2000.
 def nineOne : Nat → Nat := proportional 910
 def twoPensions : List PensionDeduction :=
   [{ state := .FR, pension := 1200, deducted := 109 },
@@ -244,12 +251,19 @@ def overDeducted : List PensionDeduction :=
 #guard guaranteeMet 700 700 250 250
 -- Reducing it by 400 (an amount that could have been claimed, not received) falls short.
 #guard !guaranteeMet 700 700 400 250
--- Para. 2: the list referred to changes on 2 November 2028.
+-- Para. 2: the list referred to changes on 2 November 2028 for cash benefits applied for from
+-- that date; a benefit applied for on 1 June 2028 keeps the old list in 2029 (Art. 87b(5)).
 #guard ltcListReferred (versionOn ⟨2026, 12, 12⟩) == .art34_2
-#guard ltcListReferred (versionOn ⟨2028, 11, 2⟩) == .art33a_1
--- A State whose in-kind benefit is in the old list only: informed now, not after the reform.
-#guard informsOfCashPayment (versionOn ⟨2026, 12, 12⟩) (· == .art34_2)
-#guard !informsOfCashPayment (versionOn ⟨2028, 11, 2⟩) (· == .art34_2)
+#guard ltcListReferred
+  (SicknessBenefits.chapterVersion .longTermCare ⟨2029, 3, 1⟩ ⟨2028, 6, 1⟩) == .art34_2
+#guard ltcListReferred
+  (SicknessBenefits.chapterVersion .longTermCare ⟨2029, 3, 1⟩ ⟨2028, 12, 1⟩) == .art33a_1
+-- A State whose in-kind benefit is in the old list only: informed for the early application, not
+-- for the late one.
+#guard informsOfCashPayment
+  (SicknessBenefits.chapterVersion .longTermCare ⟨2029, 3, 1⟩ ⟨2028, 6, 1⟩) (· == .art34_2)
+#guard !informsOfCashPayment
+  (SicknessBenefits.chapterVersion .longTermCare ⟨2029, 3, 1⟩ ⟨2028, 12, 1⟩) (· == .art34_2)
 #guard residenceReply true [8000] == some [8000]
 #guard residenceReply false [8000] == none
 
@@ -268,6 +282,9 @@ def overDeducted : List PensionDeduction :=
 #guard annex2Applies .ES .art27_1
 #guard !annex2Applies .ES .art17
 #guard annex2Applies .FR .art17
+-- Annex 2 concerns benefits in kind only: cash benefits (Art. 21) still apply to both.
+#guard annex2Applies .DE .art21
+#guard annex2Applies .ES .art21
 -- Para. 3: such a person residing in a State with residence-based health care pays in full.
 #guard liableForFullCosts true true
 #guard !liableForFullCosts true false

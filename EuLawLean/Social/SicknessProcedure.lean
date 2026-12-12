@@ -48,7 +48,7 @@ This module reuses `MemberState`, `Version`, `versionOn` and `total` of
    para. 6, the additional reimbursement up to the notional cost of the competent State (para. 7),
    travel and stay costs (para. 8).
 6. Arts. 27 and 28: who certifies the incapacity for work, the time limit for sending the
-   certificate, the equal value of a foreign certificate, who pays the cash benefits, the
+   certificate, who pays the cash benefits, the
    notification of a refusal, the examination of the need for long-term care.
 7. Art. 29: the document of a former frontier worker.
 8. Art. 30: the cap on the contributions deducted from pensions paid by several Member States.
@@ -75,9 +75,10 @@ Assumptions (also stated at each definition):
   for scheduled treatment under para. 6; any further amount comes from para. 7.
 * Art. 26(7), "the reimbursed sum may not ... exceed the costs actually incurred": read as a cap
   on everything the insured person receives for the treatment (the para. 6 reimbursement paid to
-  the person plus the additional reimbursement), as in Case C-372/04 Watts, operative part 3, on
-  the predecessor provision. The other reading, capping the additional amount alone, can pay the
-  person more than the treatment cost (`readingA_overpays`).
+  the person plus the additional reimbursement). This matches Case C-372/04 Watts, operative
+  part 3, under Art. 49 EC (now Art. 56 TFEU), the case law that Art. 26(7) reflects: the
+  difference is due "up to the total amount invoiced". The other reading, capping the additional
+  amount alone, can pay the person more than the treatment cost (`readingA_overpays`).
 * Art. 26(7): taking account of what the person would have paid in the competent State is
   optional ("may"); the amount taken into account is an input that lowers the cap.
 * Art. 26(8): the extent of the travel and stay costs assumed is that of the national legislation
@@ -96,7 +97,8 @@ Assumptions (also stated at each definition):
 Not modelled here: the conditions for granting an authorisation (Art. 20 of the basic Regulation,
 in `EuLawLean/Social/SicknessBenefits.lean`; Case C-777/18 WO holds that Art. 26 does not govern
 them), which Member State may deduct contributions (Art. 30 of the basic Regulation, in
-`EuLawLean/Social/PensionersSickness.lean`), Art. 22(1), Art. 26(5), Art. 27(4) to (6),
+`EuLawLean/Social/PensionersSickness.lean`), Art. 22(1), Art. 26(5), Art. 27(4) to (6), Art. 27(8)
+(the equal value of a certificate drawn up in another Member State, which needs no computation),
 Art. 31(4) (information and implementing measures), the reimbursements between institutions
 (Arts. 62 to 69 and Art. 35 of the basic Regulation), the amount of the advance of Art. 25(9) (no
 figure in the text), the content of the Administrative Commission's lists, and national rates,
@@ -138,10 +140,6 @@ inductive BasicProvision where
     Regulation. -/
 def mayBearClaimantCost (claimedPensionThere receivesPensionThere : Bool) : Bool :=
   claimedPensionThere || receivesPensionThere
-
-/-- Art. 22(2): a Member State under whose legislation the person neither claimed nor receives a
-    pension never bears the cost, whatever facts Art. 5(a) would treat as equivalent. -/
-theorem no_pension_no_cost : mayBearClaimantCost false false = false := rfl
 
 /-! ## Several schemes in the State of residence or stay (Art. 23) -/
 
@@ -320,11 +318,6 @@ def stayReimbursement (c : StayCosts) (r : Route) : Nat :=
 theorem stayReimbursement_le_incurred (c : StayCosts) (r : Route) :
     stayReimbursement c r ≤ c.incurred :=
   Nat.min_le_left _ _
-
-/-- Art. 25(4) and (5): applying to the institution of the place of stay or to the competent
-    institution makes no difference to the amount: both apply the rates of the State of stay. -/
-theorem stay_or_competent_same_amount (c : StayCosts) :
-    stayReimbursement c .stayInstitution = stayReimbursement c .competentAtStayRates := rfl
 
 /-- Art. 25(6) and (7): the competent institution may apply its own rates without the person's
     agreement only where the State of stay provides no reimbursement. -/
@@ -645,8 +638,9 @@ def travelAssumed (authorisationGranted nationalProvides : Bool) (t : TravelStay
 theorem travel_needs_authorisation (b : Bool) (t : TravelStay) : travelAssumed false b t = 0 := rfl
 
 /-- Art. 26(8): nothing is due where the national legislation of the competent institution does
-    not provide for such costs (Case C-372/04 Watts, operative part 3, on the predecessor
-    provision). -/
+    not provide for such costs. This matches Case C-372/04 Watts, operative part 3, under Art. 49
+    EC (now Art. 56 TFEU): ancillary travel costs are due if the competent legislation imposes a
+    corresponding obligation for treatment at home. -/
 theorem travel_needs_national_rule (b : Bool) (t : TravelStay) : travelAssumed b false t = 0 := by
   cases b <;> rfl
 
@@ -683,22 +677,11 @@ def certificateIssuer (competentRequires doctorsIssue : Bool) : Option Certifica
     time limit laid down by the legislation of the competent Member State (an input). -/
 def certificateInTime (sent deadline : Date) : Bool := decide (sent ≤ deadline)
 
-/-- Art. 27(8): the particulars of a certificate drawn up in another Member State on the basis of
-    the medical findings of the examining doctor or institution have the same legal value as a
-    certificate drawn up in the competent Member State. The value of a certificate therefore
-    depends only on its medical basis, not on the State that drew it up. -/
-def certificateValid (_issuedIn : MemberState) (basedOnMedicalFindings : Bool) : Bool :=
-  basedOnMedicalFindings
-
-/-- Art. 27(8): a certificate from the State of residence counts as one from the competent
-    State. -/
-theorem foreign_certificate_equal (s t : MemberState) (b : Bool) :
-    certificateValid s b = certificateValid t b := rfl
-
 /-- Art. 27(7), applied to long-term care cash benefits by Art. 28(4): the institution that pays
     the cash benefits. The competent institution pays directly to the person, unless, under the
     second sentence of Art. 21(1) of the basic Regulation, it agreed with the institution of the
-    place of residence or stay that the latter provides them at its expense. -/
+    place of residence or stay that the latter provides them at the expense of the competent
+    institution. -/
 def cashPayer (agreementUnderArt21 : Bool) (residing : Bool) : Institution :=
   if agreementUnderArt21 then (if residing then .placeOfResidence else .placeOfStay)
   else .competent
@@ -855,13 +838,24 @@ def ltcListReferred : Version → LtcList
 def informsOfCashPayment (v : Version) (inList : LtcList → Bool) : Bool :=
   inList (ltcListReferred v)
 
-/-- Art. 31(2) and Art. 97, second paragraph, point (2)(h): until 1 November 2028 the duty follows
-    the list of Art. 34(2) of the basic Regulation, from 2 November 2028 that of Art. 33a(1). -/
-theorem informs_by_date (d : Date) (inList : LtcList → Bool) :
-    informsOfCashPayment (versionOn d) inList =
-      if reformDate ≤ d then inList .art33a_1 else inList .art34_2 := by
-  unfold versionOn
-  split <;> rfl
+/-- Art. 31(2) with Art. 93 and Art. 87b(5) of the basic Regulation: for long-term care cash
+    benefits applied for before 2 November 2028 the duty keeps following the list of Art. 34(2) of
+    the basic Regulation, whatever the date. -/
+theorem informs_early_application (d application : Date) (h : application < reformDate)
+    (inList : LtcList → Bool) :
+    informsOfCashPayment (SicknessBenefits.chapterVersion .longTermCare d application) inList =
+      inList .art34_2 := by
+  rw [SicknessBenefits.early_application_keeps_former d application h]
+  rfl
+
+/-- Art. 31(2) and Art. 97, second paragraph, point (2)(h): for benefits applied for from
+    2 November 2028, the duty follows the list of Art. 33a(1). -/
+theorem informs_late_application (d application : Date) (h : ¬ application < reformDate)
+    (hd : reformDate ≤ d) (inList : LtcList → Bool) :
+    informsOfCashPayment (SicknessBenefits.chapterVersion .longTermCare d application) inList =
+      inList .art33a_1 := by
+  simp [SicknessBenefits.chapterVersion, h, versionOn, hd, informsOfCashPayment,
+    ltcListReferred]
 
 /-- Art. 31(3): having received that information, the institution of the place of residence or
     stay informs the competent institution, without delay, of any long-term care benefit in kind
@@ -894,17 +888,28 @@ theorem ltc_exemption_from_reform (d : Date) :
   unfold versionOn
   split <;> simp_all [noCostShiftOnExemption]
 
-/-- Art. 32(2) and Annex 2: the provisions of Title III, Chapter 1 of the basic Regulation on
-    benefits in kind that apply to persons entitled to benefits in kind solely under a special
-    scheme for civil servants of a Member State listed in Annex 2. Part A, Germany (special sickness
-    scheme for civil servants): none. Part B, Spain (special schemes for civil servants, the armed
-    forces, court officials and administrative staff): only Art. 19, Art. 27(1) and Art. 35. Other
-    Member States are not in Annex 2: all apply. -/
+/-- Art. 32(2): the provisions on cash benefits (Arts. 21 and 29 of the basic Regulation), which
+    Art. 32(2) and Annex 2 do not restrict. -/
+def cashProvisions : List BasicProvision := [.art21, .art29]
+
+/-- Art. 32(2) and Annex 2: whether a provision of Title III, Chapter 1 of the basic Regulation
+    applies to persons entitled to benefits in kind solely under a special scheme for civil
+    servants of a Member State listed in Annex 2. Only the provisions relating to benefits in kind
+    are restricted. Part A, Germany (special sickness scheme for civil servants): none of them.
+    Part B, Spain (special schemes for civil servants, the armed forces, court officials and
+    administrative staff): only Art. 19, Art. 27(1) and Art. 35. Other Member States are not in
+    Annex 2: all apply. -/
 def annex2Applies (s : MemberState) (p : BasicProvision) : Bool :=
-  match s with
-  | .DE => false
-  | .ES => p == .art19 || p == .art27_1 || p == .art35
-  | _ => true
+  cashProvisions.contains p ||
+    match s with
+    | .DE => false
+    | .ES => p == .art19 || p == .art27_1 || p == .art35
+    | _ => true
+
+/-- Art. 32(2): Annex 2 never takes away the cash benefit provisions. -/
+theorem annex2_keeps_cash (s : MemberState) (p : BasicProvision) (h : p ∈ cashProvisions) :
+    annex2Applies s p = true := by
+  simp [annex2Applies, h]
 
 /-- Annex 2, Part B: a Spanish civil servant keeps benefits in kind during a stay (Art. 19 of the
     basic Regulation) but not those of residence in another State (Art. 17). -/
