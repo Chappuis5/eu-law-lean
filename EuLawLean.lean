@@ -1823,3 +1823,5 @@ import EuLawLean.Social.PensionCoordination
 import EuLawLean.Social.PensionCoordinationTests
 import EuLawLean.Social.PensionSpecialSchemes
 import EuLawLean.Social.PensionSpecialSchemesTests
+import EuLawLean.Social.Invalidity
+import EuLawLean.Social.InvalidityTests
