@@ -398,6 +398,10 @@ import EuLawLean.Social.ELA
 import EuLawLean.Social.ELATests
 import EuLawLean.Social.WorkingTime
 import EuLawLean.Social.WorkTimeTests
+import EuLawLean.Social.ImplementingGeneralProvisions
+import EuLawLean.Social.ImplementingGeneralProvisionsTests
+import EuLawLean.Social.ApplicableLegislationProcedure
+import EuLawLean.Social.ApplicableLegislationProcedureTests
 import EuLawLean.Social.WorkersFreeMovement
 import EuLawLean.Social.WorkersFreeMovementTests
 import EuLawLean.Social.RoadTransportWorkingTime

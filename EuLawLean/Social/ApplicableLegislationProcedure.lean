@@ -20,11 +20,12 @@ legislation applicable and are modelled in `EuLawLean/Social/SocialSecurity.lean
 Regulation (EU) 2026/2359 amended Title II with two dates of application (Art. 97, second
 paragraph, of the implementing Regulation as amended):
 
-| Applies from | Provisions of this module, in the version in force from 1 November 2026 |
-|---|---|
-| 1 November 2026 (point (1)(d)) | Art. 19(2) (standardised format) and (3) (proper assessment) |
-| 2 November 2028 (point (2)(c) to (f)) | Art. 15 as a whole; Art. 16(1), (2), (3) and (5); Art. 19a; Art. 20(3) and (4) |
-| unchanged | Art. 16(4) and (6), Arts. 17 and 18, Art. 19(1), Art. 20(1) and (2), Art. 21 |
+* from 1 November 2026 (point (1)(d)): Art. 19(2) (standardised format) and (3) (proper
+  assessment);
+* from 2 November 2028 (point (2)(c) to (f)): Art. 15 as a whole; Art. 16(1), (2), (3) and (5);
+  Art. 19a; Art. 20(3) and (4);
+* not amended by Regulation 2026/2359: Art. 16(4) and (6), Arts. 17 and 18, Art. 19(1),
+  Art. 20(1) and (2), Art. 21.
 
 So on 12 December 2026 the old Art. 15 (information "whenever possible in advance", no
 exemption) and the old Art. 16 (every initial determination provisional) still apply, Art. 19a

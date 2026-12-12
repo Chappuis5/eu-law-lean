@@ -21,11 +21,11 @@ Regulation (EU) 2026/2359 (OJ L, 2026/2359, 27.10.2026) entered into force on 1 
 and amended these articles with two dates of application, set out in Art. 97, second paragraph,
 of the implementing Regulation as amended:
 
-| Applies from | Provisions of this module, in the version in force from 1 November 2026 |
-|---|---|
-| 1 November 2026 (point (1)) | Art. 1(2), with the new points (ea) fraud and (eb) business trip; Art. 2(2a), (5) and (6); Art. 3(3) (deleted) |
-| 2 November 2028 (point (2)) | Art. 5(2) to (5) |
-| unchanged | Art. 1(1), Art. 2(1) to (4), Art. 3(1), (2), (4), Art. 5(1), Arts. 6 to 12 |
+* from 1 November 2026 (point (1)): Art. 1(2), with the new points (ea) fraud and (eb)
+  business trip; Art. 2(2a), (5) and (6); Art. 3(3) (deleted);
+* from 2 November 2028 (point (2)(a)): Art. 5(2) to (5);
+* not amended by Regulation 2026/2359: Art. 1(1), Art. 2(1) to (4), Art. 3(1), (2) and (4),
+  Art. 5(1), Arts. 6 to 12.
 
 Until 1 November 2028 Art. 5 has four paragraphs (old Art. 5(2) doubt procedure, (3)
 verification, (4) Administrative Commission); from 2 November 2028 it has five (new Art. 5(2)
