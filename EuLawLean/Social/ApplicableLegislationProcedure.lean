@@ -89,7 +89,10 @@ Assumptions (also stated at each definition):
   State.
 
 Not modelled: the content of the attestation and of the information exchanged (laid down by the
-Administrative Commission); Art. 19(1) (information and assistance, a general duty); the decision
+Administrative Commission); Art. 19(1) (information and assistance, a general duty); the duty of
+the requesting institution to substantiate its request with supporting documentation
+(Art. 19a(1)); the consideration by the Member States of Art. 16 of the basic Regulation where a
+retroactive withdrawal risks a disproportionate outcome (Art. 19a(2), third sentence); the decision
 under Art. 16 of the basic Regulation itself, which is a common agreement of the authorities;
 whether a missing prior information or notice under Art. 21(2) has consequences under national
 law. Art. 14 of the implementing Regulation is in `EuLawLean/Social/SocialSecurity.lean`.
@@ -442,7 +445,9 @@ def inAdvance (r : ExceptionRequest) : Bool := decide (r.submittedOn < r.activit
 
 /-! ## Art. 19: the attestation of the applicable legislation -/
 
-/-- An attestation under Art. 19(2) (the portable document A1). -/
+/-- An attestation under Art. 19(2) (the portable document A1), which the competent institution
+    of the Member State whose legislation is applicable provides at the request of the person
+    concerned or of the employer. -/
 structure Attestation where
   state : MemberState
   issuedOn : Date
@@ -454,10 +459,6 @@ structure Attestation where
       information is correct (Art. 19(3), new). -/
   assessed : Bool
   deriving DecidableEq, Repr
-
-/-- Art. 19(2): the competent institution of the Member State whose legislation is applicable
-    provides the attestation at the request of the person or of the employer. -/
-def attestationDue (requestedByPersonOrEmployer : Bool) : Bool := requestedByPersonOrEmployer
 
 /-- Art. 19(2) and (3), in the version applicable from 1 November 2026 (Art. 97, second
     paragraph, point (1)(d)): standardised format and proper assessment. Before that date
@@ -597,17 +598,15 @@ theorem proceed_after_35_days (q : AttestationQuery) (day : Nat)
 
 /-! ## Art. 21: obligations of the employer -/
 
-/-- An employer of a person subject to the legislation of the competent Member State. -/
+/-- An employer of a person subject to the legislation of the competent Member State. Art. 21(1):
+    wherever its registered office or place of business, it fulfils all the obligations of that
+    legislation, notably the payment of contributions, as if it were established in the
+    competent Member State. -/
 structure Employer where
   seat : MemberState
   /-- The employer has a place of business in the competent Member State. -/
   placeOfBusinessInCompetent : Bool
   deriving DecidableEq, Repr
-
-/-- Art. 21(1): the employer fulfils the obligations of the applicable legislation, notably the
-    payment of contributions, as if its registered office or place of business were in the
-    competent Member State: the legislation whose obligations apply is the competent one. -/
-def obligationsUnder (_e : Employer) (competent : MemberState) : MemberState := competent
 
 /-- Who pays the contributions. -/
 inductive Payer where
@@ -622,10 +621,6 @@ inductive Payer where
     without prejudice to the employer's underlying obligations, which remain. -/
 def payer (e : Employer) (agreement : Bool) : Payer :=
   if agreement && !e.placeOfBusinessInCompetent then .employeeOnBehalf else .employer
-
-/-- Art. 21(1): the employer's seat does not change the legislation it must comply with. -/
-theorem seat_irrelevant (e : Employer) (s competent : MemberState) :
-    obligationsUnder { e with seat := s } competent = obligationsUnder e competent := rfl
 
 /-- Art. 21(2): an employer with a place of business in the competent Member State pays itself,
     whatever it agreed. -/

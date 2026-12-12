@@ -127,7 +127,6 @@ def a1 : Attestation :=
 #guard attestationCompliant { a1 with assessed := false } == false
 -- The same in October 2026: no such requirement yet.
 #guard attestationCompliant { a1 with assessed := false, issuedOn := ⟨2026, 10, 15⟩ } == true
-#guard attestationDue true == true
 
 /-! ## Art. 19a: doubts about an A1 -/
 
@@ -172,7 +171,6 @@ def query : AttestationQuery := { receivedOn := ⟨2029, 1, 8⟩, attestationReq
 -- A Czech software company without any establishment in Germany employs a teleworker who is
 -- subject to German legislation; they agree that the employee pays the contributions.
 def czechCompany : Employer := { seat := .CZ, placeOfBusinessInCompetent := false }
-#guard obligationsUnder czechCompany .DE == .DE
 #guard payer czechCompany true == .employeeOnBehalf
 #guard payer czechCompany false == .employer
 -- With a branch in Germany, the employer pays itself.

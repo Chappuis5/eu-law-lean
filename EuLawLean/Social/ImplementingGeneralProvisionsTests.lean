@@ -110,6 +110,9 @@ def missing : MissingInformation := { notifiedOn := ⟨2028, 11, 6⟩, providedO
 #guard missingInformationEnd missing == (⟨2028, 12, 18⟩ : Date).toDays
 #guard mayTreatAsNeverIssued missing (⟨2028, 12, 18⟩ : Date).toDays == false
 #guard mayTreatAsNeverIssued missing (⟨2028, 12, 19⟩ : Date).toDays == true
+-- The document is then no longer accepted from 19 December 2028.
+#guard acceptedOn a1.doc (some missing) (⟨2028, 12, 1⟩ : Date).toDays == true
+#guard acceptedOn a1.doc (some missing) (⟨2028, 12, 19⟩ : Date).toDays == false
 -- Information provided on 15 December 2028: in time.
 #guard mayTreatAsNeverIssued { missing with providedOn := some ⟨2028, 12, 15⟩ }
   (⟨2029, 1, 10⟩ : Date).toDays == false

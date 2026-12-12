@@ -382,7 +382,8 @@ def courtMayDisregard (f : FraudFinding) : Bool :=
 /-- Art. 5(1) with C-2/05 Herbosch Kiere, C-620/15 A-Rosa, C-527/16 Alpenrind: the certificate
     binds the institutions and the courts of the host Member State as long as it is not
     withdrawn or declared invalid by the issuing State, unless a court may disregard it for
-    fraud. -/
+    fraud. The new Art. 5(2) (missing mandatory information, from 2 November 2028) is not taken
+    into account here; see `acceptedOn`. -/
 def bindsHostState (c : Certificate) : Bool := accepted c.doc && !courtMayDisregard c.fraud
 
 /-- C-527/16 Alpenrind, point 2: the view of the Administrative Commission that the certificate
@@ -435,6 +436,19 @@ def mayTreatAsNeverIssued (m : MissingInformation) (day : Nat) : Bool :=
     match m.providedOn with
     | none => true
     | some p => decide (missingInformationEnd m < p.toDays)
+
+/-- Art. 5(1) and (2) (new): the document is accepted on day `day`, unless the receiving
+    institution may proceed as if it had never been issued for lack of mandatory information. -/
+def acceptedOn (doc : Document) (missing : Option MissingInformation) (day : Nat) : Bool :=
+  accepted doc &&
+    match missing with
+    | none => true
+    | some m => !mayTreatAsNeverIssued m day
+
+/-- Until 1 November 2028 missing information never ends the acceptance of a document. -/
+theorem acceptedOn_current (doc : Document) (m : MissingInformation) (day : Nat)
+    (h : versionOn m.notifiedOn = .current) : acceptedOn doc (some m) day = accepted doc := by
+  simp [acceptedOn, mayTreatAsNeverIssued, h]
 
 /-- Art. 5(2) (new): never before the 30 working days have run. -/
 theorem neverIssued_after_30_working_days (m : MissingInformation) (day : Nat)
@@ -726,9 +740,9 @@ theorem residence_agreed (assessments : List MemberState) (s i : MemberState)
     (h : commonAgreement assessments = some s) : residence assessments i = s := by
   simp [residence, h]
 
-/-- C-255/13 I: the State where the person has stayed longest is not thereby the State of
-    residence: two institutions disagree, and the intention points elsewhere. -/
-theorem long_stay_not_decisive :
+/-- Art. 11(2): when the institutions disagree, the person's intention decides, whichever
+    institution's view it matches. -/
+theorem intention_decides_without_agreement :
     residence [.DE, .IE] .IE = .IE ∧ residence [.DE, .IE] .DE = .DE := by decide
 
 /-! ## Art. 12(1) and (2): aggregation of periods -/
