@@ -664,4 +664,9 @@ def mipReviewDeadline (k : Nat) : Date := ⟨2014 + 5 * k, 12, 14⟩
 /-- Art. 17: entry into force on 13 December 2011. -/
 def mipEntryIntoForce : Date := ⟨2011, 12, 13⟩
 
+/-! ### Art. 18 of 31997R1467: entry into force -/
+
+/-- Art. 18 of 31997R1467: entry into force on 1 January 1999, that is 1 January 1999. -/
+def art18EntryIntoForce : EuLaw.Time.Date := ⟨1999, 1, 1⟩
+
 end EuLaw.Economy.FiscalRules

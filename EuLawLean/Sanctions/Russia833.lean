@@ -1396,4 +1396,12 @@ theorem reconciliation_underpaid (n d p : Nat) (h : p < d) :
 theorem payment_after_five_days (hol : List Date) (c : Date) :
     c.toDays + 5 ≤ paymentDue hol c := le_addWorkingDays hol _ 5
 
+/-! ### Art. 14 of 32014R0833: entry into force -/
+
+/-- Art. 14 of 32014R0833: publication in the Official Journal on 31 July 2014. -/
+def art14Publication : EuLaw.Time.Date := ⟨2014, 7, 31⟩
+
+/-- Art. 14 of 32014R0833: entry into force on the day following its publication, that is 1 August 2014. -/
+def art14EntryIntoForce : EuLaw.Time.Date := ⟨2014, 8, 1⟩
+
 end EuLaw.Sanctions.Russia833

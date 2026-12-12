@@ -190,4 +190,16 @@ theorem outside_dates_ends_assessment (placed : Date) (e : Option Examination)
     assessPlacement placed e s = .outsideSaving := by
   simp [assessPlacement, hd]
 
+/-! ### Art. 24 of 31994L0062: entry into force -/
+
+/-- Art. 24 of 31994L0062: publication in the Official Journal on 31 December 1994. -/
+def art24Publication : EuLaw.Time.Date := ⟨1994, 12, 31⟩
+
+/-- Art. 24 of 31994L0062: entry into force on the day of its publication, that is 31 December 1994. -/
+def art24EntryIntoForce : EuLaw.Time.Date := ⟨1994, 12, 31⟩
+
+/-- Art. 25 of 31994L0062: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art25Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.PackagingMinimisation

@@ -840,4 +840,8 @@ theorem total_not_per_claim :
                    { kind := .taxOrDuty, amountCents := 60000, dueDate := ⟨2025, 6, 30⟩ }] } :
       Request).obliged true = true := by decide
 
+/-- Art. 31 of 32010L0024: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art31Addressees : List String := ["Member States"]
+
 end EuLaw.Tax.RecoveryAssistance

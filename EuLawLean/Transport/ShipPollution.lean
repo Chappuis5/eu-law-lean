@@ -689,4 +689,8 @@ theorem dates_in_order :
     amend2024Transposition < cleanSeaNetDeadline ∧ cleanSeaNetDeadline < evaluationDeadline := by
   decide
 
+/-- Art. 18 of 32005L0035: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art18Addressees : List String := ["Member States"]
+
 end EuLaw.Transport.ShipPollution

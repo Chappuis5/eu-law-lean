@@ -866,4 +866,8 @@ def entryIntoForce : Date :=
 /-- Art. 64: the Directive entered into force on 5 May 2016. -/
 theorem entryIntoForce_eq : entryIntoForce = ⟨2016, 5, 5⟩ := by decide
 
+/-- Art. 65 of 32016L0680: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art65Addressees : List String := ["Member States"]
+
 end EuLaw.GDPR.LawEnforcement

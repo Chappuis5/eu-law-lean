@@ -857,4 +857,8 @@ theorem terminal_beyond_2030 :
 theorem terminal_needs_option (t : Terminal) (d : Date) : terminalContinues false t d = false := by
   simp [terminalContinues]
 
+/-- Art. 35 of 32019L0882: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art35Addressees : List String := ["Member States"]
+
 end EuLaw.Consumer.Accessibility

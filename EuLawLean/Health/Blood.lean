@@ -792,4 +792,8 @@ def precludedByC421_09 : ImportCondition → Bool
   | .noPaymentNorCostReimbursement => true
   | _ => false
 
+/-- Art. 34 of 32002L0098: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art34Addressees : List String := ["Member States"]
+
 end EuLaw.Health.Blood

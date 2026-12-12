@@ -1120,4 +1120,8 @@ theorem sanction_witness :
     nationalMaxCompliant (eur 5000000) (.creditFinancialLegal (eur 80000000)) none = false := by
   decide
 
+/-- Art. 80 of 32024L1640: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art80Addressees : List String := ["Member States"]
+
 end EuLaw.Finance.AMLD6

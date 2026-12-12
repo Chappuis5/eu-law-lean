@@ -1024,4 +1024,8 @@ theorem objectionEnd_mono (hol : List Date) {a b : Date} (ha : a.Valid) (hb : b.
   rw [(Date.ofDays_spec _).2, (Date.ofDays_spec _).2]
   exact periodEnd_mono ha hb h hol _
 
+/-- Art. 15 of 32008L0105: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art15Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.WaterQualityStandards

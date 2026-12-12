@@ -747,4 +747,8 @@ theorem mandatory_recorded (ctx : VehicleContext) (o : Bool) (av : Code → Bool
 def stateToConsult (previous registering : MemberState) : Option MemberState :=
   if previous = registering then none else some previous
 
+/-- Art. 11 of 31999L0037: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art11Addressees : List String := ["Member States"]
+
 end EuLaw.Transport.RegistrationDocuments

@@ -883,4 +883,12 @@ theorem limitation_and_exceptions_fixed : mayGoFurther 8 2 = false ∧ mayGoFurt
 
 end TradeSecrets
 
+/-- Art. 21 of 32016L0943: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art21Addressees : List String := ["Member States"]
+
+/-- Art. 22 of 32004L0048: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art22Addressees : List String := ["Member States"]
+
 end EuLaw.IP.Enforcement

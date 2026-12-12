@@ -1097,4 +1097,12 @@ theorem extends840 (d : Date) (m : MemberState) (h : appliesUnder840 d m = true)
 
 end Pericles
 
+/-! ### Art. 25 of 32015R1017: entry into force -/
+
+/-- Art. 25 of 32015R1017: publication in the Official Journal on 1 July 2015. -/
+def art25Publication : EuLaw.Time.Date := ⟨2015, 7, 1⟩
+
+/-- Art. 25 of 32015R1017: entry into force on the third day following its publication, that is 4 July 2015. -/
+def art25EntryIntoForce : EuLaw.Time.Date := ⟨2015, 7, 4⟩
+
 end EuLaw.Programmes.Investment

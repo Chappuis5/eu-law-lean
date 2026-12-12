@@ -982,4 +982,8 @@ theorem nonVacuity :
       ⟨true, true, some ⟨2025, 1, 1⟩, false⟩ ⟨2025, 2, 1⟩ = true := by
   decide
 
+/-- Art. 32 of 32019L0790: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art32Addressees : List String := ["Member States"]
+
 end EuLaw.Copyright.DigitalSingleMarket

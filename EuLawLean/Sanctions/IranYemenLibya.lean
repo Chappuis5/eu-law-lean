@@ -1842,4 +1842,36 @@ def nextReviewDue (last : Date) : Date := last.addMonths 12
     `Listing.activeOn`). -/
 def inForceOn (d : Date) : Bool := decide (d ≤ applicationEnd)
 
+/-! ### Art. 17 of 32023R1529: entry into force -/
+
+/-- Art. 17 of 32023R1529: publication in the Official Journal on 25 July 2023. -/
+def art17Publication : EuLaw.Time.Date := ⟨2023, 7, 25⟩
+
+/-- Art. 17 of 32023R1529: entry into force on the day following its publication, that is 26 July 2023. -/
+def art17EntryIntoForce : EuLaw.Time.Date := ⟨2023, 7, 26⟩
+
+/-! ### Art. 19 of 32014R1352: entry into force -/
+
+/-- Art. 19 of 32014R1352: publication in the Official Journal on 19 December 2014. -/
+def art19Publication : EuLaw.Time.Date := ⟨2014, 12, 19⟩
+
+/-- Art. 19 of 32014R1352: entry into force on the day of its publication, that is 19 December 2014. -/
+def art19EntryIntoForce : EuLaw.Time.Date := ⟨2014, 12, 19⟩
+
+/-! ### Art. 26 of 32016R0044: entry into force -/
+
+/-- Art. 26 of 32016R0044: publication in the Official Journal on 19 January 2016. -/
+def art26Publication : EuLaw.Time.Date := ⟨2016, 1, 19⟩
+
+/-- Art. 26 of 32016R0044: entry into force on the day following its publication, that is 20 January 2016. -/
+def art26EntryIntoForce : EuLaw.Time.Date := ⟨2016, 1, 20⟩
+
+/-! ### Art. 51 of 32012R0267: entry into force -/
+
+/-- Art. 51 of 32012R0267: publication in the Official Journal on 24 March 2012. -/
+def art51Publication : EuLaw.Time.Date := ⟨2012, 3, 24⟩
+
+/-- Art. 51 of 32012R0267: entry into force on the day of its publication, that is 24 March 2012. -/
+def art51EntryIntoForce : EuLaw.Time.Date := ⟨2012, 3, 24⟩
+
 end EuLaw.Sanctions.IranMilitary

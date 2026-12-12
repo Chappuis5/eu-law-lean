@@ -1045,4 +1045,8 @@ theorem objection_le_transmission (hol : List Date) (r : Date) :
     changeObjectionDeadline hol r ≤ passportTransmissionDeadline hol r :=
   Institutions.AccessToDocuments.addWorkingDays_mono hol _ (by decide)
 
+/-- Art. 71 of 32011L0061: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art71Addressees : List String := ["Member States"]
+
 end EuLaw.Finance.AIFMD

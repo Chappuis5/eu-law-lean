@@ -889,4 +889,12 @@ theorem expost_after_three_months (hol : List Date) (e : Date) :
     (Period.months 3).lastDay e ≤ expostDeadline hol e :=
   lastDay_le_periodEnd hol e _
 
+/-! ### Art. 24 of 32019R0941: entry into force -/
+
+/-- Art. 24 of 32019R0941: publication in the Official Journal on 14 June 2019. -/
+def art24Publication : EuLaw.Time.Date := ⟨2019, 6, 14⟩
+
+/-- Art. 24 of 32019R0941: entry into force on the twentieth day following its publication, that is 4 July 2019. -/
+def art24EntryIntoForce : EuLaw.Time.Date := ⟨2019, 7, 4⟩
+
 end EuLaw.Energy.Electricity

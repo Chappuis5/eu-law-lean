@@ -837,4 +837,8 @@ theorem reportDeadline_after (hol : List Date) (d : Date) (hd : d.Valid) :
   simp only [Period.lastDay] at h1
   omega
 
+/-- Art. 16 of 32002L0049: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art16Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.Noise

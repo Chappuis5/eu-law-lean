@@ -915,4 +915,8 @@ theorem reviewReport_lt {n k : Nat} (h : n < k) : reviewReport n < reviewReport 
 /-- Art. 12(1): the first report falls after the transposition deadline. -/
 theorem deadline_lt_first_review : transpositionDeadline < reviewReport 0 := by decide
 
+/-- Art. 15 of 32018L0958: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art15Addressees : List String := ["Member States"]
+
 end EuLaw.InternalMarket.ProportionalityTest

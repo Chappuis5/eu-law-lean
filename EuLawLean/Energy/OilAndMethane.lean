@@ -1027,4 +1027,20 @@ def complaintInspectionBy (aware : Date) : Date := aware.addMonths 10
 
 end Methane
 
+/-- Art. 27 of 32009L0119: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art27Addressees : List String := ["Member States"]
+
+/-! ### Art. 11 of 32009L0126: entry into force -/
+
+/-- Art. 11 of 32009L0126: publication in the Official Journal on 31 October 2009. -/
+def art11Publication : EuLaw.Time.Date := ⟨2009, 10, 31⟩
+
+/-- Art. 11 of 32009L0126: entry into force on the day of its publication, that is 31 October 2009. -/
+def art11EntryIntoForce : EuLaw.Time.Date := ⟨2009, 10, 31⟩
+
+/-- Art. 12 of 32009L0126: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art12Addressees : List String := ["Member States"]
+
 end EuLaw.Energy.OilAndMethane

@@ -358,4 +358,8 @@ theorem ncwo_iff_no_compensation (res ins : List Nat) :
       · simp [hri]
       · simp [hri]; omega
 
+/-- Art. 132 of 32014L0059: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art132Addressees : List String := ["Member States"]
+
 end EuLaw.Banking

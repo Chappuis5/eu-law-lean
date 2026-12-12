@@ -769,4 +769,8 @@ theorem both_apply_on_reference_date :
     directiveInForce ⟨2026, 12, 11⟩ = true ∧ crisisRegulationApplies ⟨2026, 12, 11⟩ = true := by
   decide
 
+/-- Art. 34 of 32001L0055: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art34Addressees : List String := ["Member States"]
+
 end EuLaw.Migration.TemporaryProtection

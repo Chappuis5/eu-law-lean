@@ -909,4 +909,8 @@ theorem thirteenth_ceased_after_deadline (i : Option Date) (d : Date)
 /-- Art. 8 of Directive 86/560: addressed to the Member States. -/
 def thirteenthAddressees : List String := ["Member States"]
 
+/-- Art. 19 of 32008L0007: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art19Addressees : List String := ["Member States"]
+
 end EuLaw.Tax.OldIndirect

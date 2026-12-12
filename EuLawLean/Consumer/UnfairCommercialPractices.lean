@@ -1132,4 +1132,8 @@ theorem harmed_consumer_compensation (v : Version) (hv : v.atLeast .omnibus = tr
     Remedy.compensation ∈ remedies v true r := by
   simp [remedies, hv]
 
+/-- Art. 21 of 32005L0029: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art21Addressees : List String := ["Member States"]
+
 end EuLaw.Consumer.UnfairCommercialPractices

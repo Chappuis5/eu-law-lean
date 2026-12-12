@@ -851,4 +851,8 @@ def transpositionDeadline (notified : Date) : Date := notified.addMonths 18
     notification date itself is not stated in the texts read. -/
 theorem transposition_1976 : transpositionDeadline ⟨1975, 5, 21⟩ = ⟨1976, 11, 21⟩ := by decide
 
+/-- Art. 12 of 31975L0324: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art12Addressees : List String := ["Member States"]
+
 end EuLaw.InternalMarket.AerosolDispensers

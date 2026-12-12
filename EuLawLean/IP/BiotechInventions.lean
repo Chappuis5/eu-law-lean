@@ -890,4 +890,8 @@ structure Redeposit where
 def Redeposit.permitted (r : Redeposit) : Bool :=
   r.ceasedAvailable && r.budapestTerms && r.signedStatement
 
+/-- Art. 18 of 31998L0044: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art18Addressees : List String := ["Member States"]
+
 end EuLaw.IP.BiotechInventions

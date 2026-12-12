@@ -852,4 +852,8 @@ def appropriationAfter2027Ok (completed : Option Date) : Bool :=
   | none => true
   | some d => decide (periodEnd < d)
 
+/-- Art. 27 of 32025L0050: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art27Addressees : List String := ["Member States"]
+
 end EuLaw.Tax.Fiscalis

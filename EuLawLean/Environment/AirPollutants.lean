@@ -800,4 +800,8 @@ theorem PublicInfo.compliant_includes_assessment_and_effects (i : PublicInfo) (e
   simp only [PublicInfo.compliant, Bool.and_eq_true] at h
   exact ⟨h.1.1.2, h.1.2⟩
 
+/-- Art. 12 of 32004L0107: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art12Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.AirPollutants

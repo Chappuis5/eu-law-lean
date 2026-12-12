@@ -624,4 +624,8 @@ theorem counterexample_not_counted_twice :
       agencyHeadcount { countAtAgency := false, countAtUser := true } 10 40 = 10 := by
   decide
 
+/-- Art. 14 of 32008L0104: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art14Addressees : List String := ["Member States"]
+
 end EuLaw.Social.TemporaryAgencyWork

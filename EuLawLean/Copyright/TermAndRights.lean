@@ -1065,4 +1065,16 @@ def actUnaffected (actDate : Date) : Bool := actDate < ⟨1993, 1, 1⟩
     a legal person designated rightholder (Art. 2(1)) runs under Art. 1(4) of 2006/116. -/
 def programTerm (a : Availability) (author : Authorship) : Term := authorTerm a author
 
+/-! ### Art. 13 of 32001L0084: entry into force -/
+
+/-- Art. 13 of 32001L0084: publication in the Official Journal on 13 October 2001. -/
+def art13Publication : EuLaw.Time.Date := ⟨2001, 10, 13⟩
+
+/-- Art. 13 of 32001L0084: entry into force on the day of its publication, that is 13 October 2001. -/
+def art13EntryIntoForce : EuLaw.Time.Date := ⟨2001, 10, 13⟩
+
+/-- Art. 14 of 32001L0084: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art14Addressees : List String := ["Member States"]
+
 end EuLaw.Copyright.TermAndRights

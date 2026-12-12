@@ -810,4 +810,8 @@ theorem objection_within_96h (r t : Nat) (h : t ≤ r + 96 * 60) :
 theorem no_objection_if_authorised (r t : Nat) : objectionEffective true r t = false := by
   simp [objectionEffective]
 
+/-- Art. 39 of 32014L0041: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art39Addressees : List String := ["Member States"]
+
 end EuLaw.CriminalProcedure.InvestigationOrder

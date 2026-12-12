@@ -1224,4 +1224,20 @@ theorem eks_of_transitive (F : Nat → Nat → Int) (h : ∀ a b c, F a c = F a 
 
 end PPP
 
+/-! ### Art. 15 of 32007R1445: entry into force -/
+
+/-- Art. 15 of 32007R1445: publication in the Official Journal on 20 December 2007. -/
+def art15Publication : EuLaw.Time.Date := ⟨2007, 12, 20⟩
+
+/-- Art. 15 of 32007R1445: entry into force on the twentieth day following its publication, that is 9 January 2008. -/
+def art15EntryIntoForce : EuLaw.Time.Date := ⟨2008, 1, 9⟩
+
+/-! ### Art. 13 of 32013R0549: entry into force -/
+
+/-- Art. 13 of 32013R0549: publication in the Official Journal on 26 June 2013. -/
+def art13Publication : EuLaw.Time.Date := ⟨2013, 6, 26⟩
+
+/-- Art. 13 of 32013R0549: entry into force on the twentieth day following its publication, that is 16 July 2013. -/
+def art13EntryIntoForce : EuLaw.Time.Date := ⟨2013, 7, 16⟩
+
 end EuLaw.Statistics.NationalAccounts

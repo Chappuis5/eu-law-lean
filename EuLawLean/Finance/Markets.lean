@@ -1206,4 +1206,12 @@ theorem spent : governs ⟨2026, 3, 1⟩ ⟨2026, 12, 10⟩ false = false := by 
 
 end Pericles
 
+/-! ### Art. 21 of 32010R1092: entry into force -/
+
+/-- Art. 21 of 32010R1092: publication in the Official Journal on 15 December 2010. -/
+def art21Publication : EuLaw.Time.Date := ⟨2010, 12, 15⟩
+
+/-- Art. 21 of 32010R1092: entry into force on the day following its publication, that is 16 December 2010. -/
+def art21EntryIntoForce : EuLaw.Time.Date := ⟨2010, 12, 16⟩
+
 end EuLaw.Finance.Markets

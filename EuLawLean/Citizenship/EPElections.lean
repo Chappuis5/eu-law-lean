@@ -852,4 +852,16 @@ theorem msReport_before_commission (hol : List Date) (p : ElectoralPeriod)
 def objectionPeriodEnd (hol : List Date) (notified : Date) (extended : Bool) : Nat :=
   periodEnd hol notified (.months (if extended then 4 else 2))
 
+/-! ### Art. 18 of 31993L0109: entry into force -/
+
+/-- Art. 18 of 31993L0109: publication in the Official Journal on 30 December 1993. -/
+def art18Publication : EuLaw.Time.Date := ⟨1993, 12, 30⟩
+
+/-- Art. 18 of 31993L0109: entry into force on the day of its publication, that is 30 December 1993. -/
+def art18EntryIntoForce : EuLaw.Time.Date := ⟨1993, 12, 30⟩
+
+/-- Art. 19 of 31993L0109: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art19Addressees : List String := ["Member States"]
+
 end EuLaw.Citizenship.EPElections

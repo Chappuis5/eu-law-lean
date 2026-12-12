@@ -836,4 +836,8 @@ def transposed (inForce : Option Date) (communicated : Bool) : Bool :=
   | some d => decide (d ≤ transpositionDeadline) && communicated
   | none => false
 
+/-- Art. 18 of 31986L0278: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art18Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.SewageSludge

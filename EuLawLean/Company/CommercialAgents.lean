@@ -775,4 +775,8 @@ theorem damages_exceed_cap :
     ∃ f d, indemnityCap f.history < indemnityPlusDamages f d :=
   ⟨⟨true, true, true, 100, [10]⟩, 1000, by decide⟩
 
+/-- Art. 23 of 31986L0653: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art23Addressees : List String := ["Member States"]
+
 end EuLaw.Company.CommercialAgents

@@ -1182,4 +1182,8 @@ theorem etd_needs_road_charges {d : Date} {rate n03 : Nat} {be : Bool}
   simp [EuLaw.Tax.Excise.commercialRateLawful, chargesGoodsVehicles] at h
   exact h.2
 
+/-- Art. 14 of 31999L0062: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art14Addressees : List String := ["Member States"]
+
 end EuLaw.Transport.RoadCharging

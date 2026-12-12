@@ -495,4 +495,12 @@ def transmissionDeadline (w : Wave) (state : MemberState) (necessary : Bool)
   Reg1182_71.periodEndDate holidays ⟨w.year state necessary, 12, 31⟩
     (.months (if w == .first then 15 else 12))
 
+/-! ### Art. 21 of 32018R1091: entry into force -/
+
+/-- Art. 21 of 32018R1091: publication in the Official Journal on 7 August 2018. -/
+def art21Publication : EuLaw.Time.Date := ⟨2018, 8, 7⟩
+
+/-- Art. 21 of 32018R1091: entry into force on the twentieth day following its publication, that is 27 August 2018. -/
+def art21EntryIntoForce : EuLaw.Time.Date := ⟨2018, 8, 27⟩
+
 end EuLaw.Agriculture.IntegratedFarmStatistics

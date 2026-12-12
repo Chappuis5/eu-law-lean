@@ -817,4 +817,8 @@ theorem legacy_no_policy (f : Facility) (w : ExtractiveWaste) (m : Bool)
     all_goals (split <;> simp)
   · simp [duties, hl, h6]
 
+/-- Art. 27 of 32006L0021: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art27Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.MiningWaste
