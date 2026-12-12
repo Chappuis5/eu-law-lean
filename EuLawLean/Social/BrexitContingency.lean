@@ -49,7 +49,8 @@ with the decision function `appliesOn` and the theorem `never_applied`. During t
 period (Art. 126 of the Withdrawal Agreement: until 31 December 2020) Union law continued to apply
 to and in the United Kingdom (Art. 127(1)), and the coordination of social security for persons
 in a cross-border situation involving the United Kingdom is governed by Title III of Part Two of
-the Withdrawal Agreement, which is not modelled here.
+the Withdrawal Agreement ("Coordination of social security systems", Arts. 30 to 36), which is
+not modelled here.
 
 ## What is modelled
 
@@ -391,7 +392,9 @@ open EuLaw.Social.CoordinationPrinciples (SecurityBranch listedBranch FactKind f
 /-- Art. 3: the Regulation applies to all branches of Art. 3 of Regulation 883/2004, in the
     version applicable to the situations it governs, all before its date of application: point
     (a) of Art. 3(1) then read "sickness benefits"; "sickness and long-term care benefits"
-    applies only from 2 November 2028 (`CoordinationPrinciples.listedBranch`). -/
+    applies only from 2 November 2028 (`CoordinationPrinciples.listedBranch`). Long-term care is
+    therefore not a separate listed branch here; whether a given long-term care benefit is a
+    sickness benefit is an input, as in `CoordinationPrinciples.NationalBenefit`. -/
 def matterCovered (b : SecurityBranch) : Bool := listedBranch .current b
 
 /-- The ten branches of Art. 3(1)(a) to (j) of Regulation 883/2004 in its 2019 version. -/
@@ -400,7 +403,7 @@ def branches : List SecurityBranch :=
     .deathGrant, .unemployment, .preRetirement, .family]
 
 /-- Art. 3: exactly the ten branches of the 2019 version are covered; long-term care is not a
-    branch of its own. -/
+    separate listed branch (a long-term care benefit may still be a sickness benefit). -/
 theorem matters_covered (b : SecurityBranch) :
     matterCovered b = true ↔ b ∈ branches := by
   cases b <;> decide

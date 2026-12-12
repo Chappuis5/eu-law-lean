@@ -77,8 +77,8 @@ def britishInGermany : Insured := ‚ü®.unitedKingdom, .beforeApplication, false‚ü
 
 /-! ## Art. 3: matters covered -/
 
--- The ten branches of the 2019 version are covered; long-term care benefits are not a branch
--- of their own before 2 November 2028.
+-- The ten branches of the 2019 version are covered; long-term care is not a separate listed
+-- branch before 2 November 2028 (a long-term care benefit may still be a sickness benefit).
 #guard branches.length == 10
 #guard branches.all matterCovered
 #guard !matterCovered .longTermCare
