@@ -60,12 +60,13 @@ Assumptions (also stated at each definition):
   contributions alone give (Case 22/81 Browning); `none` stands for a legislation without one.
 * Art. 59(2): only upward adjustments by a percentage or a fixed amount are modelled.
 
-Not modelled: Art. 51 (special schemes and the insurance condition), Art. 53(3)(b) procedures
-and the proviso of Art. 55(1)(a) on the status of pensioner (both left to the Implementing
-Regulation), Art. 55(3) beyond the amounts taken into account (the effect of the national rule
-is an input), Art. 56(1)(b) to (d) and (2) (overlapping periods, calculation bases, capital
-schemes, revalorisation of elements), Art. 60 (civil servants), the content of Annexes VIII, IX
-and XI, and Art. 10 of Regulation (EC) No 987/2009 (benefits mutually reduced).
+Arts. 51, 56(1)(c), (d) and (2), and 60 (special schemes, calculation bases, capital schemes,
+civil servants) are in `EuLawLean/Social/PensionSpecialSchemes.lean`.
+
+Not modelled: Art. 53(3)(b) procedures and the proviso of Art. 55(1)(a) on the status of
+pensioner (both left to the Implementing Regulation), Art. 55(3) beyond the amounts taken into
+account (the effect of the national rule is an input), the content of Annexes VIII, IX and XI,
+and Art. 10 of Regulation (EC) No 987/2009 (benefits mutually reduced).
 -/
 
 namespace EuLaw.Social.PensionCoordination

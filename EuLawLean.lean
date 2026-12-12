@@ -1819,3 +1819,5 @@ import EuLawLean.Transport.RhineMembership
 import EuLawLean.Transport.RhineMembershipTests
 import EuLawLean.Social.PensionCoordination
 import EuLawLean.Social.PensionCoordinationTests
+import EuLawLean.Social.PensionSpecialSchemes
+import EuLawLean.Social.PensionSpecialSchemesTests
