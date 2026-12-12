@@ -203,7 +203,8 @@ def lu : FamilyApplication :=
 -- France must take a position by Thursday 8 April 2027 (two months from the receipt, not from
 -- the date of the application, which counts as its date of claim under Art. 68(3)(b)).
 #guard positionDeadline lu == ⟨2027, 4, 8⟩
--- While the time limit runs, Luxembourg pays the differential supplement 350, France nothing.
+-- While the time limit runs, Luxembourg pays the differential supplement 350, France nothing
+-- (Art. 68(3)(a) of the basic Regulation; stated reading).
 #guard stage lu ⟨2027, 3, 1⟩ == .awaitingPosition
 #guard payments lu ⟨2027, 3, 1⟩ == ⟨350, 0⟩
 -- Silence on 8 April: still running. On 9 April the provisional decision applies: France pays
@@ -215,7 +216,8 @@ def lu : FamilyApplication :=
 #guard stage { lu with position := some (.agrees, ⟨2027, 3, 1⟩) } ⟨2027, 3, 2⟩
   == .provisionalDecisionApplies
 -- France disagrees on 1 March: difference of views; the institution of the children's residence
--- (France) pays its benefits provisionally (Art. 6(2)).
+-- (France) pays its benefits provisionally (Art. 6(2)); Luxembourg pays nothing meanwhile (stated
+-- reading).
 #guard stage { lu with position := some (.disagrees, ⟨2027, 3, 1⟩) } ⟨2027, 3, 2⟩
   == .differenceOfViews
 #guard payments { lu with position := some (.disagrees, ⟨2027, 3, 1⟩) } ⟨2027, 3, 2⟩ == ⟨0, 250⟩
@@ -236,7 +238,7 @@ def fr : FamilyApplication :=
 #guard payments { lu with supplementDue := false } ⟨2027, 4, 9⟩ == ⟨0, 250⟩
 
 -- Para. 4 with Art. 6(3): a difference of views arising on 31 January 2027 may go to the
--- Administrative Commission from 28 February 2027; referred on 1 March, it seeks reconciliation by
+-- Administrative Commission from 28 February 2027 (stated reading; otherwise 1 March); referred on 1 March, it seeks reconciliation by
 -- Wednesday 1 September 2027.
 #guard earliestReferral ⟨2027, 1, 31⟩ == ⟨2027, 2, 28⟩
 #guard reconciliationDeadline [] ⟨2027, 3, 1⟩ == ⟨2027, 9, 1⟩
@@ -249,12 +251,13 @@ def fr : FamilyApplication :=
 -- 4 June 2029.
 #guard statementDeadline [] ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ == ⟨2027, 6, 15⟩
 #guard statementDeadline [] ⟨2028, 12, 2⟩ ⟨2028, 12, 4⟩ == ⟨2029, 6, 4⟩
--- Para. 1: the other parent applies because the entitled parent does not; from 2 November 2028
--- not for a child-raising benefit of Annex XIII, Part I (Art. 68b of the basic Regulation).
-#guard applicationTakenIntoAccount ⟨2027, 2, 1⟩ .otherParent false true
-#guard !applicationTakenIntoAccount ⟨2029, 2, 1⟩ .otherParent false true
-#guard applicationTakenIntoAccount ⟨2029, 2, 1⟩ .otherParent false false
-#guard !applicationTakenIntoAccount ⟨2027, 2, 1⟩ .guardian true false
+-- Para. 1: the other parent applies because the entitled parent does not. For a child born on
+-- 3 March 2029, not for a child-raising benefit of Annex XIII, Part I (Art. 68b of the basic
+-- Regulation); for a child born on 20 May 2027 the earlier Chapter 8 still applies (Art. 87b(7)).
+#guard applicationTakenIntoAccount ⟨2027, 5, 20⟩ .otherParent false true
+#guard !applicationTakenIntoAccount ⟨2029, 3, 3⟩ .otherParent false true
+#guard applicationTakenIntoAccount ⟨2029, 3, 3⟩ .otherParent false false
+#guard !applicationTakenIntoAccount ⟨2027, 5, 20⟩ .guardian true false
 
 /-! ## Art. 61 -/
 

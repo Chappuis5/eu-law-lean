@@ -97,8 +97,15 @@ Assumptions (also stated at each definition):
   disagreement may still open the procedure of para. 4 is not decided here.
 * Art. 60(3): while the forwarded institution has not yet taken a position, the institution to
   which the application was made provides only the differential supplement, as Art. 68(3)(a) of
-  the basic Regulation says; any provisional award under Art. 7 of the implementing Regulation
-  is not modelled.
+  the basic Regulation says, so the family receives less than the higher amount for up to two
+  months; any provisional award under Art. 7 of the implementing Regulation is not modelled.
+* Art. 60(4) with Art. 6(2): during a difference of views, only the institution of the
+  children's residence pays, the benefits of its own legislation; the other institution does not
+  pay a differential supplement in the meantime, although it would owe at least that supplement
+  whichever legislation finally has priority. This is the literal reading of Art. 6(2).
+* Art. 6(3): the matter may go to the Administrative Commission from the date one month after the
+  difference of views arose (31 January gives 28 February); the other reading, once the month has
+  fully elapsed, gives the day after.
 * Art. 70: "within six months of the end of the calendar half-year" is computed with Art. 3 of
   Regulation 1182/71 from the last day of the half-year, so a time limit running from 30 June
   ends on 30 December (moved to the next working day if needed). The other reading, the end of the
@@ -108,6 +115,13 @@ Assumptions (also stated at each definition):
   reimbursement period, not month by month.
 * Art. 61 with Art. 69(1) of the basic Regulation: among legislations with equal periods, the one
   listed first is examined first.
+
+Art. 87b(6) and (7) of the basic Regulation are the counterpart of Art. 94a(1): Title III,
+Chapter 6, in its earlier version continues to apply to unemployment benefits applied for before
+the dates of application of Art. 91, and Chapter 8 in its earlier version to family benefits for
+children born before 2 November 2028. Art. 55 has no such rule: its new version applies from
+2 November 2028 to every situation, including those still governed by the earlier Art. 65a of the
+basic Regulation, to which the new Art. 55 no longer refers; the model follows the text.
 
 Inputs taken from the basic Regulation (modelled in other pull requests): the conditions and the
 retention period of Arts. 61 to 65, the seven-day registration period of Art. 64(1)(b) and its
@@ -141,7 +155,9 @@ def luxembourgEnd (prolonged : Bool) : Date :=
     to unemployment benefits applied for on `application`, for a person whose competent Member
     State during the last activity was `lastCompetent`. The earlier version continues to apply to
     applications submitted before 2 November 2028 and, for Luxembourg, until the end of its
-    timeframe. -/
+    timeframe. Art. 87b(6) of the basic Regulation keeps Title III, Chapter 6, of that Regulation
+    in its earlier version for the same applications, so the reimbursement of its former
+    Art. 65(6) and (7) still exists for them. -/
 def transitionalVersion (application d : Date) (lastCompetent : MemberState) (prolonged : Bool) :
     Version :=
   if lastCompetent = .LU then
@@ -821,13 +837,16 @@ inductive Applicant where
 
 /-- Art. 60(1), third sentence: an application submitted by the other parent, a person treated as
     a parent or a guardian is taken into account where the person entitled does not exercise the
-    right. From 2 November 2028, Art. 68b(1) of the basic Regulation excludes this for the
-    child-raising benefits listed in Part I of its Annex XIII (`annexXIIIPartI`, input). -/
-def applicationTakenIntoAccount (d : Date) (who : Applicant)
+    right. Art. 68b(1) of the basic Regulation, which applies from 2 November 2028, excludes this
+    for the child-raising benefits listed in Part I of its Annex XIII (`annexXIIIPartI`, input);
+    under Art. 87b(7) of the basic Regulation, Chapter 8 in its earlier version continues to apply
+    to family benefits for children born before 2 November 2028, so the exclusion depends on the
+    child's date of birth. -/
+def applicationTakenIntoAccount (childBorn : Date) (who : Applicant)
     (entitledExercises annexXIIIPartI : Bool) : Bool :=
   match who with
   | .entitledPerson => true
-  | _ => !entitledExercises && !(versionOn d == .reformed && annexXIIIPartI)
+  | _ => !entitledExercises && !(versionOn childBorn == .reformed && annexXIIIPartI)
 
 /-- Art. 60(2) and (3): what the institution to which the application is made concludes, on the
     basis of the whole family's situation (Art. 60(1), second sentence, and para. 2, first
@@ -940,7 +959,9 @@ def provisionalPayer (a : FamilyApplication) : MemberState :=
     * Provisional decision applies: the other institution pays the benefits of its legislation and
       informs the first, which pays the differential supplement.
     * Difference of views: the institution of the children's residence pays its benefits
-      provisionally (Art. 6(2)). -/
+      provisionally (Art. 6(2)), and the other institution pays nothing in the meantime, not even
+      the differential supplement it would owe whichever legislation finally has priority
+      (literal reading of Art. 6(2), stated as an assumption). -/
 def payments (a : FamilyApplication) (asOf : Date) : Payments :=
   let sup (prio own : Nat) := if a.supplementDue then differentialSupplement prio own else 0
   match stage a asOf with
@@ -952,8 +973,10 @@ def payments (a : FamilyApplication) (asOf : Date) : Payments :=
     else ⟨a.firstAmount, 0⟩
 
 /-- Art. 6(3), as applied by Art. 60(4): the earliest date on which the competent authorities may
-    bring the difference of views before the Administrative Commission, one month after it
-    arose. -/
+    bring the difference of views before the Administrative Commission. Reading: "no earlier
+    than one month after" the date on which it arose is the same date one month later (the last
+    day of a shorter month); the other reading, once the month has fully elapsed, gives the day
+    after. -/
 def earliestReferral (arose : Date) : Date := arose.addMonths 1
 
 /-- Art. 6(3): the Administrative Commission seeks to reconcile the points of view within six
@@ -1062,8 +1085,9 @@ theorem derived_needs_inaction (d : Date) (w : Applicant) (x : Bool) (hw : w ≠
     applicationTakenIntoAccount d w true x = false := by
   cases w <;> simp_all [applicationTakenIntoAccount]
 
-/-- Art. 68b(1) of the basic Regulation: before 2 November 2028 it does not restrict Art. 60(1). -/
-theorem art68b_not_yet (d : Date) (w : Applicant) (h : d < reformDate) :
+/-- Art. 87b(7) of the basic Regulation: for a child born before 2 November 2028, Art. 68b(1)
+    never restricts Art. 60(1), even after that date. -/
+theorem art68b_older_children (d : Date) (w : Applicant) (h : d < reformDate) :
     applicationTakenIntoAccount d w false true = true := by
   have : versionOn d = .current := by
     have : ¬ reformDate ≤ d := fun h' => by
