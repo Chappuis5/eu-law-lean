@@ -398,6 +398,8 @@ import EuLawLean.Social.UnemploymentBenefits
 import EuLawLean.Social.UnemploymentBenefitsTests
 import EuLawLean.Social.ELA
 import EuLawLean.Social.ELATests
+import EuLawLean.Social.AdministrativeCommission
+import EuLawLean.Social.AdministrativeCommissionTests
 import EuLawLean.Social.WorkingTime
 import EuLawLean.Social.WorkTimeTests
 import EuLawLean.Social.ImplementingGeneralProvisions
