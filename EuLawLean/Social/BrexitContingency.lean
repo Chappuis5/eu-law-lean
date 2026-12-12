@@ -1,6 +1,7 @@
 import EuLawLean.Time.Calendar
 import EuLawLean.Institutions.OfficialJournal
 import EuLawLean.Social.SocialSecurity
+import EuLawLean.Social.CoordinationPrinciples
 
 /-!
 # Regulation (EU) 2019/500: Brexit contingency measures in social security coordination
@@ -58,20 +59,24 @@ the Withdrawal Agreement, which is not modelled here.
    no-deal scenarios (30 March 2019, 13 April 2019, 1 November 2019 and 1 February 2020 as first
    days without the Treaties).
 2. Art. 2: persons covered, points (a) and (b), family members and survivors.
-3. Art. 3: the ten branches of Art. 3(1) of Regulation 883/2004.
+3. Art. 3: the ten branches of Art. 3(1) of Regulation 883/2004 as it stood in 2019.
 4. Art. 4: equality of treatment for situations before the date of application.
-5. Art. 5(1) and (2): assimilation of benefits, income, facts and events in the United Kingdom,
-   and aggregation of United Kingdom periods completed before the date of application.
+5. Art. 5(1) and (2): when benefits, income, facts and events in the United Kingdom are
+   assimilated (periods are not facts: they count only by aggregation), and aggregation of
+   United Kingdom periods completed before the date of application.
 6. Art. 6: which conventions between the United Kingdom and Member States the Regulation leaves
    unaffected.
 7. Art. 7: the date of the Commission report, which never fell due.
 
-Arts. 4 to 6 of Regulation 883/2004, to which Arts. 4 and 5 refer, are restated here in the small
-form needed (equal treatment with nationals, assimilation, aggregation), from the consolidated
-text `02004R0883-20190731`, the version in force when this Regulation could have applied; Arts. 4
-to 6 read the same in `02004R0883-20261101`. A shared model of those articles
-(`EuLawLean/Social/CoordinationPrinciples.lean`) is proposed in a separate pull request and was
-not on `main` when this module was written.
+Arts. 3 to 6 of Regulation 883/2004, to which Arts. 3 to 5 refer, are read in the consolidated
+text `02004R0883-20190731`, the version in force when this Regulation could have applied (Arts. 4
+to 6 read the same in `02004R0883-20261101`). This module reuses `CoordinationPrinciples` for
+Art. 3(1) (`SecurityBranch`, `listedBranch`) and Art. 5(b) (`factAssimilated`) of Regulation
+883/2004, and `SocialSecurity.total` for the sum of aggregated periods. Art. 4 of Regulation
+883/2004 is restated here in a small form, because `CoordinationPrinciples.Status` has no value
+for the United Kingdom nationals of Art. 2(b); the effect of an assimilated benefit or income
+(`CoordinationPrinciples.effectApplies`) needs a `MemberState` of origin, which the United
+Kingdom is not, so only the condition for assimilation is modelled.
 
 ## Assumptions
 
@@ -381,31 +386,23 @@ theorem third_country_only_derived (s : Subjection) (u : Bool) (i : Insured)
 
 /-! ## Art. 3: matters covered -/
 
-/-- Art. 3(1) of Regulation 883/2004, in the version in force in 2019 (`02004R0883-20190731`;
-    Regulation (EU) 2026/2359 later added long-term care benefits to point (a)). -/
-inductive Branch where
-  | sickness
-  | maternityPaternity
-  | invalidity
-  | oldAge
-  | survivors
-  | accidentsAtWork
-  | deathGrants
-  | unemployment
-  | preRetirement
-  | family
-  deriving DecidableEq, Repr
+open EuLaw.Social.CoordinationPrinciples (SecurityBranch listedBranch FactKind factAssimilated)
 
-/-- The ten branches, in the order of Art. 3(1)(a) to (j) of Regulation 883/2004. -/
-def branches : List Branch :=
+/-- Art. 3: the Regulation applies to all branches of Art. 3 of Regulation 883/2004, in the
+    version applicable to the situations it governs, all before its date of application: point
+    (a) of Art. 3(1) then read "sickness benefits"; "sickness and long-term care benefits"
+    applies only from 2 November 2028 (`CoordinationPrinciples.listedBranch`). -/
+def matterCovered (b : SecurityBranch) : Bool := listedBranch .current b
+
+/-- The ten branches of Art. 3(1)(a) to (j) of Regulation 883/2004 in its 2019 version. -/
+def branches : List SecurityBranch :=
   [.sickness, .maternityPaternity, .invalidity, .oldAge, .survivors, .accidentsAtWork,
-    .deathGrants, .unemployment, .preRetirement, .family]
+    .deathGrant, .unemployment, .preRetirement, .family]
 
-/-- Art. 3: the Regulation applies to all branches of Art. 3 of Regulation 883/2004. -/
-def matterCovered (_ : Branch) : Bool := true
-
-/-- Art. 3: every branch of social security is covered, and the list has all ten. -/
-theorem all_branches (b : Branch) : matterCovered b = true ∧ b ∈ branches := by
+/-- Art. 3: exactly the ten branches of the 2019 version are covered; long-term care is not a
+    branch of its own. -/
+theorem matters_covered (b : SecurityBranch) :
+    matterCovered b = true ↔ b ∈ branches := by
   cases b <;> decide
 
 /-! ## Art. 4: equality of treatment -/
@@ -439,25 +436,44 @@ theorem no_equal_treatment_after (r : Reading) (s : Scenario) (p : Person) (d : 
 
 /-! ## Art. 5(1): assimilation of benefits, income, facts and events -/
 
-/-- A benefit or income acquired, or a fact or event that occurred, with legal effects under the
-    legislation of the competent Member State. -/
-structure Fact where
-  place : Place
-  date : Date
-  deriving DecidableEq, Repr
+/-- The condition this Regulation sets for anything that happened in the United Kingdom: the
+    Regulation applies, the competent State is bound by it, the person is covered (Art. 2) and
+    the date is before the date of application (Arts. 4 and 5). -/
+def ukBeforeApplication (r : Reading) (s : Scenario) (competent : MemberState) (p : Person)
+    (d : Date) : Bool :=
+  appliesRegulation competent && everApplies r s && covered p &&
+    decide (d < dateOfApplication r s)
 
-/-- Art. 5(1) of this Regulation with Art. 5 of Regulation 883/2004: the competent State takes
-    account of the fact as if it had occurred in its territory. A fact in a State applying
-    Regulation 883/2004 counts under that Regulation itself; a fact in the United Kingdom counts
-    under this Regulation if it occurred before the date of application, the person is covered
-    and the competent State is bound. -/
-def assimilated (r : Reading) (s : Scenario) (competent : MemberState) (p : Person)
-    (f : Fact) : Bool :=
-  match f.place with
-  | .state _ => true
-  | .unitedKingdom =>
-    appliesRegulation competent && everApplies r s && covered p &&
-      decide (f.date < dateOfApplication r s)
+/-- Art. 5(1) of this Regulation with Art. 5(a) of Regulation 883/2004: a benefit acquired under
+    United Kingdom legislation or an income acquired in the United Kingdom on the given date is
+    treated as one acquired in another Member State. -/
+def ukReceiptAssimilated (r : Reading) (s : Scenario) (competent : MemberState) (p : Person)
+    (acquired : Date) : Bool :=
+  ukBeforeApplication r s competent p acquired
+
+/-- Art. 5(1) of this Regulation with Art. 5(b) of Regulation 883/2004: the competent State
+    takes account of a fact or event that occurred in the United Kingdom on the given date as
+    though it had taken place in its own territory (`CoordinationPrinciples.factAssimilated` on
+    the competent State). -/
+def ukFactAssimilated (r : Reading) (s : Scenario) (competent : MemberState) (p : Person)
+    (kind : FactKind) (occurred : Date) : Bool :=
+  ukBeforeApplication r s competent p occurred &&
+    factAssimilated ⟨kind, .memberState competent⟩
+
+/-- Art. 5(1) with recital 10 of Regulation 883/2004: a United Kingdom period is never brought in
+    as a fact; it counts only by aggregation under Art. 5(2). -/
+theorem uk_period_not_a_fact (r : Reading) (s : Scenario) (c : MemberState) (p : Person)
+    (d : Date) : ukFactAssimilated r s c p .period d = false := by
+  simp [ukFactAssimilated, factAssimilated]
+
+/-- Art. 5(1): a fact or event in the United Kingdom before the date of application, for a
+    covered person and a bound State, is assimilated exactly when the Regulation applies. -/
+theorem uk_event_assimilated (r : Reading) (s : Scenario) (c : MemberState) (p : Person)
+    (d : Date) (hc : appliesRegulation c = true) (hp : covered p = true)
+    (hd : d < dateOfApplication r s) :
+    ukFactAssimilated r s c p .factOrEvent d = everApplies r s := by
+  simp [ukFactAssimilated, ukBeforeApplication, factAssimilated,
+    CoordinationPrinciples.Place.inMemberState, hc, hp, hd]
 
 /-! ## Art. 5(2): aggregation of periods -/
 
@@ -478,9 +494,7 @@ def counted (r : Reading) (s : Scenario) (competent : MemberState) (p : Person)
     (q : Period) : Bool :=
   match q.place with
   | .state _ => true
-  | .unitedKingdom =>
-    appliesRegulation competent && everApplies r s && covered p &&
-      decide (q.lastDay < dateOfApplication r s)
+  | .unitedKingdom => ukBeforeApplication r s competent p q.lastDay
 
 /-- Art. 5(2): the months taken into account, summed with `SocialSecurity.total`. -/
 def aggregatedMonths (r : Reading) (s : Scenario) (competent : MemberState) (p : Person)
@@ -522,7 +536,7 @@ theorem aggregation_adds (r : Reading) (s : Scenario) (c : MemberState) (p : Per
 theorem no_uk_aggregation_on_facts (r : Reading) (c : MemberState) (p : Person)
     (q : Period) (h : q.place = .unitedKingdom) : counted r actual c p q = false := by
   have : everApplies r actual = false := by cases r <;> decide
-  simp [counted, h, this]
+  simp [counted, ukBeforeApplication, h, this]
 
 /-- Art. 5(2): a United Kingdom period ending on or after the date of application never counts. -/
 theorem uk_period_after_not_counted (r : Reading) (s : Scenario) (c : MemberState) (p : Person)
@@ -532,13 +546,13 @@ theorem uk_period_after_not_counted (r : Reading) (s : Scenario) (c : MemberStat
     show ¬ q.lastDay.toDays < (dateOfApplication r s).toDays
     have : (dateOfApplication r s).toDays ≤ q.lastDay.toDays := hl
     omega
-  simp [counted, h, this]
+  simp [counted, ukBeforeApplication, h, this]
 
 /-- Assumption on the States bound: an institution of Switzerland (or of an EEA EFTA State) does
     not aggregate United Kingdom periods under this Regulation. -/
 theorem switzerland_not_bound (r : Reading) (s : Scenario) (p : Person) (q : Period)
     (h : q.place = .unitedKingdom) : counted r s .CH p q = false := by
-  simp [counted, h, appliesRegulation]
+  simp [counted, ukBeforeApplication, h, appliesRegulation]
 
 /-! ## Art. 6: relations with other coordination instruments -/
 

@@ -77,8 +77,11 @@ def britishInGermany : Insured := ⟨.unitedKingdom, .beforeApplication, false�
 
 /-! ## Art. 3: matters covered -/
 
+-- The ten branches of the 2019 version are covered; long-term care benefits are not a branch
+-- of their own before 2 November 2028.
 #guard branches.length == 10
 #guard branches.all matterCovered
+#guard !matterCovered .longTermCare
 
 /-! ## Art. 4: equality of treatment -/
 
@@ -94,11 +97,17 @@ def britishInGermany : Insured := ⟨.unitedKingdom, .beforeApplication, false�
 /-! ## Art. 5(1): assimilation -/
 
 -- A United Kingdom benefit received in 2018 by the French worker, with France competent.
-#guard assimilated .firstDayWithout noDealMarch2019 .FR (.insured frenchWorker)
-  ⟨.unitedKingdom, ⟨2018, 1, 1⟩⟩
--- An event in the United Kingdom after the date of application is not assimilated.
-#guard !assimilated .firstDayWithout noDealMarch2019 .FR (.insured frenchWorker)
-  ⟨.unitedKingdom, ⟨2019, 6, 1⟩⟩
+#guard ukReceiptAssimilated .firstDayWithout noDealMarch2019 .FR (.insured frenchWorker)
+  ⟨2018, 1, 1⟩
+-- An accident at work in the United Kingdom in 2018 counts in France as a French one; one in
+-- June 2019, after the date of application, does not.
+#guard ukFactAssimilated .firstDayWithout noDealMarch2019 .FR (.insured frenchWorker)
+  .factOrEvent ⟨2018, 1, 1⟩
+#guard !ukFactAssimilated .firstDayWithout noDealMarch2019 .FR (.insured frenchWorker)
+  .factOrEvent ⟨2019, 6, 1⟩
+-- On the facts nothing was assimilated under this Regulation.
+#guard !ukFactAssimilated .lastDayWith actual .FR (.insured frenchWorker) .factOrEvent
+  ⟨2018, 1, 1⟩
 
 /-! ## Art. 5(2): aggregation -/
 
