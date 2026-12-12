@@ -1873,3 +1873,5 @@ import EuLawLean.Social.Invalidity
 import EuLawLean.Social.InvalidityTests
 import EuLawLean.Environment.WaterReuse
 import EuLawLean.Environment.WaterReuseTests
+import EuLawLean.Food.ActiveFoodContact
+import EuLawLean.Food.ActiveFoodContactTests
