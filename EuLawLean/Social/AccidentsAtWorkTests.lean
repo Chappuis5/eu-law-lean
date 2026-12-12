@@ -188,8 +188,19 @@ def french : Provision :=
 #guard art42Met .FR { deathInTerritory := true } .ES .FR .FR
 -- The widow lives in Portugal; a condition that she live in France does not apply.
 #guard art42Met .FR { entitledResident := true } .FR .PT .FR
--- A pensioner whose benefits in kind are borne by the German institution (Arts. 24 and 25)
--- dies while resident in Spain: deemed resident in Germany.
+-- A pensioner with a German pension only, resident in Spain and not entitled to benefits in
+-- kind there in his own right: the German institution bears the cost of his benefits in kind
+-- (Art. 24), so it provides the death grant, as though he had resided in Germany.
+def retiree : EuLaw.Social.PensionersSickness.Pensioner :=
+  { residence := .ES, entitledInResidence := false, residenceBasedScheme := false,
+    pensions := [{ state := .DE, entitledInKind := true, months := 480, lastSubject := 1 }] }
+#guard art43State retiree == some .DE
 #guard art43Met .DE { deceasedResident := true } .ES .ES .ES
+-- With a Spanish pension as well and a right in Spain, Art. 23 applies: no Art. 43 case.
+def retireeInSpain : EuLaw.Social.PensionersSickness.Pensioner :=
+  { residence := .ES, entitledInResidence := true, residenceBasedScheme := false,
+    pensions := [{ state := .ES, entitledInKind := true, months := 120, lastSubject := 2 },
+                 { state := .DE, entitledInKind := true, months := 360, lastSubject := 1 }] }
+#guard art43State retireeInSpain == none
 
 end EuLaw.Social.AccidentsAtWorkTests

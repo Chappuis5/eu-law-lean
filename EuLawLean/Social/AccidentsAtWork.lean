@@ -1,4 +1,4 @@
-import EuLawLean.Social.SocialSecurity
+import EuLawLean.Social.PensionersSickness
 
 /-!
 # Accidents at work, occupational diseases and death grants in Regulation (EC) No 883/2004
@@ -48,11 +48,14 @@ The model selects the version by the date of the situation with `versionOn`. On
    conditions of the equivalence of earlier or later accidents (para. 3).
 7. Art. 41: reimbursement on actual costs, or by agreement.
 8. Arts. 42 and 43: death grants, the deemed place of death and the deemed residence of a
-   pensioner.
+   pensioner, with the institution responsible under Arts. 24 and 25 taken from
+   `PensionersSickness`.
 
-The sickness chapter (Arts. 17 to 35) is modelled in full in another module (pull requests on
-Arts. 17 to 21 and 31 to 35, and on Arts. 22 to 30). Here only the rules to which Arts. 36, 41
-and 43 refer are restated, in small local definitions.
+The sickness chapter is modelled in `EuLawLean/Social/SicknessBenefits.lean` (Arts. 17 to 21
+and 31 to 35) and `EuLawLean/Social/PensionersSickness.lean` (Arts. 22 to 30). The rules of
+Arts. 17 to 20 and 35 to which Arts. 36 and 41 refer are restated here in small local
+definitions, as far as this Chapter needs them; Art. 43 takes the institution responsible under
+Arts. 24 and 25 from `PensionersSickness.outcome`.
 
 Assumptions (also stated at each definition):
 * Art. 36(2) is read literally: a person who resides or stays in a Member State other than the
@@ -83,8 +86,7 @@ Assumptions (also stated at each definition):
 Not modelled: national law (what an accident at work or an occupational disease is, the
 conditions of entitlement, the amounts, the degree of incapacity and how degrees combine), the
 list of benefits of Art. 19(2), Art. 20(2) to (4) and Art. 18(2) (Art. 36(1) does not refer to
-them), the institution responsible for the cost of benefits in kind under Arts. 24 and 25 (an
-input of Art. 43), and the implementing rules of Regulation (EC) No 987/2009, Arts. 33 to 42
+them), and the implementing rules of Regulation (EC) No 987/2009, Arts. 33 to 42
 (procedures, disputes on the occupational nature of the accident (Art. 35), the procedure going
 back from Member State to Member State for an occupational disease (Art. 36(2) and (3)),
 advance payments (Art. 37), claims for death grants (Art. 42)) and Annex 2 to that Regulation
@@ -107,7 +109,7 @@ inductive Care where
     person needs during a stay are benefits which become necessary during the stay. Former text:
     "on medical grounds" only; text applicable from 2 November 2028: "on medical grounds or due
     to the need for long-term care". `none` stands for benefits which do not become necessary
-    during the stay. The full model of Art. 19 is in the sickness module. -/
+    during the stay. The full model of Art. 19 is in `SicknessBenefits`. -/
 def art19Necessary : Version → Option Care → Bool
   | _, some .medical => true
   | .reformed, some .longTermCare => true
@@ -122,10 +124,10 @@ def authorisationRequired : Version → Care → Bool
   | .current, _ => true
   | .reformed, k => k == .medical
 
-/-- Art. 20(2), second sentence, stated here for comparison (its full model is in the sickness
-    module): the authorisation must be accorded where the treatment is among the benefits
-    provided for by the legislation of the Member State of residence and cannot be given there
-    within a medically justifiable time limit. -/
+/-- Art. 20(2), second sentence, stated here for comparison (its full model is in
+    `SicknessBenefits`): the authorisation must be accorded where the treatment is among the
+    benefits provided for by the legislation of the Member State of residence and cannot be given
+    there within a medically justifiable time limit. -/
 def art20MustGrant (inBasketOfResidence availableInTime : Bool) : Bool :=
   inBasketOfResidence && !availableInTime
 
@@ -766,7 +768,7 @@ inductive ReimbursementBasis where
   | fixedAmounts
   deriving DecidableEq, Repr
 
-/-- Art. 35(2), stated here for comparison (its full model is in the sickness module): for
+/-- Art. 35(2), stated here for comparison (its full model is in `SicknessBenefits`): for
     sickness benefits, fixed amounts for the Member States whose legal or administrative
     structures make reimbursement on actual expenditure not appropriate. -/
 def sicknessBasis (fixedAmountState : Bool) : ReimbursementBasis :=
@@ -832,12 +834,55 @@ def art42Met (competent : MemberState) (t : Territorial)
   territorialMet competent { t with entitledResident := false } competent competent
     deceasedResidence
 
+theorem pick_mem (l : List PensionersSickness.PensionSource)
+    (c : PensionersSickness.PensionSource) (h : PensionersSickness.pick l = some c) : c ∈ l := by
+  induction l with
+  | nil => simp [PensionersSickness.pick] at h
+  | cons a l ih =>
+    simp only [PensionersSickness.pick] at h
+    split at h
+    · cases h; simp
+    · split at h
+      · rename_i b hb _
+        cases h; exact List.mem_cons_of_mem _ (ih hb)
+      · cases h; simp
+
+/-- Art. 43(1): the Member State of the institution responsible for the cost of the pensioner's
+    benefits in kind under Arts. 24 and 25, from `PensionersSickness.outcome`. Under Art. 23,
+    and under the residual case where the Member State of residence keeps the cost, the pensioner
+    resides in that State and Art. 43 is not needed: `none`. -/
+def art43State (p : PensionersSickness.Pensioner) : Option MemberState :=
+  match PensionersSickness.outcome p with
+  | .art24 s | .art25 s => some s
+  | _ => none
+
+theorem outcome_pick (p : PensionersSickness.Pensioner) (s : MemberState)
+    (h : PensionersSickness.outcome p = .art24 s ∨ PensionersSickness.outcome p = .art25 s) :
+    ∃ c, PensionersSickness.pick (PensionersSickness.candidates p) = some c ∧ c.state = s := by
+  unfold PensionersSickness.outcome at h
+  repeat' split at h
+  all_goals simp_all
+
+/-- Art. 43(1) concerns a pensioner residing in a Member State other than that of the
+    institution: the State designated is never the State of residence. -/
+theorem art43State_not_residence (p : PensionersSickness.Pensioner) (s : MemberState)
+    (h : art43State p = some s) : s ≠ p.residence := by
+  unfold art43State at h
+  have ho :
+      PensionersSickness.outcome p = .art24 s ∨ PensionersSickness.outcome p = .art25 s := by
+    cases hc : PensionersSickness.outcome p <;> rw [hc] at h <;> simp_all
+  obtain ⟨c, hc, rfl⟩ := outcome_pick p s ho
+  have hm := pick_mem _ _ hc
+  simp only [PensionersSickness.candidates, List.mem_filter] at hm
+  intro heq
+  simp [heq] at hm
+
 /-- Art. 43(1): on the death of a pensioner residing in a Member State other than that of the
     institution responsible for the cost of benefits in kind under Arts. 24 and 25, that
     institution provides the death grants under its legislation, at its own expense, as though
     the pensioner had been residing in its Member State at the time of death. Art. 43(2): the
     same applies mutatis mutandis to members of the pensioner's family. `bikState` is the Member
-    State of that institution, determined under Arts. 24 and 25 (another module). -/
+    State of that institution (`art43State`). -/
 def art43Met (bikState : MemberState) (t : Territorial)
     (placeOfDeath entitledResidence _deceasedResidence : MemberState) : Bool :=
   territorialMet bikState t placeOfDeath entitledResidence bikState
