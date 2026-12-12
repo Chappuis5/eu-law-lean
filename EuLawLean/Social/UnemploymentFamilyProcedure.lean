@@ -591,7 +591,8 @@ theorem other_state_failure_irrelevant (b : Bool) :
     failureAffectsBenefits false b = false := rfl
 
 /-- Art. 56(3) is deleted by the new text. -/
-theorem art56_3_deleted (a : Bool) : Art56Duty.lastStateInformsOnArt64 ∉ art56Duties .reformed a := by
+theorem art56_3_deleted (a : Bool) :
+    Art56Duty.lastStateInformsOnArt64 ∉ art56Duties .reformed a := by
   cases a <;> simp [art56Duties]
 
 /-- Art. 56(-1): under the new text the competent institution informs the person even if he or

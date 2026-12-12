@@ -548,6 +548,8 @@ import EuLawLean.Social.PensionersSickness
 import EuLawLean.Social.PensionersSicknessTests
 import EuLawLean.Social.PlatformWork
 import EuLawLean.Social.PlatformWorkTests
+import EuLawLean.Social.UnemploymentFamilyProcedure
+import EuLawLean.Social.UnemploymentFamilyProcedureTests
 import EuLawLean.Social.PostingEnforcement
 import EuLawLean.Social.PostingEnforcementTests
 import EuLawLean.Social.TransferOfUndertakings
