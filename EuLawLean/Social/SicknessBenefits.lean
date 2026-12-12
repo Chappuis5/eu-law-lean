@@ -1,8 +1,9 @@
 import EuLawLean.Social.SocialSecurity
 
 /-!
-# Sickness, long-term care, maternity and equivalent paternity benefits of insured persons in
-# Regulation (EC) No 883/2004
+# Sickness and long-term care benefits of insured persons in Regulation (EC) No 883/2004
+
+Sickness, long-term care, maternity and equivalent paternity benefits (Title III, Chapter 1).
 
 Arts. 17 to 21 (Title III, Chapter 1, Section 1: insured persons and members of their families,
 except pensioners) and Arts. 31 to 35 (Section 3: common provisions, Art. 33a included).
@@ -730,10 +731,13 @@ structure SubstantialBenefit where
 def substantialPayer (b : SubstantialBenefit) (competent : MemberState) : MemberState :=
   if b.listed ∧ b.recognised < b.newInsurance then b.recognisedBy else competent
 
-/-- Art. 33(1), "even if they are awarded after": the date of the award does not change who
-    pays. -/
-theorem substantial_award_date (b : SubstantialBenefit) (c : MemberState) (d : Date) :
-    substantialPayer { b with awarded := d } c = substantialPayer b c := rfl
+/-- Art. 33(1): a listed benefit recognised before the change of insurance stays at the expense
+    of the first institution, whichever State is now competent and whenever it is awarded (the
+    date of the award plays no part). -/
+theorem substantial_first_institution (b : SubstantialBenefit) (c : MemberState)
+    (hl : b.listed = true) (hr : b.recognised < b.newInsurance) :
+    substantialPayer b c = b.recognisedBy := by
+  simp [substantialPayer, hl, hr]
 
 /-! ## Long-term care benefits (Arts. 33a and 34) -/
 

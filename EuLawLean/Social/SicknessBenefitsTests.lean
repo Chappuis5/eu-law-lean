@@ -105,8 +105,9 @@ def familyInSpain : Case :=
 
 /-! ## Art. 32(2): the cost of benefits in the State of residence of the family -/
 
--- The family resides in a State with a residence-based health system where the spouse works;
--- the insured person is insured in Germany.
+-- The family resides in Denmark, the insured person is insured in Germany. As an illustration,
+-- Denmark is taken to make benefits in kind subject to no condition of insurance or activity,
+-- and the spouse works there (inputs, not statements about Danish law).
 #guard residenceStateBears true true
 #guard !residenceStateBears true false
 def familyInDenmark : Case :=
@@ -203,8 +204,8 @@ def incomes : List IncomePeriod :=
 
 /-! ## Art. 32: priority of rights -/
 
--- Art. 32(1): an independent right in Denmark (State of residence) based on residence alone
--- gives way to a derivative right from a spouse working in Germany.
+-- Art. 32(1): an independent right in Denmark (State of residence), taken as an illustration to
+-- rest on residence alone, gives way to a derivative right from a spouse working in Germany.
 #guard art32_1 .DK ⟨.DK, .residence⟩ ⟨.DE, .activity⟩ == ⟨.DE, .activity⟩
 -- An independent right based on the person's own activity prevails.
 #guard art32_1 .DK ⟨.DK, .activity⟩ ⟨.DE, .activity⟩ == ⟨.DK, .activity⟩
@@ -256,6 +257,10 @@ def care : LtcOverlap := { cash := 700, inKindReceived := true, claimable := 350
 #guard reducedCash .reformed { care with inKindReceived := false } == 700
 -- Benefits in kind worth more than the cash: the cash benefit is not paid.
 #guard reducedCash .reformed { care with value := 900 } == 0
+-- Art. 87b(5): applied for on 1 June 2028, the benefit keeps the former Art. 34(1) in 2029
+-- (deduction of the amount claimable); applied for in 2029, the new one (deduction of the value).
+#guard reducedCash (chapterVersion .longTermCare ⟨2029, 1, 1⟩ ⟨2028, 6, 1⟩) care == 350
+#guard reducedCash (chapterVersion .longTermCare ⟨2029, 1, 1⟩ ⟨2029, 1, 1⟩) care == 300
 -- Art. 34(2): an agreement may not give less than the rule of para. 1.
 #guard agreementLawful .reformed care 300
 #guard !agreementLawful .reformed care 250
