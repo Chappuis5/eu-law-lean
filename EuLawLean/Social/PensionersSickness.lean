@@ -59,15 +59,22 @@ with Regulation (EU) 2026/2359 (CELEX 32026R2359), which amended it.
   the first one listed is chosen.
 * A person whose only pension comes from the State of residence, and who is entitled there, is
   in a purely national situation. The model gives the same outcome as Art. 23.
+* "Entitled under the legislation of the State of residence" means an independent right, not a
+  derivative right as a member of the family of an insured person. Art. 32(1) gives an
+  independent right based on this Chapter (for example under Art. 24) priority over a derivative
+  right, and the reverse where the independent right in the State of residence exists solely on
+  the basis of residence; these priority rules are not modelled (Art. 32 belongs to claim #973).
 * Art. 25, "to the extent that": when no pension State would grant benefits in kind, the State
-  of residence keeps the cost under its own legislation (`Outcome.residual`), may levy
-  contributions, and Art. 30(2) does not apply. The cost is shifted all or nothing; a partial
-  shift is not modelled.
-* A person entitled under the insurance-based legislation of the State of residence who
-  receives no pension from it falls under none of Arts. 23 to 25 (`Outcome.otherBasis`). No
-  institution then bears the cost under Arts. 23 to 26, so no State may deduct sickness
-  contributions from the pensions under Art. 30(1); contributions due for that other insurance
-  are not modelled.
+  of residence keeps the cost under its own legislation (`Outcome.residual`). It is then
+  treated as the institution bearing the cost pursuant to Art. 25 for Arts. 26, 28, 29 and
+  30(1): it may levy contributions, and Art. 30(2) does not apply. Art. 27 does not apply, as
+  the State of residence pays no pension (Art. 27(1)). The cost is shifted all or nothing; a
+  partial shift is not modelled.
+* A person with an independent right under the insurance-based legislation of the State of
+  residence (for example through voluntary insurance) who receives no pension from it falls
+  under none of Arts. 23 to 25 (`Outcome.otherBasis`). No institution then bears a cost under
+  Arts. 23 to 26, so Art. 30(1) lets no State deduct sickness contributions from the pensions;
+  the contributions due for that other insurance are not modelled.
 * Art. 30 in the version applicable until 1 November 2028 does not name long-term care. The
   previous Art. 34(1) said that long-term care benefits in cash "have to be treated as sickness
   benefits", so contributions for long-term care are read as sickness contributions
@@ -85,8 +92,10 @@ with Regulation (EU) 2026/2359 (CELEX 32026R2359), which amended it.
 
 National law: the conditions of entitlement to benefits in kind under each legislation, the
 benefits provided, and the amount of contributions (inputs). Arts. 17 to 21 and 31 to 35 (the
-sickness benefits of insured persons, the priority rules of Art. 32 and Art. 31 itself, which is
-only used to switch off Arts. 23 to 30), the calculation of cash benefits under Art. 21 applied
+sickness benefits of insured persons; Art. 31 itself, which is only used to switch off Arts. 23
+to 30; the priority rules of Art. 32, in particular the second sentence of Art. 32(1), under
+which a derivative right prevails over an independent right existing solely on the basis of
+residence, which can displace Art. 25), the calculation of cash benefits under Art. 21 applied
 by Art. 29, Arts. 33a and 34 (long-term care). Regulation (EC) No 987/2009: Arts. 22 to 32,
 in particular Art. 30 (the deductions from several pensions may never exceed those due on the
 same amount of pension from the competent State) and Annex 3 (Member States reimbursed on the
@@ -104,9 +113,9 @@ open EuLaw.Time EuLaw.Social.SocialSecurity
     apply from 1 November 2026. -/
 def annexDate : Date := ⟨2026, 11, 1⟩
 
-/-- Annex III (Art. 18(2), Art. 28(1)) as applicable until 31 October 2026, after the entries for
-    Estonia, Spain, Italy, Lithuania, Hungary and the Netherlands ceased to have effect on
-    1 May 2014 (former Art. 87(10a)). -/
+/-- Annex III (Art. 18(2), Art. 28(1)) as applicable from 1 May 2014, when the entries for
+    Estonia, Spain, Italy, Lithuania, Hungary and the Netherlands ceased to have effect (former
+    Art. 87(10a)), until 31 October 2026. Earlier dates are not modelled. -/
 def annexIIIBefore : List MemberState := [.DK, .IE, .HR, .FI, .SE]
 
 /-- Annex III from 1 November 2026: Regulation (EU) 2026/2359, Art. 1, deletes the entries for
@@ -118,7 +127,8 @@ def annexIII (d : Date) : List MemberState :=
   if annexDate ≤ d then annexIIIFrom2026 else annexIIIBefore
 
 /-- Annex IV (Art. 27(2)): more rights for pensioners returning to the competent Member State,
-    as applicable until 31 October 2026. -/
+    as in the consolidated text of 31 July 2019, applicable until 31 October 2026. Earlier
+    versions are not modelled. -/
 def annexIVBefore : List MemberState :=
   [.BE, .BG, .CZ, .DE, .EL, .ES, .FR, .CY, .LU, .HU, .NL, .AT, .PL, .SI, .SE]
 
@@ -177,7 +187,8 @@ structure Pensioner where
   residence : MemberState
   pensions : List PensionSource
   /-- Arts. 23 and 24(1): entitled to benefits in kind under the legislation of the State of
-      residence (national law, an input). -/
+      residence by an independent right, not as a member of the family of an insured person
+      (national law, an input; Art. 32 priorities not modelled). -/
   entitledInResidence : Bool
   /-- Art. 25: under the legislation of the State of residence the right to benefits in kind is
       not subject to conditions of insurance or of activity. -/
@@ -223,8 +234,8 @@ inductive Outcome where
   | residual (s : MemberState)
   /-- Art. 24(1): no right in the State of residence and none in any pension State. -/
   | noRight
-  /-- Entitled under the insurance-based legislation of the State of residence, which pays no
-      pension: none of Arts. 23 to 25 applies (assumption). -/
+  /-- An independent right under the insurance-based legislation of the State of residence,
+      which pays no pension: none of Arts. 23 to 25 applies (assumption). -/
   | otherBasis
   /-- Art. 31: entitled on the basis of an activity; Arts. 17 to 21 apply instead. -/
   | activity
@@ -585,10 +596,6 @@ theorem full_stay_bearer (p : Pensioner) (d : Date) (home stay : MemberState)
       · simp at h
   | _ => rw [ho] at h; simp at h
 
-/-- Art. 27(5) displaces Art. 27(4) only for planned treatment. -/
-theorem stay_cost_bearer (p : Pensioner) (home : MemberState) (f : Bool) :
-    stayCostBearer p .stay home f = costBearer p := rfl
-
 /-! ## Retired frontier workers (Art. 28) -/
 
 /-- A former frontier worker (Art. 1(f)) who has retired because of old age or invalidity, or a
@@ -610,7 +617,8 @@ structure FormerFrontierWorker where
 def frontierMonthsRequired : Nat := 24
 
 /-- Art. 28(1): continuation of treatment begun in the State of last activity. For members of
-    the family, not if that State is listed in Annex III. -/
+    the family, not if that State is listed in Annex III. Art. 28(5): the cost is borne by
+    `costBearer` of the pensioner. -/
 def continuationOfTreatment (d : Date) (w : FormerFrontierWorker) (familyMember : Bool)
     (treatmentBegunThere : Bool) : Bool :=
   treatmentBegunThere && (!familyMember || !(w.lastActivityState ∈ annexIII d))
@@ -619,7 +627,7 @@ def continuationOfTreatment (d : Date) (w : FormerFrontierWorker) (familyMember 
     State and the State bearing the cost (`p` is the situation of the pensioner, or of the
     survivor) are in Annex V. Art. 28(3): a member of the family or survivor must have been
     entitled under Art. 18(2) during those periods (`familyEntitled18_2`; `true` for the former
-    frontier worker). -/
+    frontier worker). Art. 28(5): the cost is borne by `costBearer p`. -/
 def annexVRight (p : Pensioner) (w : FormerFrontierWorker) (familyEntitled18_2 : Bool) : Bool :=
   match costBearer p with
   | some s =>
