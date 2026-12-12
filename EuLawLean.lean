@@ -556,6 +556,8 @@ import EuLawLean.Social.PostingEnforcement
 import EuLawLean.Social.PostingEnforcementTests
 import EuLawLean.Social.TransferOfUndertakings
 import EuLawLean.Social.TransferOfUndertakingsTests
+import EuLawLean.Social.SicknessProcedure
+import EuLawLean.Social.SicknessProcedureTests
 import EuLawLean.Social.Whistleblowers
 import EuLawLean.Social.WhistleblowersTests
 import EuLawLean.Social.TemporaryAgencyWork
