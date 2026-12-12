@@ -1,4 +1,5 @@
 import EuLawLean.Social.SocialSecurity
+import EuLawLean.Social.SicknessBenefits
 
 /-!
 # Sickness and long-term care benefits: Title III, Chapter I of Regulation (EC) No 987/2009
@@ -18,10 +19,15 @@ paragraph, of the implementing Regulation:
   apply from 2 November 2028 (point (2)(g) to (i)); until then the earlier text applies. Both
   texts are modelled and selected with `versionOn` of `EuLawLean/Social/SocialSecurity.lean`.
 The title of the Chapter, which now names long-term care, was also amended; the other provisions
-modelled here are unchanged since 2010. "Basic Regulation" means Regulation (EC) No 883/2004.
+modelled here are unchanged since 2010. Art. 93 of the implementing Regulation (applicable from
+1 November 2026) applies Art. 87b of the basic Regulation to the situations it covers; under
+Art. 87b(5), Title III, Chapter 1 in the version in force before 1 November 2026 continues to apply
+to long-term care benefits applied for before 2 November 2028. "Basic Regulation" means
+Regulation (EC) No 883/2004.
 
 This module reuses `MemberState`, `Version`, `versionOn` and `total` of
-`EuLawLean/Social/SocialSecurity.lean`.
+`EuLawLean/Social/SocialSecurity.lean`, and `chapterVersion`, `Request` and `mustGrant` of
+`EuLawLean/Social/SicknessBenefits.lean` (Arts. 17 to 21 and 31 to 35 of the basic Regulation).
 
 ## What is modelled
 
@@ -55,6 +61,11 @@ This module reuses `MemberState`, `Version`, `versionOn` and `total` of
 Arithmetic: amounts are natural numbers (for example cents), rates in basis points, rounded down.
 
 Assumptions (also stated at each definition):
+* Art. 93 and Art. 87b(5) of the basic Regulation: the version of Arts. 25(1) and (3), 31(2) and
+  32(1) applicable to long-term care benefits is the one `chapterVersion` gives for the basic
+  Regulation: the earlier text for benefits applied for before 2 November 2028, whatever the date
+  of the situation. The reading that "Title III, Chapter 1" in Art. 87b(5) also covers the
+  implementing rules of that Chapter is an assumption.
 * Art. 25(5): the amounts "which would have been subject to reimbursement to the institution of the
   place of stay, if Article 62 had applied" belong to the reimbursements between institutions
   (Arts. 62 to 69, not modelled here); they are an input, like the amounts at either State's rates.
@@ -82,8 +93,10 @@ Assumptions (also stated at each definition):
 * Art. 31(1): the benefits the person "would be entitled to if he resided in that Member State"
   are an input; the reduction applied under Art. 34 of the basic Regulation is an input too.
 
-Not modelled: the conditions for granting an authorisation (Art. 20 of the basic Regulation; Case
-C-777/18 WO holds that Art. 26 does not govern them), Art. 22(1), Art. 26(5), Art. 27(4) to (6),
+Not modelled here: the conditions for granting an authorisation (Art. 20 of the basic Regulation,
+in `EuLawLean/Social/SicknessBenefits.lean`; Case C-777/18 WO holds that Art. 26 does not govern
+them), which Member State may deduct contributions (Art. 30 of the basic Regulation, in
+`EuLawLean/Social/PensionersSickness.lean`), Art. 22(1), Art. 26(5), Art. 27(4) to (6),
 Art. 31(4) (information and implementing measures), the reimbursements between institutions
 (Arts. 62 to 69 and Art. 35 of the basic Regulation), the amount of the advance of Art. 25(9) (no
 figure in the text), the content of the Administrative Commission's lists, and national rates,
@@ -197,7 +210,9 @@ inductive Provider where
   deriving DecidableEq, Repr
 
 /-- Art. 25(1): before 2 November 2028 the document is presented to the health care provider;
-    the version of Regulation (EU) 2026/2359 adds the long-term care provider. -/
+    the version of Regulation (EU) 2026/2359 adds the long-term care provider.
+    For long-term care benefits the version is `SicknessBenefits.chapterVersion .longTermCare`
+    (Art. 93 and Art. 87b(5) of the basic Regulation). -/
 def presentsDocumentTo (v : Version) : Provider → Bool
   | .healthCare => true
   | .longTermCare => v == .reformed
@@ -215,7 +230,9 @@ inductive Need where
     by Art. 19(1) of the basic Regulation when they become necessary, with a view to preventing
     the insured person from being forced to return to the competent Member State before the end of
     the planned stay to obtain the treatment. Current text: on medical grounds; text applicable
-    from 2 November 2028: also due to the need for long-term care. -/
+    from 2 November 2028: also due to the need for long-term care.
+    For long-term care benefits the version is `SicknessBenefits.chapterVersion .longTermCare`
+    (Art. 93 and Art. 87b(5) of the basic Regulation). -/
 def coveredDuringStay (v : Version) (need : Need) (avoidsForcedReturn : Bool) : Bool :=
   avoidsForcedReturn && (need == .medical || v == .reformed)
 
@@ -230,6 +247,16 @@ theorem longTermCare_not_before_reform (d : Date) (h : d < reformDate) (b : Bool
     coveredDuringStay (versionOn d) .longTermCare b = false := by
   have hn : ¬ reformDate ≤ d := fun h' => absurd (Nat.lt_of_lt_of_le h h') (Nat.lt_irrefl _)
   cases b <;> simp [coveredDuringStay, versionOn, hn]
+
+/-- Art. 25(3) with Art. 93 and Art. 87b(5) of the basic Regulation: a long-term care benefit
+    applied for before 2 November 2028 is never covered under Art. 25(3), even for a stay after
+    that date. -/
+theorem early_ltc_application_not_covered (d application : Date) (h : application < reformDate)
+    (b : Bool) :
+    coveredDuringStay (SicknessBenefits.chapterVersion .longTermCare d application)
+      .longTermCare b = false := by
+  rw [SicknessBenefits.early_application_keeps_former d application h]
+  cases b <;> rfl
 
 /-! ## Stay: reimbursement of costs borne by the insured person (Art. 25(4) to (9)) -/
 
@@ -386,6 +413,28 @@ theorem negative_statement_ground (r : AuthorisationRequest)
 theorem competent_state_ground (r : AuthorisationRequest)
     (ht : r.timelyInCompetentState = true) : mayRefuse r = true := by
   simp [mayRefuse, ht]
+
+/-- Art. 26(2): a request built from the assessment of Art. 20(2) of the basic Regulation in
+    `SicknessBenefits`: the statement of the institution of the place of residence is `mustGrant`
+    of the request assessed in the State of residence, and availability in the competent State is
+    assessed in the same way on the establishments of that State (`competentEstablishments`, an
+    input). -/
+def ofArt20Request (r : SicknessBenefits.Request) (competentEstablishments : List (Option Nat))
+    (urgentVital : Bool) : AuthorisationRequest :=
+  { conditionsMetInResidence := SicknessBenefits.mustGrant r,
+    timelyInCompetentState :=
+      SicknessBenefits.availableInTime { r with establishments := competentEstablishments },
+    urgentVital := urgentVital }
+
+/-- Art. 26(2) adds a ground to Art. 20(2) of the basic Regulation: a person residing in Belgium
+    and insured in the Netherlands, whose treatment is in the Belgian basket but cannot be given in
+    Belgium within the 30 days that are medically justifiable, must be authorised under Art. 20(2)
+    alone; if a Dutch hospital can treat in 20 days, the Dutch institution may refuse. -/
+theorem art26_adds_refusal_ground :
+    let r : SicknessBenefits.Request :=
+      { inBasket := true, limitDays := 30, establishments := [some 90] }
+    SicknessBenefits.mustGrant r = true ∧ mayRefuse (ofArt20Request r [some 20] false) = true := by
+  decide
 
 /-- Art. 26(3): the institution that grants the authorisation. In urgent vitally necessary cases
     where the authorisation cannot be refused under the second sentence of Art. 20(2) of the basic
@@ -791,7 +840,9 @@ inductive LtcList where
   | art33a_1
   deriving DecidableEq, Repr
 
-/-- Art. 31(2): the list referred to, by version. -/
+/-- Art. 31(2): the list referred to, by version.
+    For long-term care benefits the version is `SicknessBenefits.chapterVersion .longTermCare`
+    (Art. 93 and Art. 87b(5) of the basic Regulation). -/
 def ltcListReferred : Version → LtcList
   | .current => .art34_2
   | .reformed => .art33a_1

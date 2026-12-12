@@ -55,6 +55,13 @@ def frontierDoc : ResidenceDocument :=
 #guard !coveredDuringStay (versionOn ⟨2028, 11, 1⟩) .longTermCare true
 #guard coveredDuringStay (versionOn ⟨2028, 11, 2⟩) .longTermCare true
 #guard presentsDocumentTo (versionOn ⟨2028, 11, 2⟩) .longTermCare
+-- Art. 87b(5) of the basic Regulation, applied by Art. 93: a long-term care benefit applied for
+-- on 1 June 2028 keeps the earlier text during a stay in 2029; one applied for on 1 December 2028
+-- follows the new text.
+#guard !coveredDuringStay
+  (SicknessBenefits.chapterVersion .longTermCare ⟨2029, 3, 1⟩ ⟨2028, 6, 1⟩) .longTermCare true
+#guard coveredDuringStay
+  (SicknessBenefits.chapterVersion .longTermCare ⟨2029, 3, 1⟩ ⟨2028, 12, 1⟩) .longTermCare true
 -- Care that could wait until the planned return is not covered in either version.
 #guard !coveredDuringStay .reformed .medical false
 
@@ -113,6 +120,13 @@ def hipSurgery : AuthorisationRequest :=
 #guard mayRefuse { hipSurgery with timelyInCompetentState := true }
 -- If the Belgian statement is negative, it may refuse.
 #guard mayRefuse { hipSurgery with conditionsMetInResidence := false }
+-- The same case built from the Art. 20(2) assessment: Belgian waiting time 90 days against a
+-- medically justifiable 30; a Dutch hospital can operate in 45 days (no refusal ground) or in
+-- 20 days (refusal ground).
+def belgianAssessment : SicknessBenefits.Request :=
+  { inBasket := true, limitDays := 30, establishments := [some 90] }
+#guard !mayRefuse (ofArt20Request belgianAssessment [some 45] false)
+#guard mayRefuse (ofArt20Request belgianAssessment [some 20] false)
 -- Urgent vitally necessary treatment: the Belgian institution grants on behalf of the Dutch one.
 #guard authorisingInstitution { hipSurgery with urgentVital := true } == .placeOfResidence
 #guard authorisingInstitution hipSurgery == .competent
