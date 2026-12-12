@@ -1301,4 +1301,8 @@ def reviewReport (n : Nat) : Date := ⟨2011 + 3 * n, 12, 28⟩
 /-- Art. 45: the Directive entered into force on 28 December 2006, the date of Art. 15(6). -/
 theorem entryIntoForce_eq : entryIntoForce = art15Start := by decide
 
+/-- Art. 46 of 32006L0123: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art46Addressees : List String := ["Member States"]
+
 end EuLaw.InternalMarket.ServicesDirective

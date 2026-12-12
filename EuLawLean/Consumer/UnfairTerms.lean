@@ -813,4 +813,8 @@ theorem floor_vs_fallback (t : Nat) :
     fallbackFloor < (4 * t + 99) / 100 ↔ 50000000 < t := by
   unfold fallbackFloor; omega
 
+/-- Art. 11 of 31993L0013: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art11Addressees : List String := ["Member States"]
+
 end EuLaw.Consumer.UnfairTerms

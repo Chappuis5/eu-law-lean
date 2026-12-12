@@ -993,4 +993,8 @@ theorem deadlines_ordered (k : Nat) :
   · simp [Date.Valid, daysInMonth] <;> omega
   · simp only [Date.key]; omega
 
+/-- Art. 19 of 31989L0391: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art19Addressees : List String := ["Member States"]
+
 end EuLaw.Social.OccupationalSafety

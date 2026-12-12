@@ -682,4 +682,8 @@ theorem dates_in_order :
       transpositionDeadline < memberStateReport 0 ∧ memberStateReport 0 < commissionReport := by
   decide
 
+/-- Art. 19 of 32004L0113: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art19Addressees : List String := ["Member States"]
+
 end EuLaw.Social.GenderGoodsServices

@@ -762,4 +762,8 @@ theorem art10_vs_art17_2 :
     ∃ a : Action, art10Applies a = true ∧ art17_2Applies a = false :=
   ⟨⟨⟨2018, 4, 1⟩, ⟨2017, 5, 27⟩, false, ⟨2011, 1, 18⟩, none⟩, by decide, by decide⟩
 
+/-- Art. 24 of 32014L0104: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art24Addressees : List String := ["Member States"]
+
 end EuLaw.Competition.Damages

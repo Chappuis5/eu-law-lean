@@ -809,4 +809,8 @@ def liable (infringement attributable : Bool) : Bool := infringement && attribut
 favourable provision. -/
 def moreFavourable (o : Objective) (nationalPercent : Nat) : Bool := o.percent ≤ nationalPercent
 
+/-- Art. 15 of 32022L2381: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art15Addressees : List String := ["Member States"]
+
 end EuLaw.Company.WomenOnBoards

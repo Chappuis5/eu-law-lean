@@ -1035,4 +1035,8 @@ def CommissionDecision.effective (d : CommissionDecision) (asOf : Date) : Bool :
 def committeeReferralDeadline (hol : List Date) (received : Date) : Date :=
   periodEndDate hol received (.days 30)
 
+/-- Art. 66 of 32010L0063: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art66Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.AnimalsInScience

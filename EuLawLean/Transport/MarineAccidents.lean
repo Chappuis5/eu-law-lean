@@ -677,4 +677,8 @@ theorem mandatory_witness :
       treatment .amended { seriousCollision with severity := .verySerious } = .mandatory := by
   decide
 
+/-- Art. 27 of 32009L0018: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art27Addressees : List String := ["Member States"]
+
 end EuLaw.Transport.MarineAccidents

@@ -759,4 +759,12 @@ def networkSharesValid (transmissionPct distributionPct : Nat) : Bool :=
 /-- Annex I 7, Annex II 6: consumption volume data must not be older than two years. -/
 def volumesFresh (dataYear refYear : Nat) : Bool := refYear ≤ dataYear + 2
 
+/-! ### Art. 12 of 32016R1952: entry into force -/
+
+/-- Art. 12 of 32016R1952: publication in the Official Journal on 17 November 2016. -/
+def art12Publication : EuLaw.Time.Date := ⟨2016, 11, 17⟩
+
+/-- Art. 12 of 32016R1952: entry into force on the twentieth day following its publication, that is 7 December 2016. -/
+def art12EntryIntoForce : EuLaw.Time.Date := ⟨2016, 12, 7⟩
+
 end EuLaw.Energy.Statistics

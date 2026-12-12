@@ -804,4 +804,12 @@ def omissionAllowed (euListedJurisdiction : Bool) : Bool := !euListedJurisdictio
 /-- Latest date for publishing omitted information. -/
 def omissionDisclosureDeadline (omittedOn : Date) : Date := omittedOn.addMonths 60
 
+/-! ### Art. 54 of 32013L0034: entry into force -/
+
+/-- Art. 54 of 32013L0034: publication in the Official Journal on 29 June 2013. -/
+def art54Publication : EuLaw.Time.Date := ⟨2013, 6, 29⟩
+
+/-- Art. 54 of 32013L0034: entry into force on the twentieth day following its publication, that is 19 July 2013. -/
+def art54EntryIntoForce : EuLaw.Time.Date := ⟨2013, 7, 19⟩
+
 end EuLaw.Company.Accounting

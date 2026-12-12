@@ -853,4 +853,8 @@ theorem inForce_eq : inForce = ⟨2009, 3, 15⟩ := by decide
 /-- Art. 13(1) and Art. 14: transposition falls after entry into force. -/
 theorem inForce_before_transposition : inForce < transpositionDeadline := by decide
 
+/-- Art. 15 of 32009L0012: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art15Addressees : List String := ["Member States"]
+
 end EuLaw.Aviation.AirportCharges

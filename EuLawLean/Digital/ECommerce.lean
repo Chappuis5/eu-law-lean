@@ -1066,4 +1066,8 @@ def reportLimit (k : Nat) : Date := (⟨2003, 7, 17⟩ : Date).addMonths (24 * k
 /-- Art. 23: the Directive entered into force on 17 July 2000. -/
 theorem entryIntoForce_eq : entryIntoForce = ⟨2000, 7, 17⟩ := rfl
 
+/-- Art. 24 of 32000L0031: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art24Addressees : List String := ["Member States"]
+
 end EuLaw.Digital.ECommerce

@@ -826,4 +826,8 @@ def objectionPeriodEnd (hol : List Date) (notified : Date) (extended : Bool) : D
     as a check, the adapted Annex I limits must equal the original ones. -/
 def adaptationLawful (before after : PetrolLimits) : Bool := before == after
 
+/-- Art. 16 of 31998L0070: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art16Addressees : List String := ["Member States"]
+
 end EuLaw.Energy.FuelQuality

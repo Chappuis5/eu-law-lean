@@ -635,4 +635,8 @@ theorem uninformed_infeasibility_ineffective (firstAct adoption : Date) (c : Boo
     Nat.lt_irrefl _ (Nat.lt_of_lt_of_le h1 h')
   simp [obligationApplies, transition, n1, h2]
 
+/-- Art. 15 of 32001L0042: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art15Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.StrategicAssessment

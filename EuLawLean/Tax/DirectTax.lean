@@ -837,4 +837,16 @@ def seShareholderTaxable : Nat := 0
 
 end MD
 
+/-! ### Art. 10 of 32003L0049: entry into force -/
+
+/-- Art. 10 of 32003L0049: publication in the Official Journal on 26 June 2003. -/
+def art10Publication : EuLaw.Time.Date := ⟨2003, 6, 26⟩
+
+/-- Art. 10 of 32003L0049: entry into force on the day of its publication, that is 26 June 2003. -/
+def art10EntryIntoForce : EuLaw.Time.Date := ⟨2003, 6, 26⟩
+
+/-- Art. 11 of 32003L0049: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art11Addressees : List String := ["Member States"]
+
 end EuLaw.Tax.DirectTax

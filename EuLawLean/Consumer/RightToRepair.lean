@@ -251,4 +251,8 @@ theorem previous_repair_alone_no_refusal (c : ConsumerRepair) (r : RepairRequest
     repairOutcome c { r with previouslyRepairedByOthers := true } s =
       repairOutcome c { r with previouslyRepairedByOthers := false } s := rfl
 
+/-- Art. 24 of 32024L1799: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art24Addressees : List String := ["Member States"]
+
 end EuLaw.Consumer.RightToRepair

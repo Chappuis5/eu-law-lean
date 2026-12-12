@@ -689,4 +689,8 @@ theorem dates_in_order :
       transpositionDeadline < evaluationDeadline := by
   decide
 
+/-- Art. 26 of 32019L0883: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art26Addressees : List String := ["Member States"]
+
 end EuLaw.Transport.PortReceptionFacilities

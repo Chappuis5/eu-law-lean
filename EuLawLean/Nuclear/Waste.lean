@@ -912,4 +912,8 @@ theorem dates_in_order : entryIntoForce < application ∧ application < reportDu
 
 end Transboundary
 
+/-- Art. 17 of 32011L0070: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art17Addressees : List String := ["Member States"]
+
 end EuLaw.Nuclear.Waste

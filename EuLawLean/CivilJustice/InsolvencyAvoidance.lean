@@ -263,4 +263,8 @@ theorem due_claim_requires_knowledge (p : Proceeding) (a : Act) (hb : a.benefit 
 theorem excluded_preference (p : Proceeding) (a : Act) (h : a.exclusions.applies p = true) :
     requiredGround p a .preference = false := by simp [requiredGround, h]
 
+/-- Art. 57 of 32026L0799: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art57Addressees : List String := ["Member States"]
+
 end EuLaw.CivilJustice.InsolvencyAvoidance

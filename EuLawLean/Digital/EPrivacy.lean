@@ -1049,4 +1049,8 @@ theorem incoming_no_per_call_blocking : CallRoute.paragraphApplies .fromThirdCou
 /-- Art. 19: Directive 97/66/EC is repealed from the transposition date of Art. 17(1). -/
 theorem repeal_on_transposition : directive97_66Repealed transpositionDate = true := by decide
 
+/-- Art. 21 of 32002L0058: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art21Addressees : List String := ["Member States"]
+
 end EuLaw.Digital.EPrivacy

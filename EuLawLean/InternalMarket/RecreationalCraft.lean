@@ -1448,4 +1448,8 @@ def mayNotBeImpeded (placed : Date) (compliesNew complies94_25 : Bool) : Bool :=
 theorem art55_cutoff : mayNotBeImpeded ⟨2017, 1, 17⟩ false true = true ∧
     mayNotBeImpeded ⟨2017, 1, 18⟩ false true = false := by decide
 
+/-- Art. 58 of 32013L0053: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art58Addressees : List String := ["Member States"]
+
 end EuLaw.InternalMarket.RecreationalCraft

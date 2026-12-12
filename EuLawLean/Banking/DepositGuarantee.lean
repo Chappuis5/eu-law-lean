@@ -867,4 +867,8 @@ theorem annexI_consistent (o : Options) (det : Date) (h : transitionEnd < det) :
   rw [repaymentPeriod_after_transition .original o det h]
   exact ⟨rfl, rfl⟩
 
+/-- Art. 23 of 32014L0049: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art23Addressees : List String := ["Member States"]
+
 end EuLaw.Banking.DepositGuarantee

@@ -938,4 +938,12 @@ theorem spent (s : Scheme) : s.year < 2026 := by cases s <;> decide
 
 end EnergyStrategy
 
+/-! ### Art. 11 of 31995R2964: entry into force -/
+
+/-- Art. 11 of 31995R2964: publication in the Official Journal on 22 December 1995. -/
+def art11Publication : EuLaw.Time.Date := ⟨1995, 12, 22⟩
+
+/-- Art. 11 of 31995R2964: entry into force on the day of its publication, that is 22 December 1995. -/
+def art11EntryIntoForce : EuLaw.Time.Date := ⟨1995, 12, 22⟩
+
 end EuLaw.Energy

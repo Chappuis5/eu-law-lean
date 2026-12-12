@@ -866,4 +866,8 @@ theorem deemed_transfer_no_minimum :
     ({ exampleCase with ground := .afterWithdrawal } : TransferCase).transferred
       ⟨2030, 1, 2⟩ = true := by decide
 
+/-- Art. 41 of 32009L0031: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art41Addressees : List String := ["Member States"]
+
 end EuLaw.Climate.CarbonStorage

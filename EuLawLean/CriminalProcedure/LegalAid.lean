@@ -607,4 +607,8 @@ def custodySuspect : Situation :=
 /-- Art. 2(1)(a): the witness is in scope (non-vacuity). -/
 theorem custodySuspect_in_scope : custodySuspect.inScope .strict = true := by decide
 
+/-- Art. 14 of 32016L1919: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art14Addressees : List String := ["Member States"]
+
 end EuLaw.CriminalProcedure.LegalAid

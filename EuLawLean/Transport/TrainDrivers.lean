@@ -686,4 +686,8 @@ theorem request_le_response (r : Date) : r ≤ responseDeadline r :=
     rw [(Date.ofDays_spec _).2]
     omega
 
+/-- Art. 39 of 32007L0059: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art39Addressees : List String := ["Member States"]
+
 end EuLaw.Transport.TrainDrivers

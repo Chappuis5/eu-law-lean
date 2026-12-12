@@ -415,4 +415,15 @@ theorem withDerogation_not_mono :
     let mon := EuLaw.GDPR.Breach.minuteOf ⟨2025, 12, 8⟩ 8 0
     sat < mon ∧ withDerogation [] true mon < withDerogation [] true sat := by decide
 
+/-! ### Art. 64 of 32022R2554: entry into force -/
+
+/-- Art. 64 of 32022R2554: publication in the Official Journal on 27 December 2022. -/
+def art64Publication : EuLaw.Time.Date := ⟨2022, 12, 27⟩
+
+/-- Art. 64 of 32022R2554: entry into force on the twentieth day following its publication, that is 16 January 2023. -/
+def art64EntryIntoForce : EuLaw.Time.Date := ⟨2023, 1, 16⟩
+
+/-- Art. 64 of 32022R2554: it applies from 17 January 2025. -/
+def art64Application : EuLaw.Time.Date := ⟨2025, 1, 17⟩
+
 end EuLaw.Digital.DORA

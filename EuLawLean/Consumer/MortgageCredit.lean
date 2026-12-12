@@ -825,4 +825,16 @@ theorem nonvacuous : inScope {} homeLoan = true ∧ esisApplies {} homeLoan = tr
     (NationalPeriod.valid ⟨0, 14, 0⟩) = true ∧ mayGrant ⟨true, true, true, false, false⟩ = true := by
   decide
 
+/-! ### Art. 49 of 32014L0017: entry into force -/
+
+/-- Art. 49 of 32014L0017: publication in the Official Journal on 28 February 2014. -/
+def art49Publication : EuLaw.Time.Date := ⟨2014, 2, 28⟩
+
+/-- Art. 49 of 32014L0017: entry into force on the twentieth day following its publication, that is 20 March 2014. -/
+def art49EntryIntoForce : EuLaw.Time.Date := ⟨2014, 3, 20⟩
+
+/-- Art. 50 of 32014L0017: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art50Addressees : List String := ["Member States"]
+
 end EuLaw.Consumer.MortgageCredit

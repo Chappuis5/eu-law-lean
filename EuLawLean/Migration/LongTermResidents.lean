@@ -948,4 +948,8 @@ theorem no_permanent_ban (g : WithdrawalGround) (h : g ≠ .publicPolicy) :
     permanentBanAllowed g = false := by
   cases g <;> simp_all [permanentBanAllowed]
 
+/-- Art. 28 of 32003L0109: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art28Addressees : List String := ["Member States"]
+
 end EuLaw.Migration.LongTermResidents

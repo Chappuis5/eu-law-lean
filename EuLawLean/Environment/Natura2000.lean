@@ -418,4 +418,8 @@ theorem route_refused_iff (s : Site) (p : Project) (d : Derogation)
     route s p d = .refused ↔ authorised s p d = false := by
   simpa [h] using route_blocked_iff s p d hs
 
+/-- Art. 24 of 31992L0043: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art24Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.Natura2000

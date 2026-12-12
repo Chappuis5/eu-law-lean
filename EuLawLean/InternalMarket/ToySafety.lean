@@ -1283,4 +1283,8 @@ inductive FormalStep where
 def formalStep (_d : FormalDefect) (persists : Bool) : FormalStep :=
   if persists then .restrictOrProhibit else .requireEnd
 
+/-- Art. 57 of 32009L0048: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art57Addressees : List String := ["Member States"]
+
 end EuLaw.InternalMarket.ToySafety

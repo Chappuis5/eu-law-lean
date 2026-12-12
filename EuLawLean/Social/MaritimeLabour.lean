@@ -404,4 +404,8 @@ theorem costsRemainCovered (a : Assistance) :
 /-- Art. 1, Annex, A2.5.1(3): even proven serious default does not allow an advance deposit. -/
 theorem noStartingDeposit (defaultFound : Bool) : chargePermitted .startingDeposit defaultFound = false := rfl
 
+/-- Art. 8 of 32009L0013: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art8Addressees : List String := ["Member States"]
+
 end EuLaw.Social.MaritimeLabour

@@ -590,4 +590,8 @@ theorem witness_protected :
       = true := by
   decide
 
+/-- Art. 29 of 32019L1937: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art29Addressees : List String := ["Member States"]
+
 end EuLaw.Social.Whistleblowers

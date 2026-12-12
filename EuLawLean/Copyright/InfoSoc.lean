@@ -964,4 +964,16 @@ theorem opposition_blocks (served today o : Date) (os : List Date)
 def bodyRetained (existedIn1995 : Bool) (onDate : Date) : Bool :=
   existedIn1995 && decide (onDate < bodyRetentionEnd)
 
+/-- Art. 15 of 31993L0083: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art15Addressees : List String := ["Member States"]
+
+/-! ### Art. 14 of 32001L0029: entry into force -/
+
+/-- Art. 14 of 32001L0029: publication in the Official Journal on 22 June 2001. -/
+def art14Publication : EuLaw.Time.Date := ⟨2001, 6, 22⟩
+
+/-- Art. 14 of 32001L0029: entry into force on the day of its publication, that is 22 June 2001. -/
+def art14EntryIntoForce : EuLaw.Time.Date := ⟨2001, 6, 22⟩
+
 end EuLaw.Copyright.InfoSoc

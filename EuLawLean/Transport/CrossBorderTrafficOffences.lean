@@ -883,4 +883,8 @@ theorem no_private_after (d : Date) (h : transitionalPeriodEnd ≤ d) (t : Priva
 /-- Art. 5h: non-vacuity: before 20 July 2029 a private entity may still send notices. -/
 theorem private_other_2028 : privateEmpowermentAllowed ⟨2028, 1, 1⟩ .other = true := by decide
 
+/-- Art. 14 of 32015L0413: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art14Addressees : List String := ["Member States"]
+
 end EuLaw.Transport.CrossBorderTrafficOffences

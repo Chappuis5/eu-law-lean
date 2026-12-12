@@ -1149,4 +1149,8 @@ def mayAdopt : Opinion → Bool
 /-- Art. 38(2): no opinion, no adoption. -/
 theorem no_opinion_no_adoption : mayAdopt .none = false := rfl
 
+/-- Art. 42 of 32014L0090: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art42Addressees : List String := ["Member States"]
+
 end EuLaw.Transport.MarineEquipment

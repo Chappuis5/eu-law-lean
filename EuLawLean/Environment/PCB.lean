@@ -664,4 +664,8 @@ def OldReference.construedAs : OldReference → String
   | .dir87_101_art10_2 => "Directive 96/59/EC"
   | .reg259_93_art2j => "Article 8 of Directive 96/59/EC"
 
+/-- Art. 14 of 31996L0059: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art14Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.PCB

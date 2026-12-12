@@ -594,4 +594,8 @@ theorem optional_items_not_required (relevant : CodeItem → Bool) :
     codeComplete relevant mandatoryItems = true := by
   simp [codeComplete, mandatoryItems]
 
+/-- Art. 13 of 31991L0676: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art13Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.Nitrates

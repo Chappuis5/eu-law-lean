@@ -2193,4 +2193,36 @@ theorem lapses_march_2027 : inForce params ⟨2027, 3, 1⟩ = false := by decide
 /-- Art. 10: jurisdiction is the usual five connecting factors (`Reg269.applies`). -/
 def applies (c : Reg269.Connection) : Bool := Reg269.applies c
 
+/-! ### Art. 57 of 32017R1509: entry into force -/
+
+/-- Art. 57 of 32017R1509: publication in the Official Journal on 31 August 2017. -/
+def art57Publication : EuLaw.Time.Date := ⟨2017, 8, 31⟩
+
+/-- Art. 57 of 32017R1509: entry into force on the day following its publication, that is 1 September 2017. -/
+def art57EntryIntoForce : EuLaw.Time.Date := ⟨2017, 9, 1⟩
+
+/-! ### Art. 20 of 32023R0888: entry into force -/
+
+/-- Art. 20 of 32023R0888: publication in the Official Journal on 2 May 2023. -/
+def art20Publication : EuLaw.Time.Date := ⟨2023, 5, 2⟩
+
+/-- Art. 20 of 32023R0888: entry into force on the day following its publication, that is 3 May 2023. -/
+def art20EntryIntoForce : EuLaw.Time.Date := ⟨2023, 5, 3⟩
+
+/-! ### Art. 18 of 32019R1890: entry into force -/
+
+/-- Art. 18 of 32019R1890: publication in the Official Journal on 12 November 2019. -/
+def art18Publication : EuLaw.Time.Date := ⟨2019, 11, 12⟩
+
+/-- Art. 18 of 32019R1890: entry into force on the day following its publication, that is 13 November 2019. -/
+def art18EntryIntoForce : EuLaw.Time.Date := ⟨2019, 11, 13⟩
+
+/-! ### Art. 12 of 32013R0401: entry into force -/
+
+/-- Art. 12 of 32013R0401: publication in the Official Journal on 3 May 2013. -/
+def art12Publication : EuLaw.Time.Date := ⟨2013, 5, 3⟩
+
+/-- Art. 12 of 32013R0401: entry into force on the day of its publication, that is 3 May 2013. -/
+def art12EntryIntoForce : EuLaw.Time.Date := ⟨2013, 5, 3⟩
+
 end EuLaw.Sanctions.Belarus

@@ -808,4 +808,8 @@ theorem half_not_majority : writtenProcedureTerminated false 13 27 = false ∧
     writtenProcedureTerminated false 14 27 = true := by
   decide
 
+/-- Art. 13 of 32009L0033: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art13Addressees : List String := ["Member States"]
+
 end EuLaw.Transport.CleanVehicles

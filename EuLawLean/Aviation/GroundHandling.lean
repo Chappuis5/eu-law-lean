@@ -816,4 +816,8 @@ theorem witness_nonvacuous :
     witnessSelection.lawful = true := by
   decide
 
+/-- Art. 25 of 31996L0067: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art25Addressees : List String := ["Member States"]
+
 end EuLaw.Aviation.GroundHandling

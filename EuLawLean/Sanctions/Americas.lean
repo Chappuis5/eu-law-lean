@@ -883,4 +883,20 @@ theorem no_trade_measures (t : TradeAct) (h : t.regime = .nicaragua ∨ t.regime
   rcases h with h | h <;> cases hi : t.item <;> cases ha : t.activity <;>
     simp [prohibited, h, hi, ha]
 
+/-! ### Art. 21 of 32022R2309: entry into force -/
+
+/-- Art. 21 of 32022R2309: publication in the Official Journal on 28 November 2022. -/
+def art21Publication : EuLaw.Time.Date := ⟨2022, 11, 28⟩
+
+/-- Art. 21 of 32022R2309: entry into force on the day of its publication, that is 28 November 2022. -/
+def art21EntryIntoForce : EuLaw.Time.Date := ⟨2022, 11, 28⟩
+
+/-! ### Art. 19 of 32019R1716: entry into force -/
+
+/-- Art. 19 of 32019R1716: publication in the Official Journal on 15 October 2019. -/
+def art19Publication : EuLaw.Time.Date := ⟨2019, 10, 15⟩
+
+/-- Art. 19 of 32019R1716: entry into force on the day following its publication, that is 16 October 2019. -/
+def art19EntryIntoForce : EuLaw.Time.Date := ⟨2019, 10, 16⟩
+
 end EuLaw.Sanctions.Americas

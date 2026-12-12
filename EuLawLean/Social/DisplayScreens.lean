@@ -1028,4 +1028,8 @@ def urgentApplies (adoptedOn : Date) (objectionNotified : Option Date) (d : Date
 theorem urgent_stops (a o d : Date) (h : o ≤ d) : urgentApplies a (some o) d = false :=
   PPEUse.urgent_stops a o d h
 
+/-- Art. 12 of 31990L0270: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art12Addressees : List String := ["Member States"]
+
 end EuLaw.Social.DisplayScreens

@@ -993,4 +993,8 @@ theorem cumulation_matters :
     hoursDailyOk (reqs {} 16 .adolescent) [fiveHours] 1 = true ∧
     hoursDailyOk (reqs {} 16 .adolescent) [fiveHours, fiveHours] 1 = false := by decide
 
+/-- Art. 18 of 31994L0033: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art18Addressees : List String := ["Member States"]
+
 end EuLaw.Social.YoungWorkers

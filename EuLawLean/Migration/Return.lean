@@ -1113,4 +1113,8 @@ theorem elDridi (o : ScopeOptions) (p : Person) (h : inScope o p = true) :
     prisonSentenceCompatible o p true = false := by
   simp [prisonSentenceCompatible, h]
 
+/-- Art. 23 of 32008L0115: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art23Addressees : List String := ["Member States"]
+
 end EuLaw.Migration.Return

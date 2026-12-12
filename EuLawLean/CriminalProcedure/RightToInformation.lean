@@ -459,4 +459,8 @@ theorem missing_max_period_not_compliant :
       false := by
   decide
 
+/-- Art. 14 of 32012L0013: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art14Addressees : List String := ["Member States"]
+
 end EuLaw.CriminalProcedure.RightToInformation

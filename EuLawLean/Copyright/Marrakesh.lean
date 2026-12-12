@@ -714,4 +714,8 @@ def art6Applicable (d : Date) : List DataAct :=
 theorem art6_at_application :
     art6Applicable regulationApplication = [.gdpr, .ePrivacy2002_58] := by decide
 
+/-- Art. 13 of 32017L1564: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art13Addressees : List String := ["Member States"]
+
 end EuLaw.Copyright.Marrakesh

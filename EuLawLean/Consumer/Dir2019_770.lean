@@ -345,4 +345,16 @@ theorem joint_content_on_request (c : ConsumerContent) (hr : c.retrievable = tru
     c.traderMustRefrain = false ∧ c.mustMakeAvailable true = true := by
   simp [ConsumerContent.traderMustRefrain, ConsumerContent.mustMakeAvailable, hr, hj, hu]
 
+/-! ### Art. 26 of 32019L0770: entry into force -/
+
+/-- Art. 26 of 32019L0770: publication in the Official Journal on 22 May 2019. -/
+def art26Publication : EuLaw.Time.Date := ⟨2019, 5, 22⟩
+
+/-- Art. 26 of 32019L0770: entry into force on the twentieth day following its publication, that is 11 June 2019. -/
+def art26EntryIntoForce : EuLaw.Time.Date := ⟨2019, 6, 11⟩
+
+/-- Art. 27 of 32019L0770: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art27Addressees : List String := ["Member States"]
+
 end EuLaw.Consumer.Dir2019_770

@@ -715,4 +715,8 @@ theorem whole_requires_closed (r : RegisterSituation)
 def mayFlagShipInScope (derogating fullyTransposed : Bool) : Bool :=
   !derogating || fullyTransposed
 
+/-- Art. 13 of 32009L0021: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art13Addressees : List String := ["Member States"]
+
 end EuLaw.Transport.FlagState

@@ -29,7 +29,9 @@
       "23a",
       "28"
     ],
-    "covered": [],
+    "covered": [
+      "28"
+    ],
     "note": "Market-opening dates from Directive 2008/6 Arts. 2 and 3; Annexes I and II modelled.",
     "partly": [
       "2",

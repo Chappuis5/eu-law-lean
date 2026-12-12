@@ -1161,4 +1161,8 @@ theorem consultation_order :
       ConsultationDocument.interimOverview.yearsBefore <
         ConsultationDocument.timetable.yearsBefore := by decide
 
+/-- Art. 26 of 32000L0060: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art26Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.WaterFramework
