@@ -51,8 +51,9 @@ under Art. 53(3), the different-kind rules of Art. 55, the supplement of Art. 58
    never brings in periods (recital 10) and never makes a Member State competent (recital 11).
 5. Art. 7: waiving of residence rules for cash benefits, for the beneficiary and the members of
    the family; the exceptions of the Regulation itself: special non-contributory cash benefits
-   (Art. 70(3)), unemployment benefits outside the cases of Art. 63 (both versions), and the
-   supplement of Art. 58, due only from the Member State of residence.
+   (Art. 70(3)), provided only by the State of residence (Art. 70(4), in the tests),
+   unemployment benefits outside the cases of Art. 63 (both versions), and the supplement of
+   Art. 58, due only from the Member State of residence.
 6. Art. 8: replacement of conventions, the provisions kept in Annex II and their personal scope,
    new conventions (para. 2).
 7. Art. 9: what the Member States notify, in both versions of para. 1, and the annual
@@ -96,10 +97,15 @@ Arithmetic: amounts are natural numbers (for example cents), periods are whole m
   "otherwise provided" and is not exported.
 * Art. 7 and Art. 63: whether an unemployment benefit is within the limits of Arts. 64, 64a, 65
   or 65a (for example the period of Art. 64(1)(c)) is an input. The version of Art. 63 is that
-  of the date of the claim (Art. 87b(6)).
+  of the date of the claim (Art. 87b(6)); the Luxembourg rule of Art. 91, fourth and fifth
+  paragraphs (old Arts. 65 and 65a until 2031 or 2033) is not applied to Art. 63, which it does
+  not name.
 * Art. 10: "the same kind" is read as the same branch of Art. 3(1) and the periods of the same
   person (Art. 53(1) defines it only "for the purposes of this Chapter"); a right is "conferred
   or maintained" by the Regulation when it would not exist under national law alone (an input).
+  Two pensions resting on coinciding periods of compulsory insurance under two legislations are
+  flagged by `overlapBarred`; the model does not decide whether the pensions chapter is
+  "otherwise specified" for them, nor how the overlap is then removed.
 * Art. 14(1) and (2): whether a person is compulsorily insured for the branch under the
   legislation designated by Title II is an input; being subject to that legislation does not by
   itself mean compulsory insurance in every branch. Art. 14(2), second sentence ("in all other
@@ -132,8 +138,7 @@ Arithmetic: amounts are natural numbers (for example cents), periods are whole m
 ## Not modelled
 
 Art. 1 (definitions) beyond points (x) (pre-retirement and early old-age benefits); Art. 3(4)
-(shipowners' obligations); the content of Annexes II, III, X and XI; Art. 70(4) (provision of
-special non-contributory cash benefits in the State of residence); the export periods of
+(shipowners' obligations); the content of Annexes II, III, X and XI; the export periods of
 Arts. 64, 64a and 65 themselves; Art. 9(2) "necessary publicity"; Art. 87(10b) (a review of
 Annex III by 31 October 2014, spent) and Art. 87(11) (information); the rules of Regulation
 (EEC) No 1408/71 that Art. 87(8) and (9) keep in application.
@@ -814,7 +819,11 @@ def samePeriod (a b : Right) : Bool :=
 /-- Art. 10: the Regulation neither confers nor maintains both rights: benefits of the same kind
     (the same branch and the periods of the same person, assumption) for the same period of
     compulsory insurance, one of them resting on the Regulation. "Unless otherwise specified":
-    the special rules (for example Arts. 53 to 55 for pensions) are not modelled here. -/
+    the special rules are not modelled here. In particular, two pensions resting on the same
+    months of compulsory insurance completed under two legislations (coinciding periods) are
+    flagged; Art. 12(3) to (5) of Regulation 987/2009 give no rule for two compulsory periods
+    (`PensionProcedure.takenIntoAccountBy` returns `none`), and whether Chapter 5 of Title III
+    (Arts. 52 to 55) is "otherwise specified" for that case is left open. -/
 def overlapBarred (a b : Right) : Bool :=
   a.branch == b.branch && a.insured == b.insured && a.compulsory && b.compulsory &&
     samePeriod a b && (a.byRegulation || b.byRegulation)

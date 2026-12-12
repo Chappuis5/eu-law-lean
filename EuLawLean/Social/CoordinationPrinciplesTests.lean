@@ -139,10 +139,16 @@ def frenchPension : ExportCase := { benefit := oldAgePension, institution := .FR
 -- the spouse in a third country.
 #guard amountPayable today frenchPension frenchRule ⟨.memberState .PT, [.thirdCountry]⟩ == 950
 
--- A special non-contributory cash benefit is not exported (Art. 70(3)).
+-- A special non-contributory cash benefit is not exported (Art. 70(3)): the national rule
+-- applies, and under Art. 70(4) it is provided only to residents of France, by the French
+-- institution (illustrative amount 600).
 def frenchSNCB : ExportCase := { benefit := minimumIncomeSNCB, institution := .FR }
+def sncbRule : Residences → Nat
+  | ⟨.memberState .FR, _⟩ => 600
+  | _ => 0
 #guard !art7Applies today frenchSNCB
-#guard amountPayable today frenchSNCB frenchRule ⟨.memberState .PT, []⟩ == 800
+#guard amountPayable today frenchSNCB sncbRule ⟨.memberState .FR, []⟩ == 600
+#guard amountPayable today frenchSNCB sncbRule ⟨.memberState .PT, []⟩ == 0
 -- Listed in Annex X but partly financed by contributions, so neither a special non-contributory
 -- cash benefit nor social assistance: exported.
 def contributoryListed : NationalBenefit :=
@@ -183,8 +189,9 @@ def restrictedProvision : ConventionProvision :=
 #guard conventionApplies restrictedProvision true
 #guard !conventionApplies restrictedProvision false
 
--- The notification of the lack of an insurance system under Art. 65a(1) is due only until
--- 1 November 2028.
+-- The lack of an insurance system under Art. 65a(1) is listed in Art. 9(1) only until
+-- 1 November 2028 (the new Art. 65(3) still refers to a notification "pursuant to Article 9"
+-- about self-employed persons, which is not modelled).
 #guard notificationInOrder today ⟨[.legislationAndSchemes, .noInsuranceSystem65a], true⟩
 #guard !notificationInOrder in2029 ⟨[.legislationAndSchemes, .noInsuranceSystem65a], true⟩
 #guard notificationInOrder in2029 ⟨[.legislationAndSchemes, .minimumBenefits], true⟩
@@ -213,6 +220,14 @@ def unemploymentFR : Right :=
 #guard overlapBarred unemploymentFR { unemploymentFR with state := .LU }
 -- The same months insured voluntarily in Luxembourg: outside Art. 10.
 #guard !overlapBarred unemploymentFR { unemploymentFR with state := .LU, compulsory := false }
+-- Two old-age pensions on the same months of compulsory insurance completed under Belgian and
+-- French legislation (coinciding periods, 2010 to 2014): flagged by Art. 10, and Art. 12(3) to
+-- (5) of Regulation 987/2009 give no rule for two compulsory periods. The model leaves open
+-- whether the pensions chapter is "otherwise specified" here.
+#guard overlapBarred { oldAgeFR with fromMonth := 120, toMonth := 180 }
+  { oldAgeFR with state := .BE, fromMonth := 120, toMonth := 180 }
+#guard PensionProcedure.takenIntoAccountBy ⟨.FR, .compulsory⟩ ⟨.BE, .compulsory⟩ ⟨none, none⟩
+  == none
 
 /-! ## Art. 14: voluntary insurance -/
 
@@ -340,6 +355,12 @@ def t87_8 : Transition := transition87_8 [] may2010 .BE .LU none none
 
 /-! ## Art. 87b: Regulation 2026/2359 -/
 
+-- Art. 87b(1) to (3): a contingency of 2027 gives rights under a provision applying from
+-- 2 November 2028 from that date; periods completed before it count.
+#guard rightsFrom reformDate ⟨2027, 6, 1⟩ == reformDate
+#guard rightsFrom reformDate ⟨2029, 1, 15⟩ == ⟨2029, 1, 15⟩
+#guard countedMonths career == 288
+#guard monthsFrom reformDate career == 0
 -- Requests until 2 January 2029 are deemed submitted on 2 November 2028.
 #guard request87bFrom ⟨2029, 1, 2⟩ == reformDate
 #guard request87bFrom ⟨2029, 1, 3⟩ == ⟨2029, 2, 1⟩
