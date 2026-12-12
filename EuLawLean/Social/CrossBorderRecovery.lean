@@ -69,9 +69,12 @@ conversion of Art. 79(2)(d) and Art. 80(1) is not modelled.
 * Art. 94a(3) is read literally: a request is governed by the version in force on the day it is
   made and a contestation by the version in force on the day it is made, so a contestation
   made from 2 November 2028 against a recovery requested earlier follows the new Art. 81.
-* Art. 94a(3) governs only provisions that exist in both versions. Arts. 75(4), 85a and 86a,
-  which Art. 97, second paragraph, point (1), applies from 1 November 2026, apply from that date
-  whatever the date of the request.
+* Art. 97, second paragraph, point (1), is read as the specific rule for the provisions it
+  lists (Art. 75(1), (3) and (4), Arts. 85a, 86 and 86a): they apply from 1 November 2026
+  whatever the date of the request. Art. 94a(3) governs the rest of the Section by the date of
+  the request or contestation, including the paragraphs and articles that exist only in the new
+  version (Art. 77(4) and (6), Art. 78(3), Art. 81a, Art. 85(1a)), which therefore apply only to
+  requests and contestations made from 2 November 2028.
 * Art. 82(1)(b): a claim exactly five (or ten) years old is not "more than" five (or ten) years
   old; the limit is passed from the day after the same date five (or ten) years later. "In such
   cases" (fourth subparagraph of the new Art. 82(1)) covers both the contested claim and the
@@ -107,11 +110,15 @@ open EuLaw.Social.RecoveryAndOffsetting
 
 /-- Art. 97, second paragraph, point (1), of the implementing Regulation: 1 November 2026, the
     date from which Art. 75(1), (3) and (4), Art. 85a, Art. 86 and Art. 86a apply in their new
-    version. -/
+    version. Assumption: this specific rule prevails over Art. 94a(3) for those provisions, so
+    they apply from that date whatever the date of the request. -/
 def firstStageDate : Date := ⟨2026, 11, 1⟩
 
 /-- Art. 94a(3) and Art. 97, second paragraph, point (2)(r) to (u): the version of Arts. 77 to
-    85 that governs a request or a contestation, from the day on which it is made. -/
+    85 that governs a request or a contestation, from the day on which it is made. Assumption:
+    this also decides the paragraphs and articles that exist only in the new version
+    (Art. 77(4) and (6), Art. 78(3), Art. 81a, Art. 85(1a)); a contestation follows its own
+    date, even against a request made earlier. -/
 def sectionVersion (made : Date) : Version := versionOn made
 
 /-- Art. 94a(3): a request made on 1 November 2028 stays under the old version; one made on
@@ -308,9 +315,9 @@ def RecoveryRequest.admissible (q : RecoveryRequest) : Bool :=
   q.enforceable && q.accompanied && q.contestOk v && q.domesticOk v && !q.limitationExpired &&
     q.declaration
 
-/-- Old Art. 78(2)(b) and new Art. 78(3): domestic procedures that have been applied and would
-    still pay the claim in full barred a request under the old text; the new text only requires
-    them to have been applied. -/
+/-- Old Art. 78(2)(b) and new Art. 78(3), a textual difference: the old text required the
+    measures taken to be insufficient to pay the claim in full; the new Art. 78(3) has no express
+    insufficiency condition once domestic procedures have been applied. -/
 theorem domestic_insufficiency_dropped (q : RecoveryRequest) (h1 : q.domesticApplied = true)
     (h2 : q.domesticInsufficient = false) :
     q.domesticOk .current = false ∧ q.domesticOk .reformed = true := by
@@ -390,7 +397,8 @@ inductive CostAgreement where
   | specific (amount : Nat)
   deriving DecidableEq, Repr
 
-/-- The outcome of a recovery in the requested Member State. -/
+/-- The outcome of a recovery in the requested Member State. In the functions below, the
+    version `v` is `sectionVersion` of the day on which the request for recovery was made. -/
 structure Proceeds where
   /-- The amount of the claim recovered (principal, interest, penalties and charges, and the
       interest of Art. 80(2)). -/
@@ -553,7 +561,8 @@ inductive Continuation where
   | stop
   deriving DecidableEq, Repr
 
-/-- Art. 81a(2), second subparagraph, and (3). -/
+/-- Art. 81a(2), second subparagraph, and (3). Art. 81a exists only in the new version and so
+    applies only to requests made from 2 November 2028 (Art. 94a(3)). -/
 def Amendment.continuation : Amendment → Continuation
   | .decision true => .stop
   | .decision false => .mayContinue

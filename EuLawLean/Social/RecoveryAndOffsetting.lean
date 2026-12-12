@@ -55,6 +55,11 @@ where the minuend is known to be at least the subtrahend, or where the text give
   "within six months of") are computed under Regulation (EEC, Euratom) No 1182/71
   (`Reg1182_71.periodEnd`): the day of the event does not count and a period ending on a
   Saturday, Sunday or public holiday ends on the next working day. Public holidays are an input.
+  The implementing Regulation does not refer to Regulation 1182/71; applying it follows the
+  other modules of this repository that compute EU time limits (`PostingEnforcement`, `ELA`).
+* Art. 72(2): the two months run from the day on which the institution due to pay the arrears
+  informed the overpaying institution (the text: "After the latter institution has informed"),
+  not from the receipt of that information.
 * "Older than 36 months" (Art. 73(6)): the claim is older than 36 months from the day after the
   same date 36 months later (`Date.addMonths`), not from the anniversary itself. The age is
   counted from the date on which the benefit was paid or the contribution received (an input),
