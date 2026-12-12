@@ -544,6 +544,8 @@ import EuLawLean.Social.SelfEmployedEquality
 import EuLawLean.Social.SelfEmployedEqualityTests
 import EuLawLean.Social.PensionPortability
 import EuLawLean.Social.PensionPortabilityTests
+import EuLawLean.Social.PensionersSickness
+import EuLawLean.Social.PensionersSicknessTests
 import EuLawLean.Social.PlatformWork
 import EuLawLean.Social.PlatformWorkTests
 import EuLawLean.Social.PostingEnforcement
@@ -558,6 +560,8 @@ import EuLawLean.Social.TemporaryWorkersOSH
 import EuLawLean.Social.TemporaryWorkersOSHTests
 import EuLawLean.Social.ThirdCountryNationalsSS
 import EuLawLean.Social.ThirdCountryNationalsSSTests
+import EuLawLean.Social.SicknessBenefits
+import EuLawLean.Social.SicknessBenefitsTests
 import EuLawLean.Social.PostingOfWorkers
 import EuLawLean.Social.PostingOfWorkersTests
 import EuLawLean.Trade.Dumping
@@ -727,6 +731,8 @@ import EuLawLean.Health.Cosmetics
 import EuLawLean.Health.CosmeticsTests
 import EuLawLean.Health.CrossBorderHealthcare
 import EuLawLean.Health.CrossBorderHealthcareTests
+import EuLawLean.Health.CrossBorderHealthcareRights
+import EuLawLean.Health.CrossBorderHealthcareRightsTests
 import EuLawLean.Health.CrossBorderThreats
 import EuLawLean.Health.CrossBorderThreatsTests
 import EuLawLean.Health.DrugPrecursors

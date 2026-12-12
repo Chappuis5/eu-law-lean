@@ -1021,9 +1021,11 @@
      "EuLawLean/Digital/AudiovisualMedia.lean",
      "EuLawLean/Digital/ConditionalAccess.lean",
      "EuLawLean/Digital/ConditionalAccessTests.lean",
+     "EuLawLean/Health/CrossBorderHealthcareRights.lean",
      "EuLawLean/InternalMarket/LawyersServices.lean",
      "EuLawLean/InternalMarket/ServicesDirective.lean",
-     "EuLawLean/Social/PostingEnforcement.lean"
+     "EuLawLean/Social/PostingEnforcement.lean",
+     "EuLawLean/Social/SicknessBenefits.lean"
     ],
     "57": [
      "EuLawLean/Digital/AudiovisualMedia.lean"
@@ -1518,6 +1520,7 @@
     "EuLawLean/Food/Chocolate.lean",
     "EuLawLean/GDPR/EUDPR.lean",
     "EuLawLean/GDPR/Fines.lean",
+    "EuLawLean/Health/CrossBorderHealthcareRights.lean",
     "EuLawLean/Health/DrugPrecursors.lean",
     "EuLawLean/Health/ECDC.lean",
     "EuLawLean/Health/HTA.lean",
@@ -1588,6 +1591,7 @@
     "EuLawLean/Social/PostingEnforcement.lean",
     "EuLawLean/Social/ProfessionalQualifications.lean",
     "EuLawLean/Social/SelfEmployedEquality.lean",
+    "EuLawLean/Social/SicknessBenefits.lean",
     "EuLawLean/Social/Whistleblowers.lean",
     "EuLawLean/Social/WorkersFreeMovement.lean",
     "EuLawLean/Tax/DirectTax.lean",
@@ -1922,13 +1926,13 @@
   }
  },
  "case_law": {
-  "distinct": 1113,
+  "distinct": 1120,
   "by_court": {
-   "Court of Justice": 1085,
+   "Court of Justice": 1092,
    "General Court": 26,
    "Civil Service Tribunal": 2
   },
-  "files": 624,
+  "files": 628,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -2179,6 +2183,9 @@
     "EuLawLean/Social/OccupationalSafety.lean",
     "EuLawLean/Social/OccupationalSafetyTests.lean",
     "EuLawLean/Social/WorkingTime.lean"
+   ],
+   "C-368/98": [
+    "EuLawLean/Social/SicknessBenefits.lean"
    ],
    "C-376/98": [
     "EuLawLean/CrossRef/Basic.lean",
@@ -2481,6 +2488,9 @@
    "C-351/04": [
     "EuLawLean/Trade/Dumping.lean",
     "EuLawLean/Trade/Tests.lean"
+   ],
+   "C-372/04": [
+    "EuLawLean/Social/SicknessBenefits.lean"
    ],
    "C-416/04": [
     "EuLawLean/IP/TradeMark.lean"
@@ -2934,7 +2944,8 @@
     "EuLawLean/Citizenship/PermanentResidence.lean"
    ],
    "C-173/09": [
-    "EuLawLean/Health/CrossBorderHealthcare.lean"
+    "EuLawLean/Health/CrossBorderHealthcare.lean",
+    "EuLawLean/Social/SicknessBenefits.lean"
    ],
    "C-176/09": [
     "EuLawLean/Aviation/AirportCharges.lean",
@@ -3480,6 +3491,10 @@
    "C-201/13": [
     "EuLawLean/Copyright/InfoSoc.lean",
     "EuLawLean/Copyright/InfoSocTests.lean"
+   ],
+   "C-268/13": [
+    "EuLawLean/Social/SicknessBenefits.lean",
+    "EuLawLean/Social/SicknessBenefitsTests.lean"
    ],
    "C-311/13": [
     "EuLawLean/Social/Insolvency.lean"
@@ -4450,6 +4465,10 @@
     "EuLawLean/Environment/Nitrates.lean",
     "EuLawLean/Environment/NitratesTests.lean"
    ],
+   "C-222/18": [
+    "EuLawLean/Health/CrossBorderHealthcareRights.lean",
+    "EuLawLean/Health/CrossBorderHealthcareRightsTests.lean"
+   ],
    "C-234/18": [
     "EuLawLean/CriminalProcedure/Confiscation.lean"
    ],
@@ -4590,7 +4609,10 @@
    ],
    "C-777/18": [
     "EuLawLean/Health/CrossBorderHealthcare.lean",
-    "EuLawLean/Health/CrossBorderHealthcareTests.lean"
+    "EuLawLean/Health/CrossBorderHealthcareRightsTests.lean",
+    "EuLawLean/Health/CrossBorderHealthcareTests.lean",
+    "EuLawLean/Social/SicknessBenefits.lean",
+    "EuLawLean/Social/SicknessBenefitsTests.lean"
    ],
    "C-778/18": [
     "EuLawLean/Finance/PaymentAccounts.lean",
@@ -4659,7 +4681,11 @@
    ],
    "C-243/19": [
     "EuLawLean/Health/CrossBorderHealthcare.lean",
-    "EuLawLean/Health/CrossBorderHealthcareTests.lean"
+    "EuLawLean/Health/CrossBorderHealthcareRights.lean",
+    "EuLawLean/Health/CrossBorderHealthcareRightsTests.lean",
+    "EuLawLean/Health/CrossBorderHealthcareTests.lean",
+    "EuLawLean/Social/SicknessBenefits.lean",
+    "EuLawLean/Social/SicknessBenefitsTests.lean"
    ],
    "C-249/19": [
     "EuLawLean/CivilJustice/RomeIII.lean",
@@ -4752,6 +4778,10 @@
    ],
    "C-612/19": [
     "EuLawLean/Institutions/CivilServiceTribunal.lean"
+   ],
+   "C-636/19": [
+    "EuLawLean/Health/CrossBorderHealthcareRights.lean",
+    "EuLawLean/Health/CrossBorderHealthcareRightsTests.lean"
    ],
    "C-674/19": [
     "EuLawLean/Tax/TobaccoExcise.lean",
@@ -5543,6 +5573,10 @@
     "EuLawLean/Transport/CoachBus.lean",
     "EuLawLean/Transport/CoachBusTests.lean"
    ],
+   "C-489/23": [
+    "EuLawLean/Health/CrossBorderHealthcareRights.lean",
+    "EuLawLean/Health/CrossBorderHealthcareRightsTests.lean"
+   ],
    "C-510/23": [
     "EuLawLean/Consumer/CPC.lean"
    ],
@@ -5629,6 +5663,10 @@
    "C-61/24": [
     "EuLawLean/CivilJustice/RomeIII.lean",
     "EuLawLean/CivilJustice/RomeIIITests.lean"
+   ],
+   "C-115/24": [
+    "EuLawLean/Health/CrossBorderHealthcareRights.lean",
+    "EuLawLean/Health/CrossBorderHealthcareRightsTests.lean"
    ],
    "C-117/24": [
     "EuLawLean/Environment/Timber.lean",
@@ -6553,6 +6591,14 @@
     "C-674/17",
     "T-563/25"
    ],
+   "EuLawLean/Health/CrossBorderHealthcareRightsTests.lean": [
+    "C-115/24",
+    "C-222/18",
+    "C-243/19",
+    "C-489/23",
+    "C-636/19",
+    "C-777/18"
+   ],
    "EuLawLean/IP/EnforcementTests.lean": [
     "C-264/19",
     "C-494/15",
@@ -6592,6 +6638,14 @@
     "C-599/14",
     "C-72/11",
     "C-79/15"
+   ],
+   "EuLawLean/Social/SicknessBenefits.lean": [
+    "C-173/09",
+    "C-243/19",
+    "C-268/13",
+    "C-368/98",
+    "C-372/04",
+    "C-777/18"
    ],
    "EuLawLean/Social/WorkTimeTests.lean": [
     "C-214/10",
@@ -6707,6 +6761,13 @@
     "C-438/23",
     "C-485/18",
     "C-687/26"
+   ],
+   "EuLawLean/Health/CrossBorderHealthcareRights.lean": [
+    "C-115/24",
+    "C-222/18",
+    "C-243/19",
+    "C-489/23",
+    "C-636/19"
    ],
    "EuLawLean/Health/DrugPrecursors.lean": [
     "C-19/10",
@@ -7357,6 +7418,11 @@
     "C-253/08",
     "C-298/08",
     "C-96/19"
+   ],
+   "EuLawLean/Social/SicknessBenefitsTests.lean": [
+    "C-243/19",
+    "C-268/13",
+    "C-777/18"
    ],
    "EuLawLean/Tax/DirectTaxTests.lean": [
     "C-115/16",
@@ -9251,6 +9317,10 @@
     "EuLawLean/Citizenship/Continuity.lean",
     "EuLawLean/Citizenship/PermanentResidence.lean"
    ],
+   "C-173/09": [
+    "EuLawLean/Health/CrossBorderHealthcare.lean",
+    "EuLawLean/Social/SicknessBenefits.lean"
+   ],
    "C-176/09": [
     "EuLawLean/Aviation/AirportCharges.lean",
     "EuLawLean/Aviation/AirportChargesTests.lean"
@@ -9510,6 +9580,10 @@
    "C-201/13": [
     "EuLawLean/Copyright/InfoSoc.lean",
     "EuLawLean/Copyright/InfoSocTests.lean"
+   ],
+   "C-268/13": [
+    "EuLawLean/Social/SicknessBenefits.lean",
+    "EuLawLean/Social/SicknessBenefitsTests.lean"
    ],
    "C-333/13": [
     "EuLawLean/Citizenship/EqualTreatment.lean",
@@ -10093,6 +10167,10 @@
     "EuLawLean/Environment/Nitrates.lean",
     "EuLawLean/Environment/NitratesTests.lean"
    ],
+   "C-222/18": [
+    "EuLawLean/Health/CrossBorderHealthcareRights.lean",
+    "EuLawLean/Health/CrossBorderHealthcareRightsTests.lean"
+   ],
    "C-364/18": [
     "EuLawLean/Energy/Hydrocarbons.lean",
     "EuLawLean/Energy/HydrocarbonsTests.lean"
@@ -10146,7 +10224,10 @@
    ],
    "C-777/18": [
     "EuLawLean/Health/CrossBorderHealthcare.lean",
-    "EuLawLean/Health/CrossBorderHealthcareTests.lean"
+    "EuLawLean/Health/CrossBorderHealthcareRightsTests.lean",
+    "EuLawLean/Health/CrossBorderHealthcareTests.lean",
+    "EuLawLean/Social/SicknessBenefits.lean",
+    "EuLawLean/Social/SicknessBenefitsTests.lean"
    ],
    "C-778/18": [
     "EuLawLean/Finance/PaymentAccounts.lean",
@@ -10194,7 +10275,11 @@
    ],
    "C-243/19": [
     "EuLawLean/Health/CrossBorderHealthcare.lean",
-    "EuLawLean/Health/CrossBorderHealthcareTests.lean"
+    "EuLawLean/Health/CrossBorderHealthcareRights.lean",
+    "EuLawLean/Health/CrossBorderHealthcareRightsTests.lean",
+    "EuLawLean/Health/CrossBorderHealthcareTests.lean",
+    "EuLawLean/Social/SicknessBenefits.lean",
+    "EuLawLean/Social/SicknessBenefitsTests.lean"
    ],
    "C-249/19": [
     "EuLawLean/CivilJustice/RomeIII.lean",
@@ -10239,6 +10324,10 @@
    "C-565/19": [
     "EuLawLean/Climate/EffortSharing.lean",
     "EuLawLean/Climate/LULUCF.lean"
+   ],
+   "C-636/19": [
+    "EuLawLean/Health/CrossBorderHealthcareRights.lean",
+    "EuLawLean/Health/CrossBorderHealthcareRightsTests.lean"
    ],
    "C-674/19": [
     "EuLawLean/Tax/TobaccoExcise.lean",
@@ -10790,6 +10879,10 @@
     "EuLawLean/Transport/CoachBus.lean",
     "EuLawLean/Transport/CoachBusTests.lean"
    ],
+   "C-489/23": [
+    "EuLawLean/Health/CrossBorderHealthcareRights.lean",
+    "EuLawLean/Health/CrossBorderHealthcareRightsTests.lean"
+   ],
    "C-525/23": [
     "EuLawLean/Migration/StudentsResearchers.lean",
     "EuLawLean/Migration/StudentsResearchersTests.lean"
@@ -10849,6 +10942,10 @@
    "C-61/24": [
     "EuLawLean/CivilJustice/RomeIII.lean",
     "EuLawLean/CivilJustice/RomeIIITests.lean"
+   ],
+   "C-115/24": [
+    "EuLawLean/Health/CrossBorderHealthcareRights.lean",
+    "EuLawLean/Health/CrossBorderHealthcareRightsTests.lean"
    ],
    "C-117/24": [
     "EuLawLean/Environment/Timber.lean",
