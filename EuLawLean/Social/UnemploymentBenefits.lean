@@ -21,10 +21,11 @@ and (3), replaced Art. 65 and deleted Art. 65a. Under Art. 91, third paragraph, 
 version in force before 1 November 2026, for unemployment benefits claimed before that date, so
 the version is selected by the date of the claim (`chapterVersion`), not by the date of the
 situation. On 12 December 2026 the previous text applies to every claim. The Luxembourg rule of
-Art. 91, fourth and fifth paragraphs, covers Arts. 65, 65a and 86 only; it is applied by
-`art65Version` in `EuLawLean/Social/SocialSecurity.lean`, and does not extend to Arts. 60a to
-64a. Art. 87b(1) to (3) (no rights acquired before the date of application, periods completed
-before it taken into account) belongs to the general provisions and is not modelled here.
+Art. 91, fourth and fifth paragraphs, names Arts. 65, 65a and 86 only; it is applied by
+`art65Version` in `EuLawLean/Social/SocialSecurity.lean`. Whether it also keeps the previous
+Arts. 61 to 64 is a reading (see the first assumption below). Art. 87b(1) to (3) (no rights
+acquired before the date of application, periods completed before it taken into account)
+belongs to the general provisions and is not modelled here.
 
 ## What is modelled
 
@@ -53,6 +54,15 @@ completed), the four-week condition is in weeks, salaries are natural numbers (f
 cents).
 
 Assumptions (also stated at each definition):
+* Art. 87b(6) keeps the previous Chapter 6 for benefits claimed before "the relevant date of
+  application as set out in Article 91, third, fourth and fifth paragraphs". Read here: for
+  Arts. 60a to 64a the relevant date is 2 November 2028 for everyone, since Art. 91, fourth
+  paragraph, names only Arts. 65, 65a and 86 (`chapterVersion`). The other reading treats the
+  Chapter as a block: for persons for whom Luxembourg was the competent Member State, the
+  previous Arts. 61 to 64 would also apply to claims made until 2 November 2031 (or 2033)
+  (`chapterVersionLuxembourgBlock`); it differs only for those persons
+  (`luxembourgBlock_eq`), and avoids combining the new Arts. 61 and 62 with the previous
+  Art. 65.
 * Art. 61(1) and (2), new: "uninterrupted period of at least one month" is read on the most
   recent spell in the Member State concerned; a career is given as a list of uninterrupted
   spells, most recent first. "The previous Member State" of para. 2 is the Member State of the
@@ -99,8 +109,26 @@ open EuLaw.Time EuLaw.Social.SocialSecurity
 
 /-- Art. 87b(6) and Art. 91, third paragraph, point (2)(k) to (m): the version of Arts. 60a to
     64a applicable to benefits claimed on the given date: the previous text for claims submitted
-    before 2 November 2028, the text as amended by Regulation (EU) 2026/2359 from that date. -/
+    before 2 November 2028, the text as amended by Regulation (EU) 2026/2359 from that date.
+    Assumption: no Luxembourg exception for these articles, as Art. 91, fourth paragraph, names
+    only Arts. 65, 65a and 86. -/
 def chapterVersion (claimDate : Date) : Version := versionOn claimDate
+
+/-- The other reading of Art. 87b(6): the relevant date of Art. 91, fourth and fifth paragraphs,
+    applies to the whole Chapter for persons for whom Luxembourg was the competent Member State
+    during their last activity, so that the previous Arts. 61 to 64 apply to their claims made
+    until 2 November 2031 (2 November 2033 if Luxembourg prolongs the period). -/
+def chapterVersionLuxembourgBlock (luxembourgCompetent prolonged : Bool) (claimDate : Date) :
+    Version :=
+  if luxembourgCompetent &&
+      decide (claimDate ≤ (if prolonged then ⟨2033, 11, 2⟩ else ⟨2031, 11, 2⟩))
+  then .current else versionOn claimDate
+
+/-- The two readings of Art. 87b(6) agree for every person for whom Luxembourg was not the
+    competent Member State. -/
+theorem luxembourgBlock_eq (prolonged : Bool) (d : Date) :
+    chapterVersionLuxembourgBlock false prolonged d = chapterVersion d := by
+  simp [chapterVersionLuxembourgBlock, chapterVersion]
 
 /-! ## Aggregation and competence (Arts. 60a and 61) -/
 
@@ -409,6 +437,12 @@ def residenceRulesWaived : Version → Stay → Bool
     opposed to an unemployed person, in either version. -/
 theorem other_not_waived (v : Version) : residenceRulesWaived v .other = false := by
   cases v <;> rfl
+
+/-- Art. 63: the two versions differ exactly on Art. 64a (added) and Art. 65a (deleted). -/
+theorem art63_versions_differ (s : Stay) :
+    residenceRulesWaived .current s ≠ residenceRulesWaived .reformed s ↔
+      s = .art64a ∨ s = .art65a := by
+  cases s <;> decide
 
 /-- Art. 63: the cases of Arts. 64 and 65 are covered in both versions. -/
 theorem art64_art65_waived (v : Version) :

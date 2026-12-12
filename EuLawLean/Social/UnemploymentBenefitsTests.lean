@@ -21,6 +21,13 @@ def in2029 : Date := ⟨2029, 3, 1⟩
 #guard chapterVersion today == .current
 #guard chapterVersion ⟨2028, 11, 1⟩ == .current
 #guard chapterVersion ⟨2028, 11, 2⟩ == .reformed
+-- A person last employed in Luxembourg claims in March 2029. Reading used: the new Art. 64
+-- applies, six months of export; under the other reading of Art. 87b(6), the previous
+-- Arts. 61 to 64 still apply until 2 November 2031, three months.
+#guard exportMonths in2029 12 == 6
+#guard chapterVersionLuxembourgBlock true false in2029 == .current
+#guard chapterVersionLuxembourgBlock true false ⟨2031, 11, 3⟩ == .reformed
+#guard chapterVersionLuxembourgBlock true true ⟨2031, 11, 3⟩ == .current
 
 /-! ## Aggregation and competence (Arts. 60a and 61) -/
 
