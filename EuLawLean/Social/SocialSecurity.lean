@@ -32,7 +32,8 @@ Sources, retrieved from CELLAR on 10 December 2026:
     2 November 2031, which Luxembourg may prolong until 2 November 2033.
   So on 10 December 2026 the posting and frontier-worker unemployment rules still in application
   are those resulting from Regulation (EU) No 465/2012; the model computes both versions and
-  selects one from the date of the situation.
+  selects one from the date of the situation for applicable legislation, and from the date of
+  the claim for unemployment benefits (Art. 87b(6)).
 
 ## Telework
 
