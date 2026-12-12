@@ -58,6 +58,9 @@ open EuLaw.Time EuLaw.Social.SocialSecurity EuLaw.Social.ImplementingFinalProvis
 -- Annex 5 (deleted from 2 November 2028) and Art. 70 follow the same rule.
 #guard newVersionFrom (.annex 5) true false == some ⟨2031, 11, 3⟩
 #guard newVersionFrom (.art ⟨70, false⟩ none) false false == some ⟨2028, 11, 2⟩
+-- Art. 56(2) was not amended: no date, for anyone.
+#guard newVersionFrom (.art ⟨56, false⟩ (some (p 2))) true false == none
+#guard newVersionFrom (.art ⟨56, false⟩ (some (p 2))) false false == none
 -- The derogation does not reach Art. 14(1) or Art. 55(1).
 #guard newVersionFrom (.art ⟨14, false⟩ (some (p 1))) true false == some ⟨2028, 11, 2⟩
 #guard newVersionFrom (.art ⟨55, false⟩ (some (p 1))) true false == some ⟨2028, 11, 2⟩

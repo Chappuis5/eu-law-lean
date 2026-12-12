@@ -100,6 +100,9 @@ Assumptions (also stated at each definition):
   Art. 34. Whether a benefit is a long-term care benefit is an input; only the reference changes.
 * Art. 90: between two currencies other than the euro, the rate is the cross rate of the two ECB
   euro reference rates (the ECB publishes rates against the euro only).
+* Art. 96(2): references to Regulation 574/72 are read as references to the implementing
+  Regulation except for the instruments for which para. 1 keeps Regulation 574/72 in force; the
+  paragraph states no such exception.
 * Art. 95: "shall not exceed 24 months from the date of entry into force" is read as a period
   ending before 1 May 2012; an extension agreed by the Administrative Commission is an input.
 
@@ -273,9 +276,9 @@ def luxembourgCovers : Query → Bool
     provision applies. `luxembourgLast`: during the last activity as an employed or self-employed
     person, Luxembourg was the competent Member State. Assumption: the third paragraph includes
     its last day, so the new version applies from the next day. `none`: the provision is not
-    listed in Art. 97. -/
+    listed in Art. 97 (for example Art. 56(2), which was not amended). -/
 def newVersionFrom (q : Query) (luxembourgLast prolonged : Bool) : Option Date :=
-  if luxembourgLast && luxembourgCovers q then
+  if luxembourgLast && luxembourgCovers q && (stageOf q).isSome then
     some ((luxembourgLastDay prolonged).addDays 1)
   else (stageOf q).map Stage.date
 
@@ -359,12 +362,12 @@ theorem luxembourg_later (q : Query) (pr : Bool) (d d' : Date)
     d ≤ d' := by
   unfold newVersionFrom at h h'
   by_cases hc : luxembourgCovers q = true
-  · simp only [Bool.true_and, hc, ite_true, Option.some.injEq] at h'
-    simp only [Bool.false_and, Bool.false_eq_true, ite_false] at h
-    subst h'
+  · simp only [Bool.false_and, Bool.false_eq_true, ite_false] at h
     cases hs : stageOf q with
     | none => simp [hs] at h
     | some s =>
+      simp only [Bool.true_and, hc, hs, Option.isSome_some, ite_true, Option.some.injEq] at h'
+      subst h'
       cases s <;> cases pr <;> simp [hs, Stage.date] at h <;> subst h <;> decide
   · simp only [Bool.true_and, hc, Bool.false_eq_true, ite_false, Bool.false_and] at h h'
     rw [h] at h'
@@ -559,9 +562,19 @@ inductive EvaluationSubject where
     obligation exists. -/
 def evaluationOnTime (done : Date) : Bool := decide (done ≤ evaluationDeadline)
 
-/-- The evaluation deadline of Art. 87a is the last day of the unprolonged Luxembourg timeframe of
-    Art. 97, third paragraph. -/
-theorem evaluation_at_luxembourg_end : evaluationDeadline = luxembourgLastDay false := rfl
+/-- Art. 87a: the evaluation falls due while the Luxembourg derogation of Art. 97, third
+    paragraph, still applies, so the Commission evaluates before the new Arts. 56 and 70 have
+    applied to persons last insured in Luxembourg. -/
+theorem evaluation_before_luxembourg_switch (pr : Bool) (q : Query) (d : Date)
+    (hq : luxembourgCovers q = true) (h : newVersionFrom q true pr = some d) :
+    evaluationDeadline < d := by
+  unfold newVersionFrom at h
+  cases hs : stageOf q with
+  | none => simp [hs, hq] at h
+  | some s =>
+    simp only [hq, hs, Bool.true_and, Option.isSome_some, ite_true, Option.some.injEq] at h
+    subst h
+    cases pr <;> decide
 
 /-! ## Who does what (Arts. 87a, 88, 89, 90, 91 and 95) -/
 
@@ -1023,8 +1036,10 @@ inductive Implementing where
   deriving DecidableEq, Repr
 
 /-- Art. 96(2): in Directive 98/49/EC and all other acts, a reference to Regulation 574/72 is read
-    as a reference to the implementing Regulation, except where Regulation 574/72 remains in
-    force under para. 1. -/
+    as a reference to the implementing Regulation. Assumption: not for the instruments for which
+    para. 1 keeps Regulation 574/72 in force (para. 2 states no exception; without one, para. 1
+    would have no effect). The article number `0` stands for any provision other than
+    Art. 107. -/
 def referenceTo574 (c : Context96) (d : Date) : Implementing :=
   if reg574Applies c d 0 then .reg574 else .reg987
 
