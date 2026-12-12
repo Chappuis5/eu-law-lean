@@ -123,8 +123,10 @@ def hipSurgery : AuthorisationRequest :=
 -- No reply: authorised.
 #guard authorised (replyDeadline ⟨2026, 3, 2⟩ 30) none
 -- A refusal on 25 March stands; the same refusal on 10 April comes too late.
-#guard !authorised (replyDeadline ⟨2026, 3, 2⟩ 30) (some { date := ⟨2026, 3, 25⟩, granted := false })
-#guard authorised (replyDeadline ⟨2026, 3, 2⟩ 30) (some { date := ⟨2026, 4, 10⟩, granted := false })
+#guard !authorised (replyDeadline ⟨2026, 3, 2⟩ 30)
+  (some { date := ⟨2026, 3, 25⟩, granted := false })
+#guard authorised (replyDeadline ⟨2026, 3, 2⟩ 30)
+  (some { date := ⟨2026, 4, 10⟩, granted := false })
 
 -- Para. 4: from 1 November 2026 a qualified person may examine the patient where national law
 -- allows it; before that only a doctor.
