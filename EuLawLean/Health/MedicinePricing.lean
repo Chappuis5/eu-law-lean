@@ -95,7 +95,8 @@ consolidated; CELLAR records no amending act or corrigendum.
   and is bounded by the Art. 6(1) period; whether a new decision is possible at all is national law.
 * Statements of reasons, expert opinions, remedies and publication are Boolean inputs.
 
-Not modelled: Art. 9 (Commission proposal, spent), Art. 10 (consultative committee).
+Arts. 9 and 10, the definition of Art. 1(2), the triggers of Arts. 5, 7 and 8 and the case law
+on positive lists and remedies (C-424/99, C-229/00) are in `MedicinePricingProcedure`.
 -/
 
 namespace EuLaw.Health.MedicinePricing

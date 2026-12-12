@@ -741,6 +741,8 @@ import EuLawLean.Health.EMAMandate
 import EuLawLean.Health.EMAMandateTests
 import EuLawLean.Health.MedicinePricing
 import EuLawLean.Health.MedicinePricingTests
+import EuLawLean.Health.MedicinePricingProcedure
+import EuLawLean.Health.MedicinePricingProcedureTests
 import EuLawLean.Health.Authorisation
 import EuLawLean.Health.Blood
 import EuLawLean.Health.BloodTests
