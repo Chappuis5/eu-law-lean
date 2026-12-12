@@ -12,7 +12,9 @@ implementation, including reporting, public access and participation. It uses Co
 (EU) 2026/2267 (https://eur-lex.europa.eu/eli/dec_impl/2026/2267/oj/eng)
 for the declaration equivalence and Member State reporting format and timing.
 It takes waste classification, facility membership, transfer destinations
-and the applicable reporting thresholds as facts.
+and the applicable Annex II reporting thresholds as facts. It evaluates Annex I
+capacity conditions for identified activities, with the IED determinations
+supplied under the applicable version of that directive.
 -/
 
 namespace EuLaw.Environment.IndustrialEmissionsPortal
@@ -250,6 +252,55 @@ def savedReportingYear : Nat := 2026
 
 /-- Arts. 20 and 22: the new application starts on the day of the predecessor's repeal. -/
 theorem applicationStartsOnRepeal : applicationStart = predecessorRepealDate := rfl
+
+/-- Annex I: the activity categories in the original regulation. Each case
+    represents an activity already identified as belonging to its named category.
+    Use the applicable Directive 2010/75/EU classification and capacity finding
+    for the first two rows, and its Annex I classification for the exclusions
+    in rows 3 to 5. The medium combustion case is confined to plants within
+    Art. 2 of Directive (EU) 2015/2193. The shipyard case covers both operations
+    in Annex I row 8, which Decision (EU) 2026/2267 separates for data reporting.
+    A missing capacity or finding is represented by `none`. -/
+inductive AnnexIActivity where
+  | iedAnnexI (capacityQualifies : Option Bool)
+  | iedAnnexIa (capacityQualifies : Option Bool)
+  | mediumCombustion (coveredByIEDAnnexI : Option Bool) (ratedMW : Option Rat)
+  | undergroundExtraction (coveredByIEDAnnexI : Option Bool)
+  | opencastMiningOrQuarrying (coveredByIEDAnnexI : Option Bool) (activeHectares : Option Rat)
+  | urbanWasteWaterTreatment (populationEquivalent : Option Nat)
+  | feedBasedAquaculture (annualProductionCapacityTonnes : Option Rat)
+  | shipbuildingDismantlingOrCoating (canHandleShip100m : Option Bool)
+  | hydrogenWaterElectrolysis (industrialScale : Option Bool)
+  deriving DecidableEq, Repr
+
+/-- Annex I, rows 3 to 5: either an Annex I IED classification or a failed
+    capacity test suffices to rule out the row. Otherwise missing evidence
+    leaves qualification unresolved. -/
+private def annexIOutsideIED (covered capacityQualifies : Option Bool) : Option Bool :=
+  match covered, capacityQualifies with
+  | some true, _ | _, some false => some false
+  | some false, some true => some true
+  | _, _ => none
+
+/-- Annex I and Art. 6(1): evaluate the capacity condition for the identified
+    activity. Read the row 5 figure as a threshold under Art. 6(1), so that
+    both reaching and exceeding 25 hectares satisfy the capacity limb.
+    The medium plant's upper bound and the aquaculture threshold are strict.
+    This result can be passed to `ordinaryOperatorReportingRequired` with
+    the release and waste evidence. -/
+def AnnexIActivity.qualifies : AnnexIActivity → Option Bool
+  | .iedAnnexI qualifies | .iedAnnexIa qualifies => qualifies
+  | .mediumCombustion covered mw =>
+    annexIOutsideIED covered (mw.map fun capacity => decide (20 ≤ capacity ∧ capacity < 50))
+  | .undergroundExtraction covered => annexIOutsideIED covered (some true)
+  | .opencastMiningOrQuarrying covered hectares =>
+    annexIOutsideIED covered (hectares.map fun area => decide (25 ≤ area))
+  | .urbanWasteWaterTreatment population =>
+    population.map fun capacity => decide (100_000 ≤ capacity)
+  | .feedBasedAquaculture annualTonnes =>
+    annualTonnes.map fun capacity => decide (500 < capacity)
+  | .shipbuildingDismantlingOrCoating canHandle100m => canHandle100m
+  | .hydrogenWaterElectrolysis industrialScale => industrialScale
 
 /-- Art. 6(1)(b): the classification for the two separate annual waste thresholds. -/
 inductive WasteClass where

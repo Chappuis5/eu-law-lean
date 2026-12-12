@@ -9,6 +9,44 @@ namespace EuLaw.Environment.IndustrialEmissionsPortal
 #guard predecessorRepealDate == ⟨2028, 1, 1⟩
 #guard savedReportingYear == 2026
 
+-- Annex I: exercise all nine rows and distinguish exact boundaries,
+-- IED exclusions and genuinely missing factual determinations.
+#guard (AnnexIActivity.iedAnnexI (some true)).qualifies == some true
+#guard (AnnexIActivity.iedAnnexI none).qualifies == none
+#guard (AnnexIActivity.iedAnnexIa (some false)).qualifies == some false
+#guard (AnnexIActivity.iedAnnexIa (some true)).qualifies == some true
+#guard (AnnexIActivity.mediumCombustion (some false) (some 19)).qualifies == some false
+#guard (AnnexIActivity.mediumCombustion (some false) (some 20)).qualifies == some true
+#guard (AnnexIActivity.mediumCombustion (some false) (some (99 / 2))).qualifies == some true
+#guard (AnnexIActivity.mediumCombustion (some false) (some 50)).qualifies == some false
+#guard (AnnexIActivity.mediumCombustion (some true) none).qualifies == some false
+#guard (AnnexIActivity.mediumCombustion none (some 20)).qualifies == none
+#guard (AnnexIActivity.mediumCombustion none (some 50)).qualifies == some false
+#guard (AnnexIActivity.undergroundExtraction (some false)).qualifies == some true
+#guard (AnnexIActivity.undergroundExtraction (some true)).qualifies == some false
+#guard (AnnexIActivity.undergroundExtraction none).qualifies == none
+#guard (AnnexIActivity.opencastMiningOrQuarrying (some false) (some (249 / 10))).qualifies ==
+  some false
+#guard (AnnexIActivity.opencastMiningOrQuarrying (some false) (some 25)).qualifies == some true
+#guard (AnnexIActivity.opencastMiningOrQuarrying (some false) (some 26)).qualifies == some true
+#guard (AnnexIActivity.opencastMiningOrQuarrying (some true) (some 26)).qualifies == some false
+#guard (AnnexIActivity.opencastMiningOrQuarrying (some false) none).qualifies == none
+#guard (AnnexIActivity.urbanWasteWaterTreatment (some 99_999)).qualifies == some false
+#guard (AnnexIActivity.urbanWasteWaterTreatment (some 100_000)).qualifies == some true
+#guard (AnnexIActivity.feedBasedAquaculture (some 500)).qualifies == some false
+#guard (AnnexIActivity.feedBasedAquaculture (some (1001 / 2))).qualifies == some true
+#guard (AnnexIActivity.shipbuildingDismantlingOrCoating (some true)).qualifies == some true
+#guard (AnnexIActivity.shipbuildingDismantlingOrCoating (some false)).qualifies == some false
+#guard (AnnexIActivity.hydrogenWaterElectrolysis none).qualifies == none
+#guard (AnnexIActivity.hydrogenWaterElectrolysis (some true)).qualifies == some true
+#guard ordinaryOperatorReportingRequired
+  ([AnnexIActivity.feedBasedAquaculture (some 500),
+    .mediumCombustion (some false) (some 20)].map AnnexIActivity.qualifies)
+  [.release .air .above] (some false) == some true
+#guard ordinaryOperatorReportingRequired
+  ([AnnexIActivity.mediumCombustion (some true) (some 20)].map AnnexIActivity.qualifies)
+  [.release .air .above] (some false) == some false
+
 private def hazardousRecovery : WasteTransfer := ⟨.hazardous, .recovery, ⟨1_500, by decide⟩⟩
 private def hazardousDisposal : WasteTransfer := ⟨.hazardous, .otherDisposal, ⟨500, by decide⟩⟩
 private def hazardousFraction : WasteTransfer :=
