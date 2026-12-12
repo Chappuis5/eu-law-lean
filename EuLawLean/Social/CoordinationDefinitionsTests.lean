@@ -130,11 +130,11 @@ def denmark : Period := { state := .DK, months := 60, treatedBy := fun _ => { re
 def homeCare : CareBenefit :=
   { careNeeds := true, extendedPeriod := true, autonomy := true, inKind := false,
     toCarer := true }
-#guard homeCare.longTermCare .reformed
--- The former text has no definition of long-term care benefits.
-#guard !homeCare.longTermCare .current
+#guard homeCare.withinPointVb .reformed
+-- The former text has no point (vb); long-term care benefits are then sickness benefits.
+#guard !homeCare.withinPointVb .current
 -- Care for three weeks after an operation: not long-term care.
-#guard !({ homeCare with extendedPeriod := false } : CareBenefit).longTermCare .reformed
+#guard !({ homeCare with extendedPeriod := false } : CareBenefit).withinPointVb .reformed
 
 -- Nursing home care in kind: a sickness benefit in kind until 1 November 2028, a long-term care
 -- benefit in kind under point (ia) from 2 November 2028.
@@ -176,13 +176,10 @@ def agent : ContractStaff :=
 #guard ({ agent with choices := [{ state := .FR, atConclusion := false }] } :
   ContractStaff).option == none
 
--- Absent the option, Title II gives Belgium (the place of employment, Art. 11(3)(a)); with it,
--- France, except for family allowances.
-def agentWork : Situation :=
-  { date := ⟨2027, 3, 1⟩, residence := .BE,
-    employments := [{ state := .BE, employerSeat := .BE, timeShare := 100, payShare := 100 }] }
-#guard staffLegislation agent agentWork false == .FR
-#guard staffLegislation agent agentWork true == .BE
-#guard staffLegislation { agent with choices := [] } agentWork false == .BE
+-- With the option, French legislation for sickness, invalidity or old age; never for family
+-- allowances, which stay with the staff scheme. Without an option, Art. 15 decides nothing.
+#guard staffCover agent false == .opted .FR
+#guard staffCover agent true == .staffScheme
+#guard staffCover { agent with choices := [] } false == .notByArt15
 
 end EuLaw.Social.CoordinationDefinitionsTests

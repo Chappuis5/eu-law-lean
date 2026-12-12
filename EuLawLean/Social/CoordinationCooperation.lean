@@ -79,6 +79,10 @@ Fetched from CELLAR and read in their operative parts. Both interpret Art. 93(1)
   of Union acts.
 * Art. 87(6) of Regulation 987/2009: the version is chosen by the date on which the examination
   or check is carried out.
+* Art. 84(3): national insolvency law is replaced by a simplified ranking with two classes
+  (privileged claims paid first, then ordinary claims, each pro rata and rounded down), enough to
+  compare a domestic and a foreign institution; which claims of its own institutions the law of
+  the proceedings privileges is an input.
 * Art. 85(1): the direct right is capped, like the subrogation, by the third party's liability
   under the law of the State of the injury (DAK, para. 21: Art. 93(1) did not alter the rules
   on whether and to what extent the third party is liable). Kordel decides the cap only for
@@ -92,9 +96,11 @@ Fetched from CELLAR and read in their operative parts. Both interpret Art. 93(1)
 
 ## Not modelled
 
-Art. 76(1), (3) and (4), first and second subparagraphs, Art. 77(2), Art. 78(1) and (2) and
-Art. 79 state duties of the Member States and powers of the Commission: they are described by
-the definitions below but have no computation beyond them. The content of Annex XI, the
+Art. 76(1) (communication of implementing measures and legislative changes), Art. 76(3)
+(direct communication), Art. 76(4), first and second subparagraphs (mutual information and
+replies within a reasonable period), Art. 77(2) (transmission under Union data protection law)
+and Art. 78(1) and (2) (progressive use of new technologies, each Member State managing its own
+part) state duties without a computation and are not modelled. The content of Annex XI, the
 procedures for recovery in Regulation 987/2009 (Arts. 71 to 86), the medical examination
 procedure beyond Art. 87(1), (2) and (6) of that Regulation, the waiver agreements themselves
 (Arts. 35(3) and 41(2) of Regulation 883/2004) and national liability law are inputs or are not
@@ -412,10 +418,11 @@ inductive RequiredUnder where
 def certificateFee (_ : RequiredUnder) (ordinaryFee domesticFee : Nat) : Nat :=
   min ordinaryFee domesticFee
 
-/-- Art. 80(1): the fee does not depend on which Member State's legislation, or the Regulation,
-    requires the certificate. -/
-theorem fee_same_everywhere (r r' : RequiredUnder) (o d : Nat) :
-    certificateFee r o d = certificateFee r' o d := rfl
+/-- Art. 80(1): a certificate exempt from fees when required by the Member State's own
+    legislation is also exempt when required by another Member State's legislation or by the
+    Regulation. -/
+theorem exemption_extended (r : RequiredUnder) (o : Nat) : certificateFee r o 0 = 0 := by
+  simp [certificateFee]
 
 /-- Art. 80(2): no statement, document or certificate required under the Regulation needs to be
     authenticated by diplomatic or consular authorities. -/

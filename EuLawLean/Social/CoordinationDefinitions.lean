@@ -43,7 +43,9 @@ purposes of Title III, Chapter 1" follow that version (`SicknessBenefits.chapter
    they were completed.
 8. Art. 1(va) and (vb): benefits in kind and long-term care benefits, in both versions.
 9. Art. 1(w), (y) and (z): pension, death grant, family benefit.
-10. Art. 15, with Art. 17 of Regulation 987/2009: the right of option of contract staff.
+10. Art. 15, with Art. 17 of Regulation 987/2009: the right of option of contract staff, which
+    States may be chosen, once only, with effect from entry into employment, and what it governs
+    (`staffCover`); what applies when no option is exercised is not decided.
 
 ## Assumptions (also stated at each definition)
 
@@ -486,21 +488,24 @@ structure CareBenefit where
   toCarer : Bool := false
   deriving DecidableEq, Repr
 
-/-- Art. 1(vb), from 2 November 2028: a long-term care benefit, in kind or in cash, including
-    benefits granted for the same purpose to the carer. The former text has no definition. -/
-def CareBenefit.longTermCare (v : Version) (b : CareBenefit) : Bool :=
+/-- Art. 1(vb), from 2 November 2028: the benefit is a long-term care benefit within the
+    definition of point (vb), in kind or in cash, including benefits granted for the same purpose
+    to the carer. The former text has no point (vb), so nothing falls within it before that date;
+    long-term care benefits are then coordinated as sickness benefits (former point (va)(i) for
+    benefits in kind, see `inKindPoint`, and `SicknessBenefits.ltcChapter_former`). -/
+def CareBenefit.withinPointVb (v : Version) (b : CareBenefit) : Bool :=
   v == .reformed && b.careNeeds && b.extendedPeriod && b.autonomy
 
 /-- Art. 1(vb): the definition does not depend on who receives the benefit or whether it is in
     kind or in cash. -/
 theorem ltc_carer_and_cash (v : Version) (b : CareBenefit) :
-    CareBenefit.longTermCare v { b with toCarer := true, inKind := false } =
-      CareBenefit.longTermCare v b := rfl
+    CareBenefit.withinPointVb v { b with toCarer := true, inKind := false } =
+      CareBenefit.withinPointVb v b := rfl
 
 /-- Art. 1(vb): care needed only for a short period is not a long-term care benefit. -/
 theorem ltc_needs_extended_period (v : Version) (b : CareBenefit) (h : b.extendedPeriod = false) :
-    b.longTermCare v = false := by
-  simp [CareBenefit.longTermCare, h]
+    b.withinPointVb v = false := by
+  simp [CareBenefit.withinPointVb, h]
 
 /-- What a benefit in kind is for. -/
 inductive InKindPurpose where
@@ -668,15 +673,25 @@ def ContractStaff.option (c : ContractStaff) : Option MemberState :=
 def ContractStaff.optionEffect (c : ContractStaff) : Option Date :=
   c.option.map fun _ => c.entry
 
-/-- Art. 15: the legislation that applies to a member of the contract staff for a branch:
-    the State opted for, except for family allowances (which the staff scheme provides, see the
-    assumption in the module docstring); otherwise the legislation designated by Title II for
-    the situation. -/
-def staffLegislation (c : ContractStaff) (s : Situation) (familyAllowances : Bool) :
-    MemberState :=
-  match c.option with
-  | some m => if familyAllowances then applicableLegislation s else m
-  | none => applicableLegislation s
+/-- What Art. 15 says about the cover of a member of the contract staff for a branch. -/
+inductive StaffCover where
+  /-- The legislation of the Member State opted for. -/
+  | opted (state : MemberState)
+  /-- Family allowances: outside the option; under the reading adopted, those provided under the
+      scheme applicable to such staff. -/
+  | staffScheme
+  /-- No option was exercised: Art. 15 does not determine the legislation (whether and how
+      Title II then applies is not decided here). -/
+  | notByArt15
+  deriving DecidableEq, Repr
+
+/-- Art. 15: the cover for a branch, `familyAllowances` saying whether the branch is family
+    allowances (assumption on the reading, see the module docstring). -/
+def staffCover (c : ContractStaff) (familyAllowances : Bool) : StaffCover :=
+  if familyAllowances then .staffScheme
+  else match c.option with
+    | some m => .opted m
+    | none => .notByArt15
 
 /-- Art. 15: the State opted for is always one of the three that the text allows. -/
 theorem option_eligible (c : ContractStaff) (m : MemberState) (h : c.option = some m) :
@@ -704,9 +719,16 @@ theorem option_effect_entry (c : ContractStaff) (m : MemberState) (h : c.option 
   simp [ContractStaff.optionEffect, h]
 
 /-- Art. 15: the option never governs family allowances. -/
-theorem option_not_family (c : ContractStaff) (s : Situation) :
-    staffLegislation c s true = applicableLegislation s := by
-  unfold staffLegislation
-  cases c.option <;> rfl
+theorem option_not_family (c : ContractStaff) : staffCover c true = .staffScheme := rfl
+
+/-- Art. 15: for any other branch, an exercised option designates one of the three States. -/
+theorem staffCover_eligible (c : ContractStaff) (m : MemberState)
+    (h : staffCover c false = .opted m) : c.eligible m = true := by
+  unfold staffCover at h
+  cases ho : c.option with
+  | none => simp [ho] at h
+  | some m' =>
+    simp only [ho, Bool.false_eq_true, ↓reduceIte, StaffCover.opted.injEq] at h
+    rw [← h]; exact option_eligible c m' ho
 
 end EuLaw.Social.CoordinationDefinitions
