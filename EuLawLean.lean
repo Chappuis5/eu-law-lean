@@ -564,6 +564,10 @@ import EuLawLean.Social.SicknessProcedure
 import EuLawLean.Social.SicknessProcedureTests
 import EuLawLean.Social.Whistleblowers
 import EuLawLean.Social.WhistleblowersTests
+import EuLawLean.Social.RecoveryAndOffsetting
+import EuLawLean.Social.RecoveryAndOffsettingTests
+import EuLawLean.Social.CrossBorderRecovery
+import EuLawLean.Social.CrossBorderRecoveryTests
 import EuLawLean.Social.TemporaryAgencyWork
 import EuLawLean.Social.TemporaryAgencyWorkTests
 import EuLawLean.Social.AccidentsProcedure
