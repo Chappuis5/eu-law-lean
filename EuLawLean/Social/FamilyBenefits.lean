@@ -656,7 +656,8 @@ theorem secondaries_congr (s : Suspension) (v : Version) (r : MemberState) (p₁
   | nil => rfl
   | cons e es ih =>
     have he := h e (by simp)
-    have hp : secondaryPays s v r p₁ first provided e = secondaryPays s v r p₂ first provided e := by
+    have hp : secondaryPays s v r p₁ first provided e =
+        secondaryPays s v r p₂ first provided e := by
       simp only [secondaryPays, he.1, he.2]
     simp only [secondaries, hp]
     rw [ih (fun x hx => h x (by simp [hx]))]
