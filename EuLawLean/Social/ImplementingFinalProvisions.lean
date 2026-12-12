@@ -654,12 +654,12 @@ def taskExists (t : Task) (d : Date) : Bool :=
   | .ensureInstitutionsApply => decide (entryIntoForce ≤ d) && decide (d < amendmentDate)
   | _ => decide (entryIntoForce ≤ d)
 
-/-- Art. 88(4) and (5): the Commission establishes and manages the database, but the Member States
-    alone answer for its content (input, accuracy and updating). -/
-theorem database_content_member_states :
-    responsible .manageDatabase = .commission ∧ responsible .inputContactInformation = .memberStates ∧
-      responsible .ensureAccuracy = .memberStates ∧ responsible .keepUpToDate = .memberStates :=
-  ⟨rfl, rfl, rfl, rfl⟩
+/-- Arts. 87a, 88(4) and 91: the Commission establishes and manages the database, evaluates and
+    disseminates statistics, and nothing else; in particular it never answers for the content of
+    the database (input, accuracy and updating are the Member States'). -/
+theorem commission_tasks (t : Task) (h : responsible t = .commission) :
+    t = .evaluateAndReport ∨ t = .manageDatabase ∨ t = .disseminateStatistics := by
+  cases t <;> simp_all [responsible]
 
 /-- Art. 89(3) and Art. 97, second paragraph, point (1)(n): from 1 November 2026 the competent
     authorities' duty to ensure that institutions apply Union law no longer exists in Art. 89. -/
