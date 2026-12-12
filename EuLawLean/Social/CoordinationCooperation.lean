@@ -83,6 +83,9 @@ Fetched from CELLAR and read in their operative parts. Both interpret Art. 93(1)
   under the law of the State of the injury (DAK, para. 21: Art. 93(1) did not alter the rules
   on whether and to what extent the third party is liable). Kordel decides the cap only for
   subrogation.
+* Art. 85(3): outside the case of point (a) (injury in the territory of the Member State of
+  residence or stay, benefits covered by the waiver), the competent institution is taken as the
+  institution responsible for providing benefits under paragraph 1.
 * Art. 85(2): only the exclusion of liability under the legislation of the Member State whose
   institution provides the benefits is modelled; whether the law of the State of the injury also
   excludes it is part of the third party's liability (an input).
@@ -735,7 +738,9 @@ structure WaiverCase where
     respect of an injury sustained in its territory; the person is deemed insured with it and it
     is deemed the institution responsible. Art. 85(3)(c): for benefits not covered, paragraphs 1
     and 2 remain applicable, so the competent institution acts. The result is the Member State
-    whose institution holds the right and whose legislation governs it. -/
+    whose institution holds the right and whose legislation governs it. Assumption: in any other
+    case (for example an injury sustained in a third Member State), paragraph 1 applies with the
+    competent institution as the institution responsible for providing benefits. -/
 def WaiverCase.rightHolder (w : WaiverCase) : MemberState :=
   if w.waiverOrFixed && w.covered && w.accordedByResidence &&
       w.injuryState == w.residenceOrStay then w.residenceOrStay

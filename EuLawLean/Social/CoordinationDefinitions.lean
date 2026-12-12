@@ -55,8 +55,9 @@ purposes of Title III, Chapter 1" follow that version (`SicknessBenefits.chapter
 * Art. 1(l), second subparagraph: the proviso "provided that the Member State concerned makes a
   declaration to that effect" is read as qualifying both kinds of contractual provisions (those
   implementing an insurance obligation and those made obligatory by the public authorities). The
-  other reading, where it qualifies only the second, is `LegislationReading.declarationForSecondOnly`;
-  `readings_differ_only_on_obligation` shows where they differ.
+  other reading, where it qualifies only the second, is
+  `LegislationReading.declarationForSecondOnly`; `readings_differ_only_on_obligation` shows where
+  they differ.
 * Art. 1(v): unlike points (t) and (u), point (v) has no clause on periods "treated as such". A
   period counts as residence only if the legislation under which it was completed defines or
   recognises it as such, which includes periods it considers completed.
