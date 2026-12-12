@@ -46,6 +46,8 @@ reports must contain, and when.
 * Annex I point 2.2: the pension table "is to be filled in only for those benefits on which
   there is expenditure". This is read strictly: a category row is filled if and only if there
   is expenditure on that category in the country. Whether there is expenditure is an input.
+  Such a row is filled in every column, so a scheme column carries a zero for a category the
+  scheme does not pay; leaving that cell blank makes the table invalid.
 * Annex I point 1.3.2: a subject (the country, a scheme or a detailed benefit) for which no
   qualitative information was ever provided cannot be satisfied by an update.
 * The open list of source types in Annex II ("etc.") is the list of Regulation 458/2007, Art. 6,
@@ -64,6 +66,9 @@ reports must contain, and when.
   free-text content of those items, and the comprehensiveness of the list of cases of
   non-application of the methodology, are not checked.
 * That the pension data collection sheet "is specific by country and/or by year".
+* A voluntary gender breakdown within a scheme: gender is compulsory "only for the total of all
+  schemes" (Annex I point 2.2), and `PensionColumn` in `ESSPROS.lean` has no scheme-by-gender
+  column. The list of gender codes is an input; its completeness is not checked.
 * The quality reports on net social protection benefits (Regulation (EU) No 110/2011) and the
   adaptations made by EEA Joint Committee Decisions No 38/2008 and No 224/2022.
 -/
@@ -359,7 +364,9 @@ def PensionTable.schemesMatch (pt : PensionTable) (ss : List SchemeEntry)
 
 /-- Annex I points 2.1 and 2.2, with Regulation 458/2007, Art. 4 and Annex II point 2: a year
     for which pension data are due, a gender breakdown, the scheme columns, and each category
-    row filled in, in every column, exactly when there is expenditure on that category. -/
+    row filled in, in every column, exactly when there is expenditure on that category.
+    Assumption: "filled in only for those benefits on which there is expenditure" is read as
+    "if and only if", and a scheme that does not pay the category shows a zero. -/
 def PensionTable.valid (pt : PensionTable) (ss : List SchemeEntry) (hasCategory : Nat → Bool)
     (expenditure : Pension → Bool) (genders : List Nat) : Bool :=
   (Series.pensions.due pt.year).isSome && !genders.isEmpty && pt.schemesMatch ss hasCategory &&
