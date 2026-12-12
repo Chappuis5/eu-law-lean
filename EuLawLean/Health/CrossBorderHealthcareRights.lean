@@ -91,7 +91,8 @@ the model of that Regulation.
   read as concerning the first period only (24 October 2015); later periods are extended
   tacitly.
 * Art. 18(3): a revocation stated to take effect on a date earlier than its decision takes
-  effect on the decision.
+  effect on the decision. The text protects delegated acts already in force when it takes
+  effect; acts adopted earlier but not yet in force at that date are not decided.
 
 ## Not modelled
 Art. 4(2)(b) last sentence and Art. 4(5) (information and languages); Arts. 5 and 6 beyond the
@@ -926,10 +927,18 @@ theorem revoked_inactive (r : Revocation) (d : Date) (h : r.effective ≤ d) :
       (show r.effective.toDays ≤ d.toDays from h))
   simp [delegationActive, this]
 
-/-- Art. 18(3): the revocation does not affect the validity of delegated acts already in force;
-    an act is valid if it entered into force while the delegation was active. -/
-def delegatedActValid (rev : Option Revocation) (enteredIntoForce : Date) : Bool :=
-  delegationActive rev enteredIntoForce
+/-- Art. 18(3): the delegated act was already in force when the revocation took effect, so the
+    revocation does not affect its validity. (The text says nothing of acts not yet in force at
+    that date; this function does not decide their fate.) -/
+def unaffectedByRevocation (r : Revocation) (enteredIntoForce : Date) : Bool :=
+  decide (enteredIntoForce < r.effective)
+
+/-- Arts. 17(1), 18(3): an act that entered into force after 24 April 2011 and before the
+    revocation took effect was in force under an active delegation and keeps its validity. -/
+theorem in_force_acts_unaffected (r : Revocation) (e : Date) (h1 : inForce ≤ e)
+    (h2 : e < r.effective) :
+    delegationActive (some r) e = true ∧ unaffectedByRevocation r e = true := by
+  simp [delegationActive, unaffectedByRevocation, h1, h2]
 
 /-- Art. 18(3): the revocation never takes effect before it is decided. -/
 theorem decided_le_effective (r : Revocation) : r.decided ≤ r.effective := by

@@ -100,7 +100,9 @@ def videoInSurgery : Delivery := ⟨true, true⟩
 #guard accessMeasureLawful ⟨true, true, false, true⟩
 #guard !accessMeasureLawful ⟨true, true, false, false⟩
 
--- Art. 7(2)(a): a pensioner resident in Spain, pension from Germany (Annex IV), treated in Germany
+-- Art. 7(2)(a): a pensioner resident in Spain with a German pension, treated in Germany; Spain as
+-- State of affiliation assumes the fixed-amount case of Reg 883/2004 Art. 27(5) (Spain is in
+-- Annex 3 of Reg 987/2009); Annex IV listing of Germany is an input
 def annexIV : CostSituation := ⟨.ES, .DE, true, false, false, .DE⟩
 -- Art. 7(2)(b): outpatient care, not under Reg 883/2004, in the State in the end responsible
 def endResp : CostSituation := ⟨.ES, .DE, false, false, false, .DE⟩
@@ -193,7 +195,8 @@ def revocation : Revocation := ⟨⟨2027, 3, 1⟩, some ⟨2027, 7, 1⟩⟩
 #guard delegationActive (some revocation) ⟨2027, 6, 30⟩
 #guard !delegationActive (some revocation) ⟨2027, 7, 1⟩
 -- Art. 18(3): a delegated act in force since 2020 stays valid
-#guard delegatedActValid (some revocation) ⟨2020, 5, 1⟩
+#guard unaffectedByRevocation revocation ⟨2020, 5, 1⟩
+#guard !unaffectedByRevocation revocation ⟨2027, 8, 1⟩
 -- immediate revocation
 #guard (⟨⟨2027, 3, 1⟩, none⟩ : Revocation).effective == ⟨2027, 3, 1⟩
 
