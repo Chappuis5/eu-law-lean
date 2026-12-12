@@ -531,4 +531,8 @@ theorem publication_requires_privacy (law purpose : Bool) :
     publicationPermitted law false purpose false = false := by
   simp [publicationPermitted]
 
+/-- Art. 14 of 32014L0055: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art14Addressees : List String := ["Member States"]
+
 end EuLaw.Procurement.ElectronicInvoicing

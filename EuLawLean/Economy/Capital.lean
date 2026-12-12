@@ -1127,4 +1127,41 @@ def applies := EuLaw.Sanctions.Reg269.applies
 
 end Reg1210_2003
 
+/-- Art. 10 of 31988L0361: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art10Addressees : List String := ["Member States"]
+
+/-! ### Art. 12 of 32002L0047: entry into force -/
+
+/-- Art. 12 of 32002L0047: publication in the Official Journal on 27 June 2002. -/
+def art12Publication : EuLaw.Time.Date := ⟨2002, 6, 27⟩
+
+/-- Art. 12 of 32002L0047: entry into force on the day of its publication, that is 27 June 2002. -/
+def art12EntryIntoForce : EuLaw.Time.Date := ⟨2002, 6, 27⟩
+
+/-- Art. 13 of 32002L0047: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art13Addressees : List String := ["Member States"]
+
+/-! ### Art. 12 of 31996R2271: entry into force -/
+
+/-- Art. 12 of 31996R2271: publication in the Official Journal on 29 November 1996. -/
+def art12Publication31996R2271 : EuLaw.Time.Date := ⟨1996, 11, 29⟩
+
+/-- Art. 12 of 31996R2271: entry into force on the day of its publication, that is 29 November 1996. -/
+def art12EntryIntoForce31996R2271 : EuLaw.Time.Date := ⟨1996, 11, 29⟩
+
+/-! ### Art. 17 of 32003R1210: repeal -/
+
+/-- Art. 17 of 32003R1210: Regulation (EC) No 2465/96 is repealed. -/
+def art17Repealed : String := "Regulation (EC) No 2465/96"
+
+/-! ### Art. 9 of 31988L0361: repeal -/
+
+/-- Art. 9 of 31988L0361: The First Directive of 11 May 1960 and Directive 72/156/EEC are repealed with effect from 1 July 1990. -/
+def art9Repealed : String := "The First Directive of 11 May 1960 and Directive 72/156/EEC"
+
+/-- Art. 9 of 31988L0361: the repeal takes effect on 1 July 1990. -/
+def art9RepealEffective : EuLaw.Time.Date := ⟨1990, 7, 1⟩
+
 end EuLaw.Economy

@@ -1079,4 +1079,17 @@ theorem reply_mono (hol : List Date) {a b : Date} (h : a ≤ b) :
     replyDeadline hol a ≤ replyDeadline hol b :=
   Reg1182_71.periodEnd_days_mono h hol 45
 
+/-! ### Art. 68 of 32017R2226: committee procedure -/
+
+/-- Art. 68(1) of 32017R2226: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art68Committee : String := "a committee"
+
+/-- Art. 68(2) of 32017R2226: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art68ExaminationProcedure : Bool := true
+
+/-- Art. 68(2) of 32017R2226: no provision that a missing opinion bars adoption. -/
+def art68NoOpinionBars : Bool := false
+
 end EuLaw.Migration.EntryExitSystem

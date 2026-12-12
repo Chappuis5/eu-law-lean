@@ -1181,4 +1181,17 @@ theorem cisExample_justified :
 theorem leap_day_inclusion :
     maxEnd { store := .cis, start := ⟨2020, 2, 29⟩ } = (Date.mk 2025 2 28).toDays := by decide
 
+/-! ### Art. 43a of 31997R0515: committee procedure -/
+
+/-- Art. 43a(1) of 31997R0515: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art43aCommittee : String := "a committee"
+
+/-- Art. 43a(2) of 31997R0515: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art43aExaminationProcedure : Bool := true
+
+/-- Art. 43a(2) of 31997R0515: no provision that a missing opinion bars adoption. -/
+def art43aNoOpinionBars : Bool := false
+
 end EuLaw.Customs.MutualAssistance

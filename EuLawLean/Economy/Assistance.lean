@@ -1048,4 +1048,22 @@ def loanDecisionTimely (d : Date) : Bool := decide (periodStart ≤ d) && decide
 
 end Moldova
 
+/-! ### Art. 35 of 32021R0241: committee procedure -/
+
+/-- Art. 35(1) of 32021R0241: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art35Committee : String := "a committee"
+
+/-- Art. 35(2) of 32021R0241: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art35ExaminationProcedure : Bool := true
+
+/-- Art. 35(2) of 32021R0241: no provision that a missing opinion bars adoption. -/
+def art35NoOpinionBars : Bool := false
+
+/-! ### Art. 11 of 32002R0332: repeal -/
+
+/-- Art. 11 of 32002R0332: Regulation (EEC) No 1969/88 is repealed. -/
+def art11Repealed : String := "Regulation (EEC) No 1969/88"
+
 end EuLaw.Economy.Assistance

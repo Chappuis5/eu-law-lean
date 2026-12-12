@@ -1210,4 +1210,8 @@ theorem generator_not_monotone :
       permissibleLevel { item := .weldingGenerator, elPowerW := 11000 } ⟨2004, 1, 1⟩ = some 98 := by
   decide
 
+/-- Art. 24 of 32000L0014: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art24Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.OutdoorNoise

@@ -891,4 +891,49 @@ theorem share_only_tunisia (a : Act) (h : mayShareWithThirdCountry a true = true
     a = .tunisia := by
   simp [mayShareWithThirdCountry] at h; exact h
 
+/-! ### Art. 15 of 32012R0377: entry into force -/
+
+/-- Art. 15 of 32012R0377: publication in the Official Journal on 4 May 2012. -/
+def art15Publication : EuLaw.Time.Date := ⟨2012, 5, 4⟩
+
+/-- Art. 15 of 32012R0377: entry into force on the day of its publication, that is 4 May 2012. -/
+def art15EntryIntoForce : EuLaw.Time.Date := ⟨2012, 5, 4⟩
+
+/-! ### Art. 18 of 32015R1755: entry into force -/
+
+/-- Art. 18 of 32015R1755: publication in the Official Journal on 2 October 2015. -/
+def art18Publication : EuLaw.Time.Date := ⟨2015, 10, 2⟩
+
+/-- Art. 18 of 32015R1755: entry into force on the day of its publication, that is 2 October 2015. -/
+def art18EntryIntoForce : EuLaw.Time.Date := ⟨2015, 10, 2⟩
+
+/-! ### Art. 28 of 32015R0735: entry into force -/
+
+/-- Art. 28 of 32015R0735: publication in the Official Journal on 8 May 2015. -/
+def art28Publication : EuLaw.Time.Date := ⟨2015, 5, 8⟩
+
+/-- Art. 28 of 32015R0735: entry into force on the day following its publication, that is 9 May 2015. -/
+def art28EntryIntoForce : EuLaw.Time.Date := ⟨2015, 5, 9⟩
+
+/-! ### Art. 16 of 32011R0101: entry into force -/
+
+/-- Art. 16 of 32011R0101: publication in the Official Journal on 5 February 2011. -/
+def art16Publication : EuLaw.Time.Date := ⟨2011, 2, 5⟩
+
+/-- Art. 16 of 32011R0101: entry into force on the day of its publication, that is 5 February 2011. -/
+def art16EntryIntoForce : EuLaw.Time.Date := ⟨2011, 2, 5⟩
+
+/-! ### Art. 16 of 32017R1770: entry into force -/
+
+/-- Art. 16 of 32017R1770: publication in the Official Journal on 29 September 2017. -/
+def art16Publication32017R1770 : EuLaw.Time.Date := ⟨2017, 9, 29⟩
+
+/-- Art. 16 of 32017R1770: entry into force on the day following its publication, that is 30 September 2017. -/
+def art16EntryIntoForce32017R1770 : EuLaw.Time.Date := ⟨2017, 9, 30⟩
+
+/-! ### Art. 27 of 32015R0735: repeal -/
+
+/-- Art. 27 of 32015R0735: Regulation (EU) No 748/2014 is repealed. -/
+def art27Repealed : String := "Regulation (EU) No 748/2014"
+
 end EuLaw.Sanctions.AfricaB

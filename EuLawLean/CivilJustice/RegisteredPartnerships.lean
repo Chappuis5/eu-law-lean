@@ -205,4 +205,14 @@ abbrev ThirdPartyCase := MatrimonialProperty.ThirdPartyCase
     as appropriate. This question is separate from preservation of accrued rights under Art. 26(2). -/
 def lawAgainstThirdParty (t : ThirdPartyCase) : Country := t.governingLaw
 
+/-! ### Art. 67 of 32016R1104: committee procedure -/
+
+/-- Art. 67(1) of 32016R1104: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art67Committee : String := "a committee"
+
+/-- Art. 67(2) of 32016R1104: where reference is made to that paragraph, Art. 4 of Regulation (EU)
+    No 182/2011 applies, that is the advisory procedure. -/
+def art67ExaminationProcedure : Bool := false
+
 end EuLaw.CivilJustice.RegisteredPartnerships

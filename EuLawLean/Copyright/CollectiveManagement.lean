@@ -856,4 +856,16 @@ def multiTerritorialReportsBy : Date := ⟨2017, 10, 10⟩
 /-- Art. 40: Commission report on the application of the Directive. -/
 def commissionReportBy : Date := ⟨2021, 4, 10⟩
 
+/-! ### Art. 44 of 32014L0026: entry into force -/
+
+/-- Art. 44 of 32014L0026: publication in the Official Journal on 20 March 2014. -/
+def art44Publication : EuLaw.Time.Date := ⟨2014, 3, 20⟩
+
+/-- Art. 44 of 32014L0026: entry into force on the twentieth day following its publication, that is 9 April 2014. -/
+def art44EntryIntoForce : EuLaw.Time.Date := ⟨2014, 4, 9⟩
+
+/-- Art. 45 of 32014L0026: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art45Addressees : List String := ["Member States"]
+
 end EuLaw.Copyright.CollectiveManagement

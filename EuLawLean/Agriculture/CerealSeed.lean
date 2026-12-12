@@ -1060,4 +1060,8 @@ def witnessCase : MarketingCase :=
 /-- Art. 3(1): the decision procedure can permit marketing (non-vacuity). -/
 theorem witness_permitted : verdict witnessCase = .permitted .art3Certified := by decide
 
+/-- Art. 24 of 31966L0402: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art24Addressees : List String := ["Member States"]
+
 end EuLaw.Agriculture.CerealSeed

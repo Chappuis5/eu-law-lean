@@ -684,4 +684,8 @@ inductive Communication where
 /-- Arts. 6(3), 7(2), 8 and 11(2): communicated in time (strictly before 31 December 1989). -/
 def communicatedInTime (_c : Communication) (d : Date) : Bool := decide (d < art11Date)
 
+/-- Art. 12 of 31989L0105: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art12Addressees : List String := ["Member States"]
+
 end EuLaw.Health.MedicinePricing

@@ -1065,4 +1065,8 @@ theorem dates_ordered :
     transpositionDeadline.toDays < (art26_1ReportDue 0).toDays ∧
     (art26_1ReportDue 0).toDays < sohoApplies.toDays := by decide
 
+/-- Art. 33 of 32004L0023: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art33Addressees : List String := ["Member States"]
+
 end EuLaw.Health.TissuesCells

@@ -649,4 +649,20 @@ theorem etd_objection (c u e : Bool) : etdMayIssue c true u e = false := by
 def retentionEndAssisting (issued : Date) : Date := issued.addDays 180
 def retentionEndNationality (issued : Date) : Date := issued.addMonths 24
 
+/-! ### Art. 20 of 32019L0997: entry into force -/
+
+/-- Art. 20 of 32019L0997: publication in the Official Journal on 20 June 2019. -/
+def art20Publication : EuLaw.Time.Date := ⟨2019, 6, 20⟩
+
+/-- Art. 20 of 32019L0997: entry into force on the twentieth day following its publication, that is 10 July 2019. -/
+def art20EntryIntoForce : EuLaw.Time.Date := ⟨2019, 7, 10⟩
+
+/-- Art. 21 of 32019L0997: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art21Addressees : List String := ["Member States"]
+
+/-- Art. 21 of 32015L0637: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art21Addressees32015L0637 : List String := ["Member States"]
+
 end EuLaw.Citizenship.ConsularProtection

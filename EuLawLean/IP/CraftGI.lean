@@ -1289,4 +1289,17 @@ theorem twoPhase_free : officeMayCharge .twoPhaseRegistration = false := rfl
 /-- Art. 65(4): no Office fee for amending a GI registered after a national phase. -/
 theorem twoPhase_amendment_free : officeMayCharge (.amendment .twoPhase) = false := rfl
 
+/-! ### Art. 68 of 32023R2411: committee procedure -/
+
+/-- Art. 68(1) of 32023R2411: the Commission is assisted by the Committee for Craft and Industrial Geographical Indications, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art68Committee : String := "the Committee for Craft and Industrial Geographical Indications"
+
+/-- Art. 68(2) of 32023R2411: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art68ExaminationProcedure : Bool := true
+
+/-- Art. 68(2) of 32023R2411: no provision that a missing opinion bars adoption. -/
+def art68NoOpinionBars : Bool := false
+
 end EuLaw.IP.CraftGI

@@ -234,4 +234,8 @@ def protectedByOriginRuling (compliesWithDirective : Bool) (origin : OriginConte
     | .fromAnotherMemberState | .thirdCountryAlreadyMarketedInUnion => true
     | .thirdCountryWithoutPriorUnionMarketing => false
 
+/-- Art. 7 of 31994L0011: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art7Addressees : List String := ["Member States"]
+
 end EuLaw.Consumer.FootwearLabelling

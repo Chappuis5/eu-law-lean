@@ -702,4 +702,15 @@ theorem one_objection_suffices (hol : List Date) (adopted day : Date)
     scrutinyCleared hol adopted day a = false := by
   simp [scrutinyCleared, CatchStatistics.objection_blocks hol a day h]
 
+/-! ### Art. 51 of 32013R1380: entry into force -/
+
+/-- Art. 51 of 32013R1380: publication in the Official Journal on 28 December 2013. -/
+def art51Publication : EuLaw.Time.Date := ⟨2013, 12, 28⟩
+
+/-- Art. 51 of 32013R1380: entry into force on the day following its publication, that is 29 December 2013. -/
+def art51EntryIntoForce : EuLaw.Time.Date := ⟨2013, 12, 29⟩
+
+/-- Art. 51 of 32013R1380: it applies from 1 January 2014. -/
+def art51Application : EuLaw.Time.Date := ⟨2014, 1, 1⟩
+
 end EuLaw.Fisheries.AquacultureStatistics

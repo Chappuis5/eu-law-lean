@@ -839,4 +839,17 @@ theorem erasure_after (obtained : Date) (h : obtained.Valid) :
     obtained.toDays ≤ (erasureDate obtained).toDays :=
   Date.toDays_le_addMonths h 240
 
+/-! ### Art. 13 of 32019R0880: committee procedure -/
+
+/-- Art. 13(1) of 32019R0880: the Commission is assisted by the committee established by Article 8 of Council Regulation (EC) No 116/2009, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art13Committee : String := "the committee established by Article 8 of Council Regulation (EC) No 116/2009"
+
+/-- Art. 13(2) of 32019R0880: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art13ExaminationProcedure : Bool := true
+
+/-- Art. 13(2) of 32019R0880: no provision that a missing opinion bars adoption. -/
+def art13NoOpinionBars : Bool := false
+
 end EuLaw.Culture.CulturalGoodsImport

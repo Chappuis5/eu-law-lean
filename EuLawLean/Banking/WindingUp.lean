@@ -1029,4 +1029,8 @@ theorem transposition_day_gap :
 /-- Arts. 34, 35: entry into force precedes the transposition date. -/
 theorem entry_before_transposition : entryIntoForce < transpositionDate := by decide
 
+/-- Art. 36 of 32001L0024: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art36Addressees : List String := ["Member States"]
+
 end EuLaw.Banking.WindingUp

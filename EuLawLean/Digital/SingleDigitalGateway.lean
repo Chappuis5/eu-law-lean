@@ -1193,4 +1193,17 @@ def AssistanceService.insertedBy : AssistanceService → Amendment
   | .criticalRawMaterialsContactPoint => .criticalRawMaterials
   | _ => .original
 
+/-! ### Art. 37 of 32018R1724: committee procedure -/
+
+/-- Art. 37(1) of 32018R1724: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art37Committee : String := "a committee"
+
+/-- Art. 37(2) of 32018R1724: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art37ExaminationProcedure : Bool := true
+
+/-- Art. 37(2) of 32018R1724: no provision that a missing opinion bars adoption. -/
+def art37NoOpinionBars : Bool := false
+
 end EuLaw.Digital.SingleDigitalGateway

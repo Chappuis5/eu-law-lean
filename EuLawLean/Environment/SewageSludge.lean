@@ -836,4 +836,21 @@ def transposed (inForce : Option Date) (communicated : Bool) : Bool :=
   | some d => decide (d ≤ transpositionDeadline) && communicated
   | none => false
 
+/-- Art. 18 of 31986L0278: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art18Addressees : List String := ["Member States"]
+
+/-! ### Art. 15 of 31986L0278: committee procedure -/
+
+/-- Art. 15(1) of 31986L0278: the Commission is assisted by the committee established by Article 39 of Directive 2008/98/EC of the European Parliament and of the Council ( 3 ), a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art15Committee : String := "the committee established by Article 39 of Directive 2008/98/EC of the European Parliament and of the Council ( 3 )"
+
+/-- Art. 15(2) of 31986L0278: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art15ExaminationProcedure : Bool := true
+
+/-- Art. 15(2) of 31986L0278: no provision that a missing opinion bars adoption. -/
+def art15NoOpinionBars : Bool := false
+
 end EuLaw.Environment.SewageSludge

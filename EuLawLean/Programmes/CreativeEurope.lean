@@ -758,4 +758,12 @@ theorem final_not_in_2027 : finalEvaluationOnTime ⟨2027, 6, 30⟩ = false := b
 /-- Art. 26(1): actions under the 2014-2020 programme stay under Regulation 1295/2013. -/
 theorem old_actions_old_rules : governing true = .reg1295_2013 := rfl
 
+/-! ### Art. 25 of 32021R0818: repeal -/
+
+/-- Art. 25 of 32021R0818: Regulation (EU) No 1295/2013 is repealed with effect from 1 January 2021. -/
+def art25Repealed : String := "Regulation (EU) No 1295/2013"
+
+/-- Art. 25 of 32021R0818: the repeal takes effect on 1 January 2021. -/
+def art25RepealEffective : EuLaw.Time.Date := ⟨2021, 1, 1⟩
+
 end EuLaw.Programmes.CreativeEurope

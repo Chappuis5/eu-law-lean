@@ -1030,4 +1030,33 @@ def impl2015_2425_repealedFrom : Date := impl2016_1127.inForceFrom
 
 theorem impl2015_2425_repealed : impl2015_2425_repealedFrom = ⟨2016, 7, 14⟩ := rfl
 
+/-! ### Art. 15 of 32011R0753: entry into force -/
+
+/-- Art. 15 of 32011R0753: publication in the Official Journal on 2 August 2011. -/
+def art15Publication : EuLaw.Time.Date := ⟨2011, 8, 2⟩
+
+/-- Art. 15 of 32011R0753: entry into force on the day of its publication, that is 2 August 2011. -/
+def art15EntryIntoForce : EuLaw.Time.Date := ⟨2011, 8, 2⟩
+
+/-! ### Art. 11 of 32001R2580: entry into force -/
+
+/-- Art. 11 of 32001R2580: publication in the Official Journal on 28 December 2001. -/
+def art11Publication : EuLaw.Time.Date := ⟨2001, 12, 28⟩
+
+/-- Art. 11 of 32001R2580: entry into force on the day of its publication, that is 28 December 2001. -/
+def art11EntryIntoForce : EuLaw.Time.Date := ⟨2001, 12, 28⟩
+
+/-! ### Art. 19 of 32016R1686: entry into force -/
+
+/-- Art. 19 of 32016R1686: publication in the Official Journal on 21 September 2016. -/
+def art19Publication : EuLaw.Time.Date := ⟨2016, 9, 21⟩
+
+/-- Art. 19 of 32016R1686: entry into force on the day following its publication, that is 22 September 2016. -/
+def art19EntryIntoForce : EuLaw.Time.Date := ⟨2016, 9, 22⟩
+
+/-! ### Art. 12 of 32002R0881: repeal -/
+
+/-- Art. 12 of 32002R0881: Regulation (EC) No 467/2001 is repealed. -/
+def art12Repealed : String := "Regulation (EC) No 467/2001"
+
 end EuLaw.Sanctions.Terrorism

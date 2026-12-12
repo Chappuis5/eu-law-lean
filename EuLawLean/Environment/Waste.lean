@@ -1376,4 +1376,17 @@ def revision2025EntryIntoForce : Date := (⟨2025, 9, 26⟩ : Date).addDays 20
 /-- Directive (EU) 2025/1892, Art. 2(1): transposition by 17 June 2027. -/
 def revision2025Transposition : Date := ⟨2027, 6, 17⟩
 
+/-! ### Art. 39 of 32008L0098: committee procedure -/
+
+/-- Art. 39(1) of 32008L0098: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art39Committee : String := "a committee"
+
+/-- Art. 39(2) of 32008L0098: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art39ExaminationProcedure : Bool := true
+
+/-- Art. 39(2) of 32008L0098: where the committee delivers no opinion, the Commission does not adopt the draft (third subparagraph of Art. 5(4) of Regulation 182/2011). -/
+def art39NoOpinionBars : Bool := true
+
 end EuLaw.Environment.Waste

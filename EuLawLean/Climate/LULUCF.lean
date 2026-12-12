@@ -917,4 +917,17 @@ theorem delegation_dates : delegationStart = inForce ∧ delegationEnd = ⟨2023
 /-- Art. 16(6): the objection period in months, extendable by two months. -/
 def objectionMonths (extended : Bool) : Nat := if extended then 4 else 2
 
+/-! ### Art. 16a of 32018R0841: committee procedure -/
+
+/-- Art. 16a(1) of 32018R0841: the Commission is assisted by the Climate Change Committee established by Article 44(3) of Regulation (EU) 2018/1999, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art16aCommittee : String := "the Climate Change Committee established by Article 44(3) of Regulation (EU) 2018/1999"
+
+/-- Art. 16a(2) of 32018R0841: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art16aExaminationProcedure : Bool := true
+
+/-- Art. 16a(2) of 32018R0841: no provision that a missing opinion bars adoption. -/
+def art16aNoOpinionBars : Bool := false
+
 end EuLaw.Climate.LULUCF

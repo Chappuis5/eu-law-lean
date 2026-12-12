@@ -1075,4 +1075,41 @@ theorem impl2025_408_consistent :
       (38, "Central Bank of Syria") ∈ impl2025_408_deleted ∧
       impl2025_408_annexIIb.map (·.listed) = [centralBankListed] := by decide
 
+/-! ### Art. 19 of 32021R1275: entry into force -/
+
+/-- Art. 19 of 32021R1275: publication in the Official Journal on 2 August 2021. -/
+def art19Publication : EuLaw.Time.Date := ⟨2021, 8, 2⟩
+
+/-- Art. 19 of 32021R1275: entry into force on the day following its publication, that is 3 August 2021. -/
+def art19EntryIntoForce : EuLaw.Time.Date := ⟨2021, 8, 3⟩
+
+/-! ### Art. 37 of 32012R0036: entry into force -/
+
+/-- Art. 37 of 32012R0036: publication in the Official Journal on 19 January 2012. -/
+def art37Publication : EuLaw.Time.Date := ⟨2012, 1, 19⟩
+
+/-- Art. 37 of 32012R0036: entry into force on the day of its publication, that is 19 January 2012. -/
+def art37EntryIntoForce : EuLaw.Time.Date := ⟨2012, 1, 19⟩
+
+/-! ### Art. 8 of 32006R1412: entry into force -/
+
+/-- Art. 8 of 32006R1412: publication in the Official Journal on 27 September 2006. -/
+def art8Publication : EuLaw.Time.Date := ⟨2006, 9, 27⟩
+
+/-- Art. 8 of 32006R1412: entry into force on the day of its publication, that is 27 September 2006. -/
+def art8EntryIntoForce : EuLaw.Time.Date := ⟨2006, 9, 27⟩
+
+/-! ### Art. 11 of 32006R0305: entry into force -/
+
+/-- Art. 11 of 32006R0305: publication in the Official Journal on 22 February 2006. -/
+def art11Publication : EuLaw.Time.Date := ⟨2006, 2, 22⟩
+
+/-- Art. 11 of 32006R0305: entry into force on the day of its publication, that is 22 February 2006. -/
+def art11EntryIntoForce : EuLaw.Time.Date := ⟨2006, 2, 22⟩
+
+/-! ### Art. 36 of 32012R0036: repeal -/
+
+/-- Art. 36 of 32012R0036: Regulation (EU) No 442/2011 is repealed. -/
+def art36Repealed : String := "Regulation (EU) No 442/2011"
+
 end EuLaw.Sanctions.Levant

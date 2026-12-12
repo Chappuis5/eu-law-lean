@@ -269,6 +269,8 @@ import EuLawLean.Social.SocialSecurity
 import EuLawLean.Social.SocialSecurityTests
 import EuLawLean.Social.PensionProcedure
 import EuLawLean.Social.PensionProcedureTests
+import EuLawLean.Social.PeriodConversion
+import EuLawLean.Social.PeriodConversionTests
 import EuLawLean.Social.SupplementaryPensions
 import EuLawLean.Social.SupplementaryPensionsTests
 import EuLawLean.Social.Tachographs
@@ -599,6 +601,8 @@ import EuLawLean.Trade.ChinaTradeTests
 import EuLawLean.Trade.Timeline
 import EuLawLean.Trade.TradeBarriers
 import EuLawLean.Trade.TradeBarriersTests
+import EuLawLean.Trade.Conclusions
+import EuLawLean.Trade.ConclusionsTests
 import EuLawLean.Trade.IcelandSupplement
 import EuLawLean.Trade.IcelandSupplementTests
 import EuLawLean.Transport.AFIR
@@ -1823,3 +1827,7 @@ import EuLawLean.Social.PensionCoordination
 import EuLawLean.Social.PensionCoordinationTests
 import EuLawLean.Social.PensionSpecialSchemes
 import EuLawLean.Social.PensionSpecialSchemesTests
+import EuLawLean.Social.Invalidity
+import EuLawLean.Social.InvalidityTests
+import EuLawLean.Environment.WaterReuse
+import EuLawLean.Environment.WaterReuseTests

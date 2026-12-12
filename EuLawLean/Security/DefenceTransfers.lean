@@ -849,4 +849,8 @@ theorem timeline_order : inForce < transposition ∧ transposition < application
     application < amendingInForce ∧ amendingInForce < amendingTransposition ∧
     amendingTransposition < amendingApplication := by decide
 
+/-- Art. 20 of 32009L0043: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art20Addressees : List String := ["Member States"]
+
 end EuLaw.Security.DefenceTransfers

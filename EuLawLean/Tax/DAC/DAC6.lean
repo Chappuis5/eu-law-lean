@@ -598,4 +598,37 @@ def stepFirst : Triggers := { royaltyTimeline with firstStep := some ⟨2026, 12
   some ⟨2027, 4, 30⟩
 #guard nextPeriodicReport confidentialNoMBT ⟨2027, 1, 31⟩ == none
 
+/-! ### Art. 26 of 32011L0016: committee procedure -/
+
+/-- Art. 26(1) of 32011L0016: the Commission is assisted by the Committee on administrative cooperation for taxation, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art26Committee : String := "the Committee on administrative cooperation for taxation"
+
+/-- Art. 26(2) of 32011L0016: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art26ExaminationProcedure : Bool := true
+
+/-- Art. 26(2) of 32011L0016: no provision that a missing opinion bars adoption. -/
+def art26NoOpinionBars : Bool := false
+
+/-! ### Art. 30 of 32011L0016: entry into force -/
+
+/-- Art. 30 of 32011L0016: publication in the Official Journal on 11 March 2011. -/
+def art30Publication : EuLaw.Time.Date := ⟨2011, 3, 11⟩
+
+/-- Art. 30 of 32011L0016: entry into force on the day of its publication, that is 11 March 2011. -/
+def art30EntryIntoForce : EuLaw.Time.Date := ⟨2011, 3, 11⟩
+
+/-- Art. 31 of 32011L0016: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art31Addressees : List String := ["Member States"]
+
+/-! ### Art. 28 of 32011L0016: repeal -/
+
+/-- Art. 28 of 32011L0016: Directive 77/799/EEC is repealed with effect from 1 January 2013; references to the repealed act are read as references to this act. -/
+def art28Repealed : String := "Directive 77/799/EEC"
+
+/-- Art. 28 of 32011L0016: the repeal takes effect on 1 January 2013. -/
+def art28RepealEffective : EuLaw.Time.Date := ⟨2013, 1, 1⟩
+
 end EuLaw.Tax.DAC.DAC6

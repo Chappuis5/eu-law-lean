@@ -624,4 +624,12 @@ theorem appeal_deadlines_ordered (hol : List Date) {s l : Date} (hs : s.Valid) (
     (h : s ≤ l) : EBA.appealDeadline hol (some s) s ≤ EBA.boardDecisionDeadline hol l :=
   EBA.board_deadline_after_appeal_deadline hol hs hl h
 
+/-! ### Art. 80 of 32010R1095: repeal -/
+
+/-- Art. 80 of 32010R1095: Commission Decision 2009/77/EC (establishing CESR) is repealed with effect from 1 January 2011. -/
+def art80Repealed : String := "Commission Decision 2009/77/EC (establishing CESR)"
+
+/-- Art. 80 of 32010R1095: the repeal takes effect on 1 January 2011. -/
+def art80RepealEffective : EuLaw.Time.Date := ⟨2011, 1, 1⟩
+
 end EuLaw.Banking.ESMA

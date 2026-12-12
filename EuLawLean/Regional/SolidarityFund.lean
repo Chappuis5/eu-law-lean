@@ -691,4 +691,12 @@ theorem repaymentDueDate_after (d : Date) (hd : d.Valid) : d < repaymentDueDate 
     omega
   exact Date.toDays_lt_of_key_lt ⟨hy, hm1, hm2, hd1, hd2⟩ hv2 key
 
+/-! ### Art. 15 of 32002R2012: entry into force -/
+
+/-- Art. 15 of 32002R2012: publication in the Official Journal on 14 November 2002. -/
+def art15Publication : EuLaw.Time.Date := ⟨2002, 11, 14⟩
+
+/-- Art. 15 of 32002R2012: entry into force on the day following its publication, that is 15 November 2002. -/
+def art15EntryIntoForce : EuLaw.Time.Date := ⟨2002, 11, 15⟩
+
 end EuLaw.Regional.SolidarityFund

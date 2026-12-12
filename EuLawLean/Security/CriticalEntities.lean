@@ -365,4 +365,16 @@ theorem timeline_ordered :
     transpositionReport.toDays < (summaryReport 0).toDays ∧
     (summaryReport 0).toDays < firstReview.toDays := by decide
 
+/-! ### Art. 28 of 32022L2557: entry into force -/
+
+/-- Art. 28 of 32022L2557: publication in the Official Journal on 27 December 2022. -/
+def art28Publication : EuLaw.Time.Date := ⟨2022, 12, 27⟩
+
+/-- Art. 28 of 32022L2557: entry into force on the twentieth day following its publication, that is 16 January 2023. -/
+def art28EntryIntoForce : EuLaw.Time.Date := ⟨2023, 1, 16⟩
+
+/-- Art. 29 of 32022L2557: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art29Addressees : List String := ["Member States"]
+
 end EuLaw.Security.CriticalEntities

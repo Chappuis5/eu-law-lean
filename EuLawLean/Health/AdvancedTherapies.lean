@@ -709,4 +709,34 @@ theorem tissue_later (c : Category) : complianceDeadline c ≤ complianceDeadlin
 theorem transitional_after_application (c : Category) : appliesFrom < complianceDeadline c := by
   cases c <;> decide
 
+/-! ### Art. 87 of 32004R0726: committee procedure -/
+
+/-- Art. 87(1) of 32004R0726: the Commission is assisted by the Standing Committee on Medicinal Products for Human Use established by Article 121 of Directive 2001/83/EC, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art87Committee : String := "the Standing Committee on Medicinal Products for Human Use established by Article 121 of Directive 2001/83/EC"
+
+/-- Art. 87(2) of 32004R0726: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art87ExaminationProcedure : Bool := true
+
+/-- Art. 87(2) of 32004R0726: no provision that a missing opinion bars adoption. -/
+def art87NoOpinionBars : Bool := false
+
+/-! ### Art. 129 of 32001L0083: entry into force -/
+
+/-- Art. 129 of 32001L0083: publication in the Official Journal on 28 November 2001. -/
+def art129Publication : EuLaw.Time.Date := ⟨2001, 11, 28⟩
+
+/-- Art. 129 of 32001L0083: entry into force on the twentieth day following its publication, that is 18 December 2001. -/
+def art129EntryIntoForce : EuLaw.Time.Date := ⟨2001, 12, 18⟩
+
+/-- Art. 130 of 32001L0083: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art130Addressees : List String := ["Member States"]
+
+/-! ### Art. 88 of 32004R0726: repeal -/
+
+/-- Art. 88 of 32004R0726: Regulation (EEC) No 2309/93/EC is repealed. -/
+def art88Repealed : String := "Regulation (EEC) No 2309/93/EC"
+
 end EuLaw.Health.AdvancedTherapies

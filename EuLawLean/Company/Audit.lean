@@ -824,4 +824,9 @@ def thirdCountryTransitional (fyStart : Date) : Bool :=
 def objectionPeriod (directive extended : Bool) : Nat :=
   (if directive then 4 else 2) + (if extended then 2 else 0)
 
+/-! ### Art. 43 of 32014R0537: repeal -/
+
+/-- Art. 43 of 32014R0537: Commission Decision 2005/909/EC is repealed. -/
+def art43Repealed : String := "Commission Decision 2005/909/EC"
+
 end EuLaw.Company.Audit

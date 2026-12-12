@@ -814,4 +814,8 @@ def addressedToMemberStates : Bool := true
 
 end Irradiation
 
+/-- Art. 10 of 32013L0051: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art10Addressees : List String := ["Member States"]
+
 end EuLaw.Nuclear.FoodWater

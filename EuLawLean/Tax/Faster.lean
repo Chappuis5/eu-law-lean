@@ -852,4 +852,21 @@ def appropriationAfter2027Ok (completed : Option Date) : Bool :=
   | none => true
   | some d => decide (periodEnd < d)
 
+/-- Art. 27 of 32025L0050: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art27Addressees : List String := ["Member States"]
+
+/-! ### Art. 21 of 32025L0050: committee procedure -/
+
+/-- Art. 21(1) of 32025L0050: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art21Committee : String := "a committee"
+
+/-- Art. 21(2) of 32025L0050: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art21ExaminationProcedure : Bool := true
+
+/-- Art. 21(2) of 32025L0050: no provision that a missing opinion bars adoption. -/
+def art21NoOpinionBars : Bool := false
+
 end EuLaw.Tax.Fiscalis

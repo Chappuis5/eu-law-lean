@@ -1075,4 +1075,17 @@ def presumedCompliant (bearsCE harmonisedStandardPublished contraryEvidence : Bo
 theorem presumption_rebuttable (a b : Bool) : presumedCompliant a b true = false := by
   simp [presumedCompliant]
 
+/-! ### Art. 19 of 32011L0065: committee procedure -/
+
+/-- Art. 19(1) of 32011L0065: the Commission is assisted by the committee set up pursuant to Article 39 of Directive 2008/98/EC, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art19Committee : String := "the committee set up pursuant to Article 39 of Directive 2008/98/EC"
+
+/-- Art. 19(2) of 32011L0065: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art19ExaminationProcedure : Bool := true
+
+/-- Art. 19(2) of 32011L0065: no provision that a missing opinion bars adoption. -/
+def art19NoOpinionBars : Bool := false
+
 end EuLaw.Environment.RoHS

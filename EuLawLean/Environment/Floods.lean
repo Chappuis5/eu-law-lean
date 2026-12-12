@@ -789,4 +789,8 @@ theorem transitional_without_prejudice_to_review (w : EarlierWork) (o : Bool) (k
 /-- Art. 13(1): non-vacuity witness: a decision of 1 June 2009 allows omitting the assessment. -/
 theorem mayOmit_witness : mayOmitAssessment ⟨none, false, some ⟨2009, 6, 1⟩⟩ = true := by decide
 
+/-- Art. 19 of 32007L0060: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art19Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.Floods

@@ -1141,4 +1141,17 @@ def technicalReportDue (visStart : Date) (n : Nat) : Date := visStart.addMonths 
 /-- Art. 50(4): the (n+1)-th overall evaluation, after three years and then every four. -/
 def evaluationDue (visStart : Date) (n : Nat) : Date := visStart.addMonths (36 + 48 * n)
 
+/-! ### Art. 49 of 32008R0767: committee procedure -/
+
+/-- Art. 49(1) of 32008R0767: the Commission is assisted by the committee established by Article 68(1) of Regulation (EU) 2017/2226, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art49Committee : String := "the committee established by Article 68(1) of Regulation (EU) 2017/2226"
+
+/-- Art. 49(2) of 32008R0767: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art49ExaminationProcedure : Bool := true
+
+/-- Art. 49(2) of 32008R0767: no provision that a missing opinion bars adoption. -/
+def art49NoOpinionBars : Bool := false
+
 end EuLaw.Migration.VIS

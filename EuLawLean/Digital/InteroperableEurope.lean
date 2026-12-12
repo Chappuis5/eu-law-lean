@@ -1027,4 +1027,17 @@ theorem deadlines_ordered :
     assessmentGuidelinesDue = deferredApplication ∧
     deferredApplication < sandboxImplementingActsDue := by decide
 
+/-! ### Art. 22 of 32024R0903: committee procedure -/
+
+/-- Art. 22(1) of 32024R0903: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art22Committee : String := "a committee"
+
+/-- Art. 22(2) of 32024R0903: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art22ExaminationProcedure : Bool := true
+
+/-- Art. 22(2) of 32024R0903: no provision that a missing opinion bars adoption. -/
+def art22NoOpinionBars : Bool := false
+
 end EuLaw.Digital.InteroperableEurope

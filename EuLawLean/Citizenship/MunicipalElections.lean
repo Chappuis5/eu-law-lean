@@ -825,4 +825,8 @@ theorem witness :
       { nationalities := ["DE"], residence := .FR, monthsInState := 12, monthsInOtherMS := 24,
         monthsInUnit := 12 } = true := by decide
 
+/-- Art. 16 of 31994L0080: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art16Addressees : List String := ["Member States"]
+
 end EuLaw.Citizenship.MunicipalElections

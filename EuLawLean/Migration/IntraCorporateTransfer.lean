@@ -698,4 +698,8 @@ inductive SanctionGround where
   | earlyWork
   deriving DecidableEq, Repr
 
+/-- Art. 29 of 32014L0066: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art29Addressees : List String := ["Member States"]
+
 end EuLaw.Migration.IntraCorporateTransfer

@@ -768,4 +768,8 @@ theorem transposition_before_first_report : transposedInTime transpositionDeadli
     transpositionDeadline < firstReportDeadline := by
   decide
 
+/-- Art. 19 of 32022L2041: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art19Addressees : List String := ["Member States"]
+
 end EuLaw.Social.MinimumWages

@@ -529,4 +529,17 @@ def indexReport (first sent : Date) (n : Nat) (withWeightsIndicesAndMethods : Bo
 the Council, numbered from zero. -/
 def implementationDeadline (n : Nat) : Date := ⟨2029 + 5 * n, 12, 31⟩
 
+/-! ### Art. 19 of 32022R2379: committee procedure -/
+
+/-- Art. 19(1) of 32022R2379: the Commission is assisted by the European Statistical System Committee established by Regulation (EC) No 223/2009, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art19Committee : String := "the European Statistical System Committee established by Regulation (EC) No 223/2009"
+
+/-- Art. 19(2) of 32022R2379: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art19ExaminationProcedure : Bool := true
+
+/-- Art. 19(2) of 32022R2379: no provision that a missing opinion bars adoption. -/
+def art19NoOpinionBars : Bool := false
+
 end EuLaw.Agriculture.AgriculturalInputOutput

@@ -828,4 +828,8 @@ def mustCommunicate (initiated : Date) : Bool := decide ((⟨2022, 7, 17⟩ : Da
 def companyLawDerogations : List String :=
   ["58(1)", "68", "72", "73", "74", "79(1)(b)", "80(1)", "81"]
 
+/-- Art. 36 of 32019L1023: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art36Addressees : List String := ["Member States"]
+
 end EuLaw.Company.Restructuring

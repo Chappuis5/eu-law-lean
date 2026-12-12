@@ -930,4 +930,8 @@ theorem over12_refugee_exempt :
         meetsIntegrationCondition := false } { lodged := ⟨2026, 3, 2⟩ } = .authorised := by
   decide
 
+/-- Art. 22 of 32003L0086: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art22Addressees : List String := ["Member States"]
+
 end EuLaw.Migration.FamilyReunification

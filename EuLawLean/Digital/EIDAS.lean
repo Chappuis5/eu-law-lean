@@ -858,4 +858,12 @@ theorem legacy_device_outlasts (d : Date) (h : legacyCertificateQualified d = tr
   have : (⟨2026, 5, 21⟩ : Date).toDays ≤ (⟨2027, 5, 21⟩ : Date).toDays := by decide
   omega
 
+/-! ### Art. 50 of 32014R0910: repeal -/
+
+/-- Art. 50 of 32014R0910: Directive 1999/93/EC is repealed with effect from 1 July 2016; references to the repealed act are read as references to this act. -/
+def art50Repealed : String := "Directive 1999/93/EC"
+
+/-- Art. 50 of 32014R0910: the repeal takes effect on 1 July 2016. -/
+def art50RepealEffective : EuLaw.Time.Date := ⟨2016, 7, 1⟩
+
 end EuLaw.Digital.EIDAS

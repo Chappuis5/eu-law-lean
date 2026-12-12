@@ -263,4 +263,21 @@ theorem due_claim_requires_knowledge (p : Proceeding) (a : Act) (hb : a.benefit 
 theorem excluded_preference (p : Proceeding) (a : Act) (h : a.exclusions.applies p = true) :
     requiredGround p a .preference = false := by simp [requiredGround, h]
 
+/-- Art. 57 of 32026L0799: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art57Addressees : List String := ["Member States"]
+
+/-! ### Art. 53 of 32026L0799: committee procedure -/
+
+/-- Art. 53(1) of 32026L0799: the Commission is assisted by the Committee on Restructuring and Insolvency established by Article 30 of Directive (EU) 2019/1023, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art53Committee : String := "the Committee on Restructuring and Insolvency established by Article 30 of Directive (EU) 2019/1023"
+
+/-- Art. 53(2) of 32026L0799: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art53ExaminationProcedure : Bool := true
+
+/-- Art. 53(2) of 32026L0799: no provision that a missing opinion bars adoption. -/
+def art53NoOpinionBars : Bool := false
+
 end EuLaw.CivilJustice.InsolvencyAvoidance

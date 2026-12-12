@@ -857,4 +857,21 @@ theorem terminal_beyond_2030 :
 theorem terminal_needs_option (t : Terminal) (d : Date) : terminalContinues false t d = false := by
   simp [terminalContinues]
 
+/-- Art. 35 of 32019L0882: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art35Addressees : List String := ["Member States"]
+
+/-! ### Art. 27 of 32019L0882: committee procedure -/
+
+/-- Art. 27(1) of 32019L0882: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art27Committee : String := "a committee"
+
+/-- Art. 27(2) of 32019L0882: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art27ExaminationProcedure : Bool := true
+
+/-- Art. 27(2) of 32019L0882: no provision that a missing opinion bars adoption. -/
+def art27NoOpinionBars : Bool := false
+
 end EuLaw.Consumer.Accessibility

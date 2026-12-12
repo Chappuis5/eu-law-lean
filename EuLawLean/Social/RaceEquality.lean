@@ -488,4 +488,8 @@ theorem equalityBody_switch :
     equalityBodyRegime ⟨2026, 6, 18⟩ = .art13 ∧
     equalityBodyRegime ⟨2026, 6, 19⟩ = .dir2024_1499 := by decide
 
+/-- Art. 19 of 32000L0043: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art19Addressees : List String := ["Member States"]
+
 end EuLaw.Social.RaceEquality

@@ -535,4 +535,8 @@ theorem new_short_hours_cap (mw : Rat) (grant : Bool) (basis : ShortHoursBasis) 
 theorem co_still_monitored (hasLimit : Bool) : requiredMeasurement .co hasLimit = true := by
   simp [requiredMeasurement]
 
+/-- Art. 19 of 32015L2193: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art19Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.MediumCombustion

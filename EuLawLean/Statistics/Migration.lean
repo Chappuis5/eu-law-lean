@@ -784,4 +784,30 @@ theorem successor_faster (d : DataSet) (n : Nat) (h : reg2458DeadlineMonths d = 
   cases d <;> simp_all [reg2458DeadlineMonths, DataSet.deadlineMonths, DataSet.provision] <;>
     omega
 
+/-! ### Art. 11 of 32007R0862: committee procedure -/
+
+/-- Art. 11(1) of 32007R0862: the Commission is assisted by the European Statistical System Committee established by Regulation (EC) No 223/2009, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art11Committee : String := "the European Statistical System Committee established by Regulation (EC) No 223/2009"
+
+/-- Art. 11(2) of 32007R0862: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art11ExaminationProcedure : Bool := true
+
+/-- Art. 11(2) of 32007R0862: no provision that a missing opinion bars adoption. -/
+def art11NoOpinionBars : Bool := false
+
+/-! ### Art. 13 of 32007R0862: repeal -/
+
+/-- Art. 13 of 32007R0862: Regulation (EEC) No 311/76 is repealed. -/
+def art13Repealed : String := "Regulation (EEC) No 311/76"
+
+/-! ### Art. 14 of 32007R0862: entry into force -/
+
+/-- Art. 14 of 32007R0862: publication in the Official Journal on 31 July 2007. -/
+def art14Publication : EuLaw.Time.Date := ⟨2007, 7, 31⟩
+
+/-- Art. 14 of 32007R0862: entry into force on the twentieth day following its publication, that is 20 August 2007. -/
+def art14EntryIntoForce : EuLaw.Time.Date := ⟨2007, 8, 20⟩
+
 end EuLaw.Statistics.Migration

@@ -749,4 +749,8 @@ theorem criminal_no_shift (c : DismissalCase) (h : c.proceedings = .criminal) :
     c.shifts {} = false := by
   simp [DismissalCase.shifts, h]
 
+/-- Art. 22 of 32019L1158: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art22Addressees : List String := ["Member States"]
+
 end EuLaw.Social.WorkLifeBalance

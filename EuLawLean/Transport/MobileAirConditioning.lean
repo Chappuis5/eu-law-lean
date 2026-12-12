@@ -286,4 +286,8 @@ def transpositionBy : Date := ⟨2008, 1, 4⟩
 def entryIntoForce : Date :=
   EuLaw.Institutions.OfficialJournal.entryIntoForce ⟨2006, 6, 14⟩ (some .twentiethDay)
 
+/-- Art. 12 of 32006L0040: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art12Addressees : List String := ["Member States"]
+
 end EuLaw.Transport.MobileAirConditioning

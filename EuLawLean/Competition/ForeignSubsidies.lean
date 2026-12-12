@@ -906,4 +906,14 @@ theorem concentration_threshold_range (n : Nat) (h : admissibleThreshold 5000000
 /-- Art. 49(9): a delegated act may only shorten the review periods. -/
 def admissibleTimeline (current new : Nat) : Bool := decide (new ≤ current)
 
+/-! ### Art. 48 of 32022R2560: committee procedure -/
+
+/-- Art. 48(1) of 32022R2560: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art48Committee : String := "a committee"
+
+/-- Art. 48(2) of 32022R2560: where reference is made to that paragraph, Art. 4 of Regulation (EU)
+    No 182/2011 applies, that is the advisory procedure. -/
+def art48ExaminationProcedure : Bool := false
+
 end EuLaw.Competition.ForeignSubsidies

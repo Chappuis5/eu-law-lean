@@ -929,4 +929,8 @@ def reportingDeadline (year : Nat) : Date := (⟨year, 12, 31⟩ : Date).addMont
 /-- Art. 15(2): data on Art. 5(2) are reported until 1 January 2025. -/
 def bmwReportingEnd : Date := ⟨2025, 1, 1⟩
 
+/-- Art. 20 of 31999L0031: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art20Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.Landfill

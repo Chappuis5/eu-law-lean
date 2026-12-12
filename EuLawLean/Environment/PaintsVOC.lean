@@ -420,4 +420,8 @@ theorem reactive_requires_astm (s : Sample) (h : s.reactiveDiluentsPresent = tru
     (revised : Bool) (m : Method) : s.methodAllowed revised m = true ↔ m = .astmD2369_2003 := by
   simp [Sample.methodAllowed, h]
 
+/-- Art. 16 of 32004L0042: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art16Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.PaintsVOC

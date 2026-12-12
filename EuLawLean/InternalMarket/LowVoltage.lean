@@ -1160,4 +1160,8 @@ theorem grandfathering :
       deemedConformingAfter true ⟨2027, 3, 15⟩ ⟨2027, 3, 31⟩ false = true ∧
       deemedConformingAfter true ⟨2027, 3, 15⟩ ⟨2027, 3, 31⟩ true = false := by decide
 
+/-- Art. 29 of 32014L0035: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art29Addressees : List String := ["Member States"]
+
 end EuLaw.InternalMarket.LowVoltage

@@ -984,4 +984,8 @@ def firstFinancialYear : Nat := 2005
 /-- Art. 31(3), added by Directive (EU) 2025/2 Art. 3: Commission report by 31 December 2027. -/
 def reviewReportDeadline : Date := ⟨2027, 12, 31⟩
 
+/-- Art. 34 of 32002L0087: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art34Addressees : List String := ["Member States"]
+
 end EuLaw.Finance.Conglomerates

@@ -717,4 +717,13 @@ def electronicIdReport : Date := ⟨2023, 7, 18⟩
 /-- Art. 23a: the voluntary labelling report comes first. -/
 theorem reports_ordered : voluntaryLabellingReport < electronicIdReport := by decide
 
+/-! ### Art. 24 of 32000R1760: repeal -/
+
+/-- Art. 24 of 32000R1760: Regulation (EC) No 820/97 is repealed. -/
+def art24Repealed : String := "Regulation (EC) No 820/97"
+
+/-- Art. 24 of 32000R1760: references to the repealed act are read as references to this act, in
+    accordance with the correlation table in Annex (single Annex). -/
+def art24CorrelationAnnex : String := "Annex (single Annex)"
+
 end EuLaw.Agriculture.BovineIdentification

@@ -17,6 +17,7 @@
     ],
     "covered": [
       "2",
+      "12",
       "13"
     ],
     "note": "Arts. 3, 6, 7 and 8 are qualitative duties modelled as Boolean inputs; Art. 11 only the report dates.",

@@ -1456,4 +1456,8 @@ def reviewDate : Date := deferredStart.addMonths 60
 /-- Arts. 47 and 48: the review date comes after the transposition deadline. -/
 theorem review_after_transposition : transpositionDeadline.toDays < reviewDate.toDays := by decide
 
+/-- Art. 49 of 31986L0635: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art49Addressees : List String := ["Member States"]
+
 end EuLaw.Banking.BankAccounts

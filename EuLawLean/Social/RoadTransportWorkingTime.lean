@@ -961,4 +961,8 @@ theorem weekDriving_le_working (se : Bool) (log : Log) (w : Nat) :
   rw [timeline_map, List.map_map, hw]
   exact sum_map_le_of_le _ _ (fun s => drivingIn_le_workingIn se _ _ s) _
 
+/-- Art. 16 of 32002L0015: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art16Addressees : List String := ["Member States"]
+
 end EuLaw.Social.RoadTransportWorkingTime

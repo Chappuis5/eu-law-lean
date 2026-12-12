@@ -733,4 +733,9 @@ theorem witness :
         financialStanding := financialStandingMet .haulage witnessFleet 5000000,
         professionalCompetence := true } = true := by decide
 
+/-! ### Art. 29 of 32009R1071: repeal -/
+
+/-- Art. 29 of 32009R1071: Directive 96/26/EC is repealed. -/
+def art29Repealed : String := "Directive 96/26/EC"
+
 end EuLaw.Transport.RoadOperators

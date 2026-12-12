@@ -1195,4 +1195,17 @@ def maxAdaptationMonths (extended : Bool) : Nat := if extended then 30 else 24
 /-- Art. 25(5)(b): next review of a recognition at the latest five years later. -/
 def nextReview (recognised : Date) : Date := recognised.addMonths 60
 
+/-! ### Art. 86 of 32012R0648: committee procedure -/
+
+/-- Art. 86(1) of 32012R0648: the Commission is assisted by the European Securities Committee established by Commission Decision 2001/528/EC ( 35 ), a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art86Committee : String := "the European Securities Committee established by Commission Decision 2001/528/EC ( 35 )"
+
+/-- Art. 86(2) of 32012R0648: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art86ExaminationProcedure : Bool := true
+
+/-- Art. 86(2) of 32012R0648: no provision that a missing opinion bars adoption. -/
+def art86NoOpinionBars : Bool := false
+
 end EuLaw.Finance.EMIR

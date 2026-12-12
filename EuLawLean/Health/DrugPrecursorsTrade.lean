@@ -832,4 +832,17 @@ theorem cat4_auth_without_licence :
       exportAuthRequired ⟨.cat4, false, true, .none, ⟨2026, 12, 11⟩⟩ = true := by
   decide
 
+/-! ### Art. 30 of 32005R0111: committee procedure -/
+
+/-- Art. 30(1) of 32005R0111: the Commission is assisted by the Drug Precursors Committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art30Committee : String := "the Drug Precursors Committee"
+
+/-- Art. 30(2) of 32005R0111: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art30ExaminationProcedure : Bool := true
+
+/-- Art. 30(2) of 32005R0111: no provision that a missing opinion bars adoption. -/
+def art30NoOpinionBars : Bool := false
+
 end EuLaw.Health.DrugPrecursorsTrade

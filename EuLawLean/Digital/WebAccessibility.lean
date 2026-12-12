@@ -820,4 +820,8 @@ theorem municipal_website_witness :
       requirementsApply false ⟨{ kind := .localAuthority }, .website ⟨2019, 1, 10⟩, .other, false⟩
         ⟨2019, 9, 22⟩ = false := by decide
 
+/-- Art. 15 of 32016L2102: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art15Addressees : List String := ["Member States"]
+
 end EuLaw.Digital.WebAccessibility

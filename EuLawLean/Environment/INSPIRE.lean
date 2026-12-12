@@ -1003,4 +1003,8 @@ def evaluationsCompliant (asOf : Date) : List Date → Bool
   | [] => decide (asOf ≤ firstEvaluationDeadline)
   | d :: rest => decide (d ≤ firstEvaluationDeadline) && evaluationGapsOk asOf d rest
 
+/-- Art. 26 of 32007L0002: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art26Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.INSPIRE

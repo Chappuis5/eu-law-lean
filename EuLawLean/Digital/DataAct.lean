@@ -497,4 +497,17 @@ theorem limitation_notified (r : AccessRequest) :
 theorem art3_boundary : art3_1Applies ⟨2026, 9, 12⟩ = false ∧ art3_1Applies ⟨2026, 9, 13⟩ = true := by
   decide
 
+/-! ### Art. 46 of 32023R2854: committee procedure -/
+
+/-- Art. 46(1) of 32023R2854: the Commission is assisted by the Committee established by Regulation (EU) 2022/868, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art46Committee : String := "the Committee established by Regulation (EU) 2022/868"
+
+/-- Art. 46(2) of 32023R2854: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art46ExaminationProcedure : Bool := true
+
+/-- Art. 46(2) of 32023R2854: no provision that a missing opinion bars adoption. -/
+def art46NoOpinionBars : Bool := false
+
 end EuLaw.Digital.DataAct

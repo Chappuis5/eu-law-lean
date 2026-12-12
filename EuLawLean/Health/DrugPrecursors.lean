@@ -961,4 +961,17 @@ theorem objection_blocks (n d : Date) (e w : Bool) :
     delegatedActMayEnterIntoForce n d e true w = false := by
   simp [delegatedActMayEnterIntoForce]
 
+/-! ### Art. 14a of 32004R0273: committee procedure -/
+
+/-- Art. 14a(1) of 32004R0273: the Commission is assisted by the Drug Precursors Committee established by Article 30 of Council Regulation (EC) No 111/2005 ( 7 ), a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art14aCommittee : String := "the Drug Precursors Committee established by Article 30 of Council Regulation (EC) No 111/2005 ( 7 )"
+
+/-- Art. 14a(2) of 32004R0273: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art14aExaminationProcedure : Bool := true
+
+/-- Art. 14a(2) of 32004R0273: no provision that a missing opinion bars adoption. -/
+def art14aNoOpinionBars : Bool := false
+
 end EuLaw.Health.DrugPrecursors

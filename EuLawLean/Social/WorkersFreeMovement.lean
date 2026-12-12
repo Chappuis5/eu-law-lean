@@ -657,4 +657,8 @@ theorem second_body_needs_coordination :
         coordinated := true }).compliant = true := by
   decide
 
+/-- Art. 11 of 32014L0054: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art11Addressees : List String := ["Member States"]
+
 end EuLaw.Social.WorkersFreeMovement

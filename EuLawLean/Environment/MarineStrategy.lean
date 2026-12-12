@@ -1005,4 +1005,8 @@ theorem reviews_after_target (e : Element) (k : Nat) (hk : 2 ≤ k) :
     gesTargetYear < (reviewDeadline e k).year := by
   cases e <;> simp only [reviewDeadline, initialDeadline, gesTargetYear] <;> omega
 
+/-- Art. 28 of 32008L0056: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art28Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.MarineStrategy

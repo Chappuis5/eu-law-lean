@@ -199,4 +199,28 @@ def aidCase : Explanation :=
 #guard decision aidCase == .mustNotReject
 #guard decision { aidCase with aidCompatibilityProved := false } == .mayReject
 
+/-! ### Art. 93 of 32014L0024: entry into force -/
+
+/-- Art. 93 of 32014L0024: publication in the Official Journal on 28 March 2014. -/
+def art93Publication : EuLaw.Time.Date := ⟨2014, 3, 28⟩
+
+/-- Art. 93 of 32014L0024: entry into force on the twentieth day following its publication, that is 17 April 2014. -/
+def art93EntryIntoForce : EuLaw.Time.Date := ⟨2014, 4, 17⟩
+
+/-- Art. 94 of 32014L0024: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art94Addressees : List String := ["Member States"]
+
+/-! ### Art. 91 of 32014L0024: repeal -/
+
+/-- Art. 91 of 32014L0024: Directive 2004/18/EC is repealed with effect from 18 April 2016. -/
+def art91Repealed : String := "Directive 2004/18/EC"
+
+/-- Art. 91 of 32014L0024: the repeal takes effect on 18 April 2016. -/
+def art91RepealEffective : EuLaw.Time.Date := ⟨2016, 4, 18⟩
+
+/-- Art. 91 of 32014L0024: references to the repealed act are read as references to this act, in
+    accordance with the correlation table in Annex XV. -/
+def art91CorrelationAnnex : String := "Annex XV"
+
 end EuLaw.Procurement.Award

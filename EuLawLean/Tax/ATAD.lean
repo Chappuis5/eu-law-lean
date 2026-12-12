@@ -1020,4 +1020,16 @@ def worstCaseFinalDecision (complaintReceived : Date) : Date :=
   let opinion := opinionDeadline setUp true
   finalDecisionDeadline opinion
 
+/-! ### Art. 12 of 32016L1164: entry into force -/
+
+/-- Art. 12 of 32016L1164: publication in the Official Journal on 19 July 2016. -/
+def art12Publication : EuLaw.Time.Date := ⟨2016, 7, 19⟩
+
+/-- Art. 12 of 32016L1164: entry into force on the twentieth day following its publication, that is 8 August 2016. -/
+def art12EntryIntoForce : EuLaw.Time.Date := ⟨2016, 8, 8⟩
+
+/-- Art. 24 of 32017L1852: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art24Addressees : List String := ["Member States"]
+
 end EuLaw.Tax.DRM

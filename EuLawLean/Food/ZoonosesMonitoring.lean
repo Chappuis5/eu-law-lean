@@ -748,4 +748,8 @@ theorem oldMeasure_lapses (a d : Date) (h : a ≤ d) : oldMeasureInForce (some a
   intro hlt
   exact absurd (Nat.lt_of_lt_of_le hlt h) (Nat.lt_irrefl _)
 
+/-- Art. 18 of 32003L0099: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art18Addressees : List String := ["Member States"]
+
 end EuLaw.Food.ZoonosesMonitoring

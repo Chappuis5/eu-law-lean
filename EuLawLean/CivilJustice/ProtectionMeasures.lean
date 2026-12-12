@@ -322,4 +322,17 @@ theorem canInvokeEffect_le_anniversary {m : Measure} {obligation : ProtectiveObl
     day.toDays ≤ (period.issued.addMonths 12).toDays :=
   certificateEffect_le_anniversary h
 
+/-! ### Art. 20 of 32013R0606: committee procedure -/
+
+/-- Art. 20(1) of 32013R0606: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art20Committee : String := "a committee"
+
+/-- Art. 20(2) of 32013R0606: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art20ExaminationProcedure : Bool := true
+
+/-- Art. 20(2) of 32013R0606: no provision that a missing opinion bars adoption. -/
+def art20NoOpinionBars : Bool := false
+
 end EuLaw.CivilJustice.ProtectionMeasures

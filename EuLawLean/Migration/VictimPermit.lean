@@ -251,4 +251,8 @@ inductive WithdrawalGround where
 /-- Art. 14: the permit may be withdrawn at any time when at least one ground applies. -/
 def mayWithdraw (grounds : List WithdrawalGround) : Bool := !grounds.isEmpty
 
+/-- Art. 19 of 32004L0081: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art19Addressees : List String := ["Member States"]
+
 end EuLaw.Migration.VictimPermit

@@ -916,4 +916,17 @@ theorem contract_writing_needed (currentNormal : Bool) :
     soleMemberContractFormOk false false currentNormal = false := by
   cases currentNormal <;> rfl
 
+/-! ### Art. 164 of 32017L1132: committee procedure -/
+
+/-- Art. 164(1) of 32017L1132: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art164Committee : String := "a committee"
+
+/-- Art. 164(2) of 32017L1132: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art164ExaminationProcedure : Bool := true
+
+/-- Art. 164(2) of 32017L1132: no provision that a missing opinion bars adoption. -/
+def art164NoOpinionBars : Bool := false
+
 end EuLaw.Company.CompanyLaw

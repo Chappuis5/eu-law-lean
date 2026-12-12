@@ -1072,4 +1072,17 @@ def nonDiscriminationExamDue (midStart : Date) : Date := midStart.addMonths 24
     following year. -/
 def accessReportDue (year : Nat) : Date := ⟨year + 1, 6, 30⟩
 
+/-! ### Art. 70 of 32019R0818: committee procedure -/
+
+/-- Art. 70(1) of 32019R0818: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art70Committee : String := "a committee"
+
+/-- Art. 70(2) of 32019R0818: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art70ExaminationProcedure : Bool := true
+
+/-- Art. 70(2) of 32019R0818: where the committee delivers no opinion, the Commission does not adopt the draft (third subparagraph of Art. 5(4) of Regulation 182/2011). -/
+def art70NoOpinionBars : Bool := true
+
 end EuLaw.Migration.InteroperabilityPolice

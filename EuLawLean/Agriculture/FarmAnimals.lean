@@ -687,4 +687,8 @@ theorem daily_log_ok (l : InspectionLog) (hs : l.system = .frequentAttention)
     l.compliant = true := by
   simp [InspectionLog.compliant, hs, h]
 
+/-- Art. 12 of 31998L0058: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art12Addressees : List String := ["Member States"]
+
 end EuLaw.Agriculture.FarmAnimals

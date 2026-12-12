@@ -1,3 +1,4 @@
+import EuLawLean.Time.Calendar
 /-!
 # Directive 2003/88/EC: working time
 
@@ -606,5 +607,14 @@ theorem refPeriods_ordered :
     RefPeriod.fourMonths.weeks ≤ RefPeriod.sixMonths.weeks ∧
     RefPeriod.sixMonths.weeks ≤ RefPeriod.twelveMonths.weeks ∧
     RefPeriod.fourMonths.weeks * 7 ≤ 120 := by decide
+
+/-! ### Art. 28 of 32003L0088: entry into force -/
+
+/-- Art. 28 of 32003L0088: entry into force on 2 August 2004, that is 2 August 2004. -/
+def art28EntryIntoForce : EuLaw.Time.Date := ⟨2004, 8, 2⟩
+
+/-- Art. 29 of 32003L0088: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art29Addressees : List String := ["Member States"]
 
 end EuLaw.Social.WorkingTime

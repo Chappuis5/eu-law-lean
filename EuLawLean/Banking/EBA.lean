@@ -844,4 +844,12 @@ theorem board_deadline_after_appeal_deadline (hol : List Date) {s l : Date} (hs 
     appealDeadline hol (some s) s ≤ boardDecisionDeadline hol l :=
   periodEnd_mono hs hl h hol (.months 3)
 
+/-! ### Art. 80 of 32010R1093: repeal -/
+
+/-- Art. 80 of 32010R1093: Commission Decision 2009/78/EC (establishing CEBS) is repealed with effect from 1 January 2011. -/
+def art80Repealed : String := "Commission Decision 2009/78/EC (establishing CEBS)"
+
+/-- Art. 80 of 32010R1093: the repeal takes effect on 1 January 2011. -/
+def art80RepealEffective : EuLaw.Time.Date := ⟨2011, 1, 1⟩
+
 end EuLaw.Banking.EBA

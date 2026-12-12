@@ -877,4 +877,20 @@ theorem research_larger_than_each :
 
 end EuratomResearch
 
+/-! ### Art. 17 of 32021R0101: entry into force -/
+
+/-- Art. 17 of 32021R0101: publication in the Official Journal on 1 February 2021. -/
+def art17Publication : EuLaw.Time.Date := ⟨2021, 2, 1⟩
+
+/-- Art. 17 of 32021R0101: entry into force on the twentieth day following its publication, that is 21 February 2021. -/
+def art17EntryIntoForce : EuLaw.Time.Date := ⟨2021, 2, 21⟩
+
+/-- Art. 17 of 32021R0101: it applies from 1 January 2021. -/
+def art17Application : EuLaw.Time.Date := ⟨2021, 1, 1⟩
+
+/-! ### Art. 15 of 32021R0101: repeal -/
+
+/-- Art. 15 of 32021R0101: Regulation (EU) No 1369/2013 is repealed. -/
+def art15Repealed : String := "Regulation (EU) No 1369/2013"
+
 end EuLaw.Energy.Nuclear

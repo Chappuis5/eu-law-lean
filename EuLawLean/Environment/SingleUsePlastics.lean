@@ -1072,4 +1072,21 @@ def reportDue (ia : Option Date) (item : ReportItem) (year : Nat) : Bool :=
 def reportingDeadline (hol : List Date) (year : Nat) : Date :=
   Reg1182_71.periodEndDate hol ⟨year, 12, 31⟩ (.months 18)
 
+/-- Art. 19 of 32019L0904: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art19Addressees : List String := ["Member States"]
+
+/-! ### Art. 16 of 32019L0904: committee procedure -/
+
+/-- Art. 16(1) of 32019L0904: the Commission is assisted by the Committee established by Article 39 of Directive 2008/98/EC, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art16Committee : String := "the Committee established by Article 39 of Directive 2008/98/EC"
+
+/-- Art. 16(2) of 32019L0904: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art16ExaminationProcedure : Bool := true
+
+/-- Art. 16(2) of 32019L0904: where the committee delivers no opinion, the Commission does not adopt the draft (third subparagraph of Art. 5(4) of Regulation 182/2011). -/
+def art16NoOpinionBars : Bool := true
+
 end EuLaw.Environment.SingleUsePlastics

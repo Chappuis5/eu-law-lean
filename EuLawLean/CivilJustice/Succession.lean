@@ -622,4 +622,14 @@ theorem agreement_exclusive (d : Deceased) (p : Proceedings) (c f : Country) (g 
       simp [hb, hne] at h
   · simp [hb] at h
 
+/-! ### Art. 81 of 32012R0650: committee procedure -/
+
+/-- Art. 81(1) of 32012R0650: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art81Committee : String := "a committee"
+
+/-- Art. 81(2) of 32012R0650: where reference is made to that paragraph, Art. 4 of Regulation (EU)
+    No 182/2011 applies, that is the advisory procedure. -/
+def art81ExaminationProcedure : Bool := false
+
 end EuLaw.CivilJustice.Succession

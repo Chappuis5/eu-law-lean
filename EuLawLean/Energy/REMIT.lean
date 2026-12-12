@@ -892,4 +892,17 @@ theorem benefit_above_cap_no_lawful_fine (l : NationalLaw) (t : Tier) (tu benefi
   · right; omega
   · left; exact ha
 
+/-! ### Art. 21 of 32011R1227: committee procedure -/
+
+/-- Art. 21(1) of 32011R1227: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art21Committee : String := "a committee"
+
+/-- Art. 21(2) of 32011R1227: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art21ExaminationProcedure : Bool := true
+
+/-- Art. 21(2) of 32011R1227: no provision that a missing opinion bars adoption. -/
+def art21NoOpinionBars : Bool := false
+
 end EuLaw.Energy.REMIT

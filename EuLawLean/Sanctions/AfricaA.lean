@@ -1258,4 +1258,65 @@ theorem priorContract_availability :
     Somalia356.rules.priorContract = none ∧ Sudan747.rules.priorContract = none :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
+/-! ### Art. 22 of 32014R0224: entry into force -/
+
+/-- Art. 22 of 32014R0224: publication in the Official Journal on 11 March 2014. -/
+def art22Publication : EuLaw.Time.Date := ⟨2014, 3, 11⟩
+
+/-- Art. 22 of 32014R0224: entry into force on the day of its publication, that is 11 March 2014. -/
+def art22EntryIntoForce : EuLaw.Time.Date := ⟨2014, 3, 11⟩
+
+/-! ### Art. 21 of 32014R0747: entry into force -/
+
+/-- Art. 21 of 32014R0747: publication in the Official Journal on 11 July 2014. -/
+def art21Publication : EuLaw.Time.Date := ⟨2014, 7, 11⟩
+
+/-- Art. 21 of 32014R0747: entry into force on the day of its publication, that is 11 July 2014. -/
+def art21EntryIntoForce : EuLaw.Time.Date := ⟨2014, 7, 11⟩
+
+/-! ### Art. 19 of 32009R1284: entry into force -/
+
+/-- Art. 19 of 32009R1284: publication in the Official Journal on 23 December 2009. -/
+def art19Publication : EuLaw.Time.Date := ⟨2009, 12, 23⟩
+
+/-- Art. 19 of 32009R1284: entry into force on the day of its publication, that is 23 December 2009. -/
+def art19EntryIntoForce : EuLaw.Time.Date := ⟨2009, 12, 23⟩
+
+/-! ### Art. 14 of 32004R0314: entry into force -/
+
+/-- Art. 14 of 32004R0314: entry into force on 21 February 2004, that is 21 February 2004. -/
+def art14EntryIntoForce : EuLaw.Time.Date := ⟨2004, 2, 21⟩
+
+/-! ### Art. 18 of 32010R0356: entry into force -/
+
+/-- Art. 18 of 32010R0356: publication in the Official Journal on 27 April 2010. -/
+def art18Publication : EuLaw.Time.Date := ⟨2010, 4, 27⟩
+
+/-- Art. 18 of 32010R0356: entry into force on the day following its publication, that is 28 April 2010. -/
+def art18EntryIntoForce : EuLaw.Time.Date := ⟨2010, 4, 28⟩
+
+/-! ### Art. 9 of 32003R0147: entry into force -/
+
+/-- Art. 9 of 32003R0147: publication in the Official Journal on 29 January 2003. -/
+def art9Publication : EuLaw.Time.Date := ⟨2003, 1, 29⟩
+
+/-- Art. 9 of 32003R0147: entry into force on the day following its publication, that is 30 January 2003. -/
+def art9EntryIntoForce : EuLaw.Time.Date := ⟨2003, 1, 30⟩
+
+/-! ### Art. 18 of 32014R0269: entry into force -/
+
+/-- Art. 18 of 32014R0269: publication in the Official Journal on 17 March 2014. -/
+def art18FinalPublication : EuLaw.Time.Date := ⟨2014, 3, 17⟩
+
+/-- Art. 18 of 32014R0269: entry into force on the day of its publication, that is 17 March 2014. -/
+def art18FinalEntryIntoForce : EuLaw.Time.Date := ⟨2014, 3, 17⟩
+
+/-! ### Art. 12 of 32005R1183: entry into force -/
+
+/-- Art. 12 of 32005R1183: publication in the Official Journal on 23 July 2005. -/
+def art12Publication : EuLaw.Time.Date := ⟨2005, 7, 23⟩
+
+/-- Art. 12 of 32005R1183: entry into force on the day of its publication, that is 23 July 2005. -/
+def art12EntryIntoForce : EuLaw.Time.Date := ⟨2005, 7, 23⟩
+
 end EuLaw.Sanctions.AfricaA

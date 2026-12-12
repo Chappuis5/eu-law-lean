@@ -1,7 +1,7 @@
 import EuLawLean.Social.PensionProcedure
 
 /-!
-# Tests: pension procedure of Regulation (EC) No 987/2009 (Arts. 12(3) to (6) and 43 to 53)
+# Tests: pension procedure of Regulation (EC) No 987/2009 (Arts. 12(3) to (6), 43 to 53, 94)
 
 Concrete cases checked at build time. Amounts are illustrative monthly amounts in euros, not
 actual national figures; periods are in months. "Basic Regulation" means Regulation (EC)
@@ -221,5 +221,59 @@ def career : List PensionClaim :=
 #guard periodsForNationalRules .ES career == 180
 #guard periodsForNationalRules .FR career == 0
 #guard aggregated career == 420
+
+/-! ## Art. 49: who decides on the degree of invalidity -/
+
+-- The legislations of Belgium, France and Italy are those between which Annex VII to the basic
+-- Regulation acknowledges a concordance; the list is an input of the definitions.
+def inAnnexVII (s : MemberState) : Bool := s == .BE || s == .FR || s == .IT
+def everywhere (_ : MemberState) : Bool := true
+
+-- Career in Italy, then France, then Belgium; claim in Belgium: the Belgian contact institution
+-- decides.
+#guard decidingInstitution inAnnexVII everywhere .BE [.IT, .FR, .BE] == some .BE
+-- Not eligible in Belgium: the matter goes to the last Member State of the career (Belgium
+-- again), then to the first one, Italy.
+#guard decidingInstitution inAnnexVII (fun s => s != .BE) .BE [.IT, .FR, .BE] == some .IT
+-- Contact institution in Germany, outside Annex VII: the institution of the last legislation of
+-- the Annex to which the claimant was subject, France.
+#guard firstAuthorised inAnnexVII .DE [.IT, .FR, .DE] == some .FR
+#guard decidingInstitution inAnnexVII everywhere .DE [.IT, .FR, .DE] == some .FR
+-- A career in Germany and Austria only: no binding decision, each institution examines.
+#guard decidingInstitution inAnnexVII everywhere .DE [.AT, .DE] == none
+#guard ownExaminationAllowed false
+#guard !ownExaminationAllowed true
+
+/-! ## Art. 52: measures to accelerate the pension calculation -/
+
+#guard changedLegislation [.IT, .ES, .DE]
+#guard !changedLegislation [.FR]
+#guard !changedLegislation [.FR, .FR]
+#guard firstIdentification [.IT, .ES, .DE] == some .IT
+-- Minimum pension age 62 (744 months), information due two years ahead: from the age of 60.
+#guard !advanceInformationDue 708 744 24
+#guard advanceInformationDue 720 744 24
+#guard advanceInformationDue 750 744 24
+
+/-! ## Art. 94: pensions around 1 May 2010 -/
+
+#guard entryIntoForce == ⟨2010, 5, 1⟩
+-- Contingency on 10 January 2010, pension not yet awarded on 1 May 2010 and due from February:
+-- a double award.
+#guard doubleAward entryIntoForce ⟨2010, 1, 10⟩ false true
+#guard !doubleAward entryIntoForce ⟨2010, 1, 10⟩ true true
+#guard !doubleAward entryIntoForce ⟨2010, 6, 1⟩ false true
+-- 780 under Regulation 1408/71 and 800 under the basic Regulation: 780 for March 2010, 800 from
+-- May 2010. With 820 and 800 the person keeps 820.
+#guard transitionalAmount entryIntoForce ⟨2010, 3, 1⟩ 780 800 == 780
+#guard transitionalAmount entryIntoForce ⟨2010, 5, 1⟩ 780 800 == 800
+#guard transitionalAmount entryIntoForce ⟨2010, 5, 1⟩ 820 800 == 820
+-- Para. 2: a later claim triggers the reassessment of a pension awarded earlier for the same
+-- contingency, never downwards.
+#guard reassessmentDue entryIntoForce ⟨2012, 9, 3⟩ true
+#guard !reassessmentDue entryIntoForce ⟨2012, 9, 3⟩ false
+#guard !reassessmentDue entryIntoForce ⟨2010, 4, 30⟩ true
+#guard reassessed 700 760 == 760
+#guard reassessed 700 650 == 700
 
 end EuLaw.Social.PensionProcedureTests

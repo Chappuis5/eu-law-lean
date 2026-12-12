@@ -644,4 +644,16 @@ theorem significant_loss_mono (t : RelevantType) (f : IncidentFacts) (x : Nat)
     all_goals simp_all
   · right; cases t <;> exact h
 
+/-! ### Art. 44 of 32022L2555: repeal -/
+
+/-- Art. 44 of 32022L2555: Directive (EU) 2016/1148 is repealed with effect from 18 October 2024. -/
+def art44Repealed : String := "Directive (EU) 2016/1148"
+
+/-- Art. 44 of 32022L2555: the repeal takes effect on 18 October 2024. -/
+def art44RepealEffective : EuLaw.Time.Date := ⟨2024, 10, 18⟩
+
+/-- Art. 44 of 32022L2555: references to the repealed act are read as references to this act, in
+    accordance with the correlation table in Annex III. -/
+def art44CorrelationAnnex : String := "Annex III"
+
 end EuLaw.Digital.NIS2

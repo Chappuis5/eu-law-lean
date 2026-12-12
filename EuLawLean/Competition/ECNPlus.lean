@@ -1170,4 +1170,8 @@ theorem exchange_needs_application (w : Bool) : exchangeAllowed false false w = 
 theorem nonparty_no_use (u : UseOfStatement) (h : u.isParty = false) : u.lawful = false := by
   simp [UseOfStatement.lawful, h]
 
+/-- Art. 37 of 32019L0001: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art37Addressees : List String := ["Member States"]
+
 end EuLaw.Competition.ECNPlus

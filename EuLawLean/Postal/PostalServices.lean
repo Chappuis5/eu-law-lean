@@ -625,4 +625,8 @@ theorem state_owner_needs_separation (n : NRA) (h : n.compliant = true)
   simp [NRA.compliant, ho] at h
   exact h.1.2
 
+/-- Art. 28 of 31997L0067: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art28Addressees : List String := ["Member States"]
+
 end EuLaw.Postal.PostalServices

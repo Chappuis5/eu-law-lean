@@ -977,4 +977,8 @@ theorem maksimovic_incompatible : maksimovicScheme.compatible = false := by deci
 /-- Art. 20 (non-vacuity): a scheme with a fixed maximum per infringement is compatible. -/
 theorem plain_scheme_compatible : PenaltyScheme.compatible {} = true := by decide
 
+/-- Art. 26 of 32014L0067: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art26Addressees : List String := ["Member States"]
+
 end EuLaw.Social.PostingEnforcement
