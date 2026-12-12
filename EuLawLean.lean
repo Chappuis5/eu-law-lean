@@ -414,6 +414,8 @@ import EuLawLean.Social.CoordinationDefinitions
 import EuLawLean.Social.CoordinationDefinitionsTests
 import EuLawLean.Social.RoadTransportWorkingTime
 import EuLawLean.Social.RoadTransportWorkingTimeTests
+import EuLawLean.Social.ImplementingFinalProvisions
+import EuLawLean.Social.ImplementingFinalProvisionsTests
 import EuLawLean.Social.SeafarersWorkingTime
 import EuLawLean.Social.SeafarersWorkingTimeTests
 import EuLawLean.Social.BrexitContingency
