@@ -1,4 +1,6 @@
 import EuLawLean.Social.ImplementingFinalProvisions
+import EuLawLean.Social.SicknessProcedure
+import EuLawLean.Social.Reimbursements
 
 /-!
 # Tests: Title V of Regulation (EC) No 987/2009 (Arts. 87 to 97)
@@ -43,6 +45,24 @@ open EuLaw.Time EuLaw.Social.SocialSecurity EuLaw.Social.ImplementingFinalProvis
 #guard stageOf (.annex 6) == some .point2
 #guard stageOf (.art ⟨64, false⟩ none) == some .point3
 #guard stageOf (.annex 4) == none
+
+/-! ## Art. 97: agreement with the other modules on Regulation 987/2009 -/
+
+-- Art. 26(4) (point (1)(e)) in `SicknessProcedure`.
+#guard newVersionFrom (.art ⟨26, false⟩ (some (p 4))) false false ==
+  some SicknessProcedure.art26_4Date
+-- Arts. 65, 66(2) and 68(2) (point (1)(g) to (i)) and Art. 64 (point (3)) in `Reimbursements`.
+#guard newVersionFrom (.art ⟨65, false⟩ none) false false ==
+  some Reimbursements.amendmentApplication
+#guard newVersionFrom (.art ⟨66, false⟩ (some (p 2))) false false ==
+  some Reimbursements.amendmentApplication
+#guard newVersionFrom (.art ⟨64, false⟩ none) false false == some Reimbursements.art64Application
+-- Point (2) provisions of those modules are selected with `versionOn`, which switches on
+-- `reformDate`: Arts. 25(1), 31(2), 67(3) and 73.
+#guard [(25, 1), (31, 2), (67, 3), (73, 1)].all fun (a, q) =>
+  newVersionFrom (.art ⟨a, false⟩ (some (p q))) false false == some reformDate
+-- 1 May 2010 in `CoordinationPrinciples` (Art. 91 of the basic Regulation).
+#guard entryIntoForce == CoordinationPrinciples.generalApplication
 
 /-! ## Art. 97: dates of the new versions, and Luxembourg -/
 

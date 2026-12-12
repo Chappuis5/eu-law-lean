@@ -1,5 +1,6 @@
 import EuLawLean.Social.SocialSecurity
 import EuLawLean.Social.PensionProcedure
+import EuLawLean.Social.CoordinationPrinciples
 import EuLawLean.Time.Reg1182_71
 
 /-!
@@ -34,8 +35,9 @@ in force.
 
 This module reuses `MemberState`, `Version`, `versionOn`, `reformDate` and `art65Version` of
 `EuLawLean/Social/SocialSecurity.lean`, `entryIntoForce` of
-`EuLawLean/Social/PensionProcedure.lean` (Art. 94 is modelled there) and the working days of
-`EuLawLean/Time/Reg1182_71.lean`.
+`EuLawLean/Social/PensionProcedure.lean` (Art. 94 is modelled there), `rightsFrom` of
+`EuLawLean/Social/CoordinationPrinciples.lean` (Arts. 87 and 87b of the basic Regulation) and the
+working days of `EuLawLean/Time/Reg1182_71.lean`.
 
 ## What is modelled
 
@@ -110,8 +112,8 @@ Not modelled: Art. 87(5) (a permission to conclude agreements on labour-market r
 agreements of Annex 1 waiving the refund of the costs of checks, the content of the information
 and statistics of Arts. 89 and 91, the ECB rate itself and the rate to use when no rate is
 published on the day named by Decision H12 (paras. 3(b), 5 and 7 name the first day of a month),
-Decision H3 for operations before 28 February 2022, Art. 87, 87a(1) and 87b(2) and (4) to (7) of
-the basic Regulation (applied by Art. 93, modelled with that Regulation), the date on which an
+Decision H3 for operations before 28 February 2022, the rest of Arts. 87, 87a(1) and 87b of the
+basic Regulation (applied by Art. 93; see `CoordinationPrinciples`), the date on which an
 instrument referred to in Art. 96(1)(a) to (c) was repealed or amended on the basis of the
 implementing Regulation (an input), and the content of Annex 1, Annex 5 and Annex 6.
 -/
@@ -375,10 +377,12 @@ theorem luxembourg_later (q : Query) (pr : Bool) (d d' : Date)
     exact Nat.le_refl _
 
 /-- Agreement with `SocialSecurity.art65Version` (Art. 91, fourth paragraph, of the basic
-    Regulation): the same person gets the same version of Arts. 56 and 70 of the implementing
-    Regulation as of Art. 65 of the basic Regulation. -/
+    Regulation, selected by the date of the claim): on the day of the claim, the same person gets
+    the same version of Arts. 56 and 70 of the implementing Regulation as of Art. 65 of the basic
+    Regulation. -/
 theorem agrees_with_art65Version (u : UnemployedPerson) :
-    unemploymentVersion u.date (u.competent == .LU) u.luxembourgProlonged = art65Version u := by
+    unemploymentVersion u.claimDate (u.competent == .LU) u.luxembourgProlonged =
+      art65Version u := by
   unfold unemploymentVersion art65Version luxembourgLastDay
   cases u.luxembourgProlonged <;> simp
 
@@ -876,25 +880,20 @@ def art93 (d : Date) : List BasicTransitional :=
     that date. For a provision not listed, the date of the contingency. -/
 def rightFrom (q : Query) (contingency : Date) : Date :=
   match stageOf q with
-  | some s => if contingency < s.date then s.date else contingency
+  | some s => CoordinationPrinciples.rightsFrom s.date contingency
   | none => contingency
 
 /-- Art. 87b(1): no right under a listed provision before its date of application. -/
 theorem rightFrom_ge (q : Query) (s : Stage) (c : Date) (h : stageOf q = some s) :
     s.date ≤ rightFrom q c := by
-  unfold rightFrom
-  rw [h]
-  show s.date.toDays ≤ (if c < s.date then s.date else c).toDays
-  split
-  · exact Nat.le_refl _
-  · rename_i hc
-    have : ¬ c.toDays < s.date.toDays := hc
-    omega
+  simp only [rightFrom, h]
+  exact CoordinationPrinciples.rightsFrom_ge _ _
 
 /-- Art. 87b(3): a contingency before the date of application gives a right from that date. -/
 theorem rightFrom_earlier_contingency (q : Query) (s : Stage) (c : Date)
     (h : stageOf q = some s) (hc : c < s.date) : rightFrom q c = s.date := by
-  simp [rightFrom, h, hc]
+  simp only [rightFrom, h]
+  exact CoordinationPrinciples.contingency_before _ _ hc
 
 /-! ## Transitional provisions relating to unemployment benefits (Art. 94a) -/
 
@@ -955,6 +954,13 @@ theorem art94a_1_fixed (submitted d : Date) (lu pr : Bool) (h : submitted ≤ d)
   cases hv : unemploymentVersion submitted lu pr with
   | current => rfl
   | reformed => exact unemploymentVersion_mono submitted d lu pr h hv
+
+/-- Art. 94a(1) keeps, for the whole handling of the claim, the version of Art. 65 of the basic
+    Regulation that `SocialSecurity.art65Version` selects by the date of the claim. -/
+theorem art94a_1_agrees_with_art65Version (u : UnemployedPerson) (d : Date)
+    (h : u.claimDate ≤ d) :
+    art94a_1 u.claimDate d (u.competent == .LU) u.luxembourgProlonged = art65Version u := by
+  rw [art94a_1_fixed _ _ _ _ h, agrees_with_art65Version]
 
 /-- Art. 94a(2) and (3): the same for settlements, requests and contestations. -/
 theorem art94a_2_3_fixed (start d : Date) (h : start ≤ d) :
