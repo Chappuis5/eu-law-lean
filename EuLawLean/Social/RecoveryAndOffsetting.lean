@@ -78,8 +78,8 @@ where the minuend is known to be at least the subtrahend, or where the text give
 ## Not modelled
 
 Art. 72(3) eligibility of the body providing social welfare assistance to reclaim (an input);
-Art. 73(2) (benefits in kind are reimbursed under Arts. 66 to 68, which belong to another
-module); Art. 73(7) (agreements between Member States) and Art. 73(8) (detailed arrangements of
+Art. 73(2) (benefits in kind are reimbursed under Arts. 66 to 68, modelled with the
+postponement of Art. 67(3) in `EuLawLean/Social/Reimbursements.lean`); Art. 73(7) (agreements between Member States) and Art. 73(8) (detailed arrangements of
 the Administrative Commission); the calculation "in accordance with national law" of the excess
 of contributions refunded (new Art. 73(4)); interest. Cross-border recovery (Arts. 75 to 86a)
 is in `EuLawLean/Social/CrossBorderRecovery.lean`.
