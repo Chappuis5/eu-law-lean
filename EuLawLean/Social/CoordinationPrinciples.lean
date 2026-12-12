@@ -1505,10 +1505,10 @@ def unemploymentVersion (claim : Date) (lastCompetent : MemberState) (prolonged 
   if art65 && lastCompetent = .LU && decide (claim ≤ luxembourgLastDay prolonged) then .current
   else versionOn claim
 
-/-- Art. 87b(6): when the claim is dated on the date of the situation, the version agrees with
+/-- Art. 87b(6): the version for the date of the claim agrees with
     `SocialSecurity.art65Version`. -/
 theorem unemploymentVersion_eq_art65Version (u : UnemployedPerson) :
-    unemploymentVersion u.date u.competent u.luxembourgProlonged true = art65Version u := rfl
+    unemploymentVersion u.claimDate u.competent u.luxembourgProlonged true = art65Version u := rfl
 
 /-- Art. 87b(6): a claim made before 2 November 2028 stays under the old Chapter 6. -/
 theorem old_claim_old_version (claim : Date) (m : MemberState) (p a : Bool)
