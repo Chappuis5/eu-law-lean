@@ -562,6 +562,8 @@ import EuLawLean.Social.Whistleblowers
 import EuLawLean.Social.WhistleblowersTests
 import EuLawLean.Social.TemporaryAgencyWork
 import EuLawLean.Social.TemporaryAgencyWorkTests
+import EuLawLean.Social.AccidentsProcedure
+import EuLawLean.Social.AccidentsProcedureTests
 import EuLawLean.Social.TemporaryWorkersOSH
 import EuLawLean.Social.TemporaryWorkersOSHTests
 import EuLawLean.Social.ThirdCountryNationalsSS
