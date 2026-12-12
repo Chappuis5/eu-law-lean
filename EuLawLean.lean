@@ -723,6 +723,8 @@ import EuLawLean.Health.Cosmetics
 import EuLawLean.Health.CosmeticsTests
 import EuLawLean.Health.CrossBorderHealthcare
 import EuLawLean.Health.CrossBorderHealthcareTests
+import EuLawLean.Health.CrossBorderHealthcareRights
+import EuLawLean.Health.CrossBorderHealthcareRightsTests
 import EuLawLean.Health.CrossBorderThreats
 import EuLawLean.Health.CrossBorderThreatsTests
 import EuLawLean.Health.DrugPrecursors

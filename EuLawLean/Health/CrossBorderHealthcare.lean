@@ -115,11 +115,10 @@ conditions are met is an input here.
 * Art. 23: EEA EFTA States and Switzerland are in the shared type; they are not addressees.
   Incorporation of the Directive into the EEA Agreement is not checked here.
 
-Not modelled: Art. 2 (relationship list), Art. 7(2) (pensioners, Annex IV of 883/2004, and
-costs assumed by the State responsible under 883/2004), Art. 7(9), (11) (limits for overriding
-reasons), Art. 8(4) (rare diseases), Art. 9(5) (prior notification), Art. 10 (mutual assistance),
-Art. 11(2) to (4) (Commission measures), Art. 13 (rare diseases), Arts. 16 to 18 (committee and
-delegation).
+Modelled in `EuLawLean/Health/CrossBorderHealthcareRights.lean`: the choice between this
+Directive and Reg 883/2004 and the amounts under each (Arts. 2, 7(1), 8(3)), Art. 3(b) and the
+telemedicine case law, Art. 4(1), (3), Art. 7(2), (6), (7), (9) to (11), Art. 8(1), (4), (7),
+Art. 9(1), (2), (5), Art. 10, Art. 11(1) to (5), Art. 13 and Arts. 16 to 18.
 -/
 
 namespace EuLaw.Health.CrossBorderHealthcare
