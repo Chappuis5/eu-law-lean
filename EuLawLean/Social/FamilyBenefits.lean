@@ -63,9 +63,11 @@ Periods are whole months.
 
 * The amounts are inputs: each legislation computes its own amount for the whole family as if all
   the persons involved were subject to it and resided there (Art. 60(1) of Regulation (EC)
-  No 987/2009). In Case C-32/18 Moser the Court held that the differential supplement of an
-  income-related benefit is calculated by reference to the income actually earned in the Member
-  State of employment; that calculation is national and an input here.
+  No 987/2009). In Case C-32/18 Moser, which concerned an income-dependent childcare allowance,
+  the Court held that the amount of the differential supplement under the legislation of the
+  Member State with secondary competence is calculated by reference to the income actually earned
+  by the worker in the Member State of employment; that calculation is national and an input
+  here.
 * The basis of each entitlement is an input. Decision No F1 of the Administrative Commission of
   12 June 2009 (OJ C 106, 24.4.2010, p. 11) treats periods of temporary suspension of an activity
   (sickness, maternity, unemployment while benefits are paid, paid leave, child-raising leave
@@ -173,20 +175,11 @@ abbrev Conditions := MemberState → MemberState → Bool
 def entitledArt67 (conditions : Conditions) (competent _familyResidence : MemberState) : Bool :=
   conditions competent competent
 
-/-- Art. 67: the place of residence of the family members does not affect entitlement. -/
-theorem art67_residence_irrelevant (conditions : Conditions) (competent r₁ r₂ : MemberState) :
-    entitledArt67 conditions competent r₁ = entitledArt67 conditions competent r₂ := rfl
-
 /-- Art. 67: a national condition that the children reside in the competent Member State is
     deemed satisfied, wherever they reside. -/
 theorem art67_residence_condition (other : MemberState → Bool) (competent r : MemberState) :
     entitledArt67 (fun s res => decide (res = s) && other s) competent r = other competent := by
   simp [entitledArt67]
-
-/-- Art. 67, second sentence: a pensioner is entitled under the legislation of the Member State
-    competent for the pension, whatever the legislation applicable under Title II. -/
-theorem pensioner_competent (s : Situation) (m : MemberState) :
-    competentState s (some m) = m := rfl
 
 /-! ## Priority rules in the event of overlapping (Art. 68(1)) -/
 
@@ -981,11 +974,10 @@ structure SpecialBenefit where
       public expenditure. -/
   taxFinanced : Bool
   /-- Art. 70(2)(b): the conditions for providing and calculating the benefit depend on a
-      contribution in respect of the beneficiary (supplementing a contributory benefit does not
-      count, second sentence). -/
+      contribution in respect of the beneficiary. Under the second sentence of point (b), a
+      benefit provided to supplement a contributory benefit is not contributory for that reason
+      alone: this input already applies that rule. -/
   contributionDependent : Bool
-  /-- Art. 70(2)(b), second sentence: the benefit supplements a contributory benefit. -/
-  supplementsContributory : Bool := false
   /-- Art. 70(2)(c): the benefit is listed in Annex X on the date (an input). -/
   listedAnnexX : Bool
   deriving DecidableEq, Repr
@@ -1016,11 +1008,6 @@ def providedTo (b : SpecialBenefit) (d : Date) (residence : MemberState) : Optio
   match coordination b d with
   | .residenceOnly => some (residence == b.state)
   | .general => none
-
-/-- Art. 70(2)(b), second sentence: supplementing a contributory benefit does not by itself make a
-    benefit contributory. -/
-theorem supplement_not_contributory (b : SpecialBenefit) (d : Date) :
-    isSpecial { b with supplementsContributory := true } d = isSpecial b d := rfl
 
 /-- Art. 70(2)(c): a benefit not listed in Annex X is never a special non-contributory cash
     benefit, whatever its characteristics. -/

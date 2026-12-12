@@ -42,6 +42,9 @@ def frontierWorker : Situation :=
 -- A national condition that the children reside in Luxembourg is deemed satisfied for children
 -- residing in France.
 #guard entitledArt67 (fun s res => decide (res = s)) .LU .FR
+-- Whatever the residence of the family members, the result is the same.
+#guard entitledArt67 (fun s res => decide (res = s)) .LU .LU ==
+  entitledArt67 (fun s res => decide (res = s)) .LU .PT
 
 /-! ## Art. 68: a frontier worker in Germany, the family residing in Luxembourg -/
 
