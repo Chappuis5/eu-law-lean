@@ -554,6 +554,10 @@ import EuLawLean.Social.TransferOfUndertakings
 import EuLawLean.Social.TransferOfUndertakingsTests
 import EuLawLean.Social.Whistleblowers
 import EuLawLean.Social.WhistleblowersTests
+import EuLawLean.Social.RecoveryAndOffsetting
+import EuLawLean.Social.RecoveryAndOffsettingTests
+import EuLawLean.Social.CrossBorderRecovery
+import EuLawLean.Social.CrossBorderRecoveryTests
 import EuLawLean.Social.TemporaryAgencyWork
 import EuLawLean.Social.TemporaryAgencyWorkTests
 import EuLawLean.Social.TemporaryWorkersOSH

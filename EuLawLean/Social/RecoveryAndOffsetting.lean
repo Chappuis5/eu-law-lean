@@ -236,7 +236,8 @@ theorem offsetAmount_le_means (undue : Nat) (m : Means) :
 
 /-- Art. 72(1): larger arrears or ongoing payments never reduce the amount offset. -/
 theorem offsetAmount_mono (undue : Nat) (m m' : Means) (ha : m.arrears ≤ m'.arrears)
-    (ho : m.ongoingDeductible ≤ m'.ongoingDeductible) : offsetAmount undue m ≤ offsetAmount undue m' := by
+    (ho : m.ongoingDeductible ≤ m'.ongoingDeductible) :
+    offsetAmount undue m ≤ offsetAmount undue m' := by
   simp only [offsetAmount]
   omega
 
@@ -454,7 +455,8 @@ def settlementDue (v : Version) (nationalLimitBars : Bool) (procedure : Option D
 
 /-- New Art. 73(5): under the new version, national time limits make no difference. -/
 theorem nationalLimit_irrelevant (b b' : Bool) (procedure : Option Date) (claimDate : Date) :
-    settlementDue .reformed b procedure claimDate = settlementDue .reformed b' procedure claimDate :=
+    settlementDue .reformed b procedure claimDate =
+      settlementDue .reformed b' procedure claimDate :=
   rfl
 
 /-- New Art. 73(6): outside a procedure under Art. 5(5) or Art. 6(3), no age limit applies. -/

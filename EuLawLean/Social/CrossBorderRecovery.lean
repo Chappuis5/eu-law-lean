@@ -346,6 +346,12 @@ def recognitionDeadline (hol : List Date) (v : Version) (received : Date) : Opti
   | .current => some (periodEnd hol received (.months 3))
   | .reformed => none
 
+/-- Old Art. 79(2), second subparagraph: the requested Member State may not refuse to complete
+    the acceptance, recognition, supplementing or replacement where the instrument is properly
+    drawn up. New Art. 79(1): there is no such act to refuse. -/
+def mayRefuseRecognition (v : Version) (properlyDrawnUp : Bool) : Bool :=
+  v == .current && !properlyDrawnUp
+
 /-- New Art. 79(2): the contents of the uniform instrument permitting enforcement. -/
 structure UniformInstrument where
   /-- (a) identification of the person concerned or of the third party holding the assets. -/
