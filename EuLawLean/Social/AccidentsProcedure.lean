@@ -78,9 +78,13 @@ Assumptions (also stated at each definition):
   more than once. The Member States are taken in the order of their last exposure, so that an
   institution that has refused is not seized again.
 * Art. 37(1): "the institution to which the declaration or notification was sent, in accordance
-  with the procedure provided for in Article 36(2)" is read as the institution to which the
-  refusing institution forwarded it, the next one in the chain. In a chain of two institutions it
-  is also the last one (`informed_two_state_chain`).
+  with the procedure provided for in Article 36(2)" is read as the institution that holds the
+  declaration at the end of the procedure of Art. 36(2) and (3), the last one seized, which is
+  the one that grants the benefits (`informed_is_art38`). Only under that reading can the
+  institution informed of the appeal be one under whose legislation the person is entitled, as
+  para. 2 requires. The other reading, the institution to which the refusing institution itself
+  forwarded the declaration (`informedNext`), agrees in a chain of two institutions and differs
+  in longer chains (`readings_differ`).
 * Art. 37(2): "in such a way that overpayments are avoided" is read as a ceiling: the advance does
   not exceed the benefit under the legislation of the advancing institution nor the benefit that
   the refusing institution would probably owe.
@@ -260,10 +264,6 @@ def occursElsewhere (c : Case) : Bool := c.occurredIn != c.competent
 def declarationLegislation (c : Case) : Option MemberState :=
   if c.declarationExists then some c.competent else none
 
-/-- Art. 34(1): the provisions of the Member State of occurrence remain applicable, without
-    prejudice to the declaration under the competent legislation. -/
-def occurrenceRulesRemain (_c : Case) : Bool := true
-
 /-- Art. 34(3): a person may be appointed by the competent institution to conduct an inquiry in
     the Member State of an accident while travelling to or from work, where an inquiry is
     necessary there to determine any entitlement to benefits. -/
@@ -312,13 +312,11 @@ structure ReportFees where
   chargedTo : Party
   deriving DecidableEq, Repr
 
-/-- Art. 34(4), second sentence. -/
+/-- Art. 34(4), second sentence: the fees are paid at the rate of the institution of the place of
+    residence or stay, whatever the competent institution would pay, and that institution is not
+    the one that bears them. -/
 def reportFees : ReportFees :=
   { paidBy := .residenceOrStay, rateOf := .residenceOrStay, chargedTo := .competent }
-
-/-- Art. 34(4): the amount of the fees for a report, at the rate of the institution of the place
-    of residence or stay (`residenceRate`), whatever the competent institution would pay. -/
-def reportFeeAmount (residenceRate _competentRate : Nat) : Nat := residenceRate
 
 /-- Art. 34(1): the declaration follows the competent legislation and is addressed to the
     competent institution, wherever the accident occurs. -/
@@ -348,9 +346,6 @@ theorem art35_without_delay (c : Case) (n : Notice) (h : n ∈ art35Notices c) :
     simp
   · rcases h with h | h <;> subst h <;> simp
   · rcases h with h | h <;> subst h <;> simp
-
-/-- Art. 34(4): the institution that pays the fees does not bear them. -/
-theorem fees_not_borne_by_payer : reportFees.paidBy ≠ reportFees.chargedTo := by decide
 
 /-! ## Disputes about the occupational nature (Art. 35) -/
 
@@ -558,7 +553,9 @@ theorem filter_dedup (p : MemberState → Bool) :
     satisfied. `history` lists, in chronological order, the Member States under whose legislation
     the person pursued an activity likely to cause the disease; `satisfied` says whether the
     conditions of each legislation are met (national law, including the grounds of Art. 36(2):
-    no activity that caused the disease there, occupational nature not recognised). -/
+    no activity that caused the disease there, occupational nature not recognised). Art. 38 of
+    the basic Regulation is not modelled here; this one-line restatement serves only to compare
+    the procedure of Art. 36 with it. -/
 def art38State (history : List MemberState) (satisfied : MemberState → Bool) :
     Option MemberState :=
   (history.filter satisfied).getLast?
@@ -706,11 +703,18 @@ def nextAfter : List MemberState → MemberState → Option MemberState
   | _, _ => none
 
 /-- Art. 37(1): in the event of an appeal against a decision to refuse benefits taken by the
-    institution of `refusing`, the institution that it informs of the appeal, and later of the
-    final decision: the institution to which it sent the declaration under Art. 36(2), the next
-    one in the chain (assumption). -/
+    institution of `refusing`, one of the institutions seized under Art. 36 that refused, the
+    institution that it informs of the appeal, and later of the final decision: the institution
+    that holds the declaration at the end of the procedure of Art. 36(2) and (3), the last one
+    seized (assumption). `none`: `refusing` is not an institution of the chain other than the
+    last one. -/
 def informedOfAppeal (chain : List MemberState) (refusing : MemberState) :
     Option MemberState :=
+  if refusing ∈ chain.dropLast then chain.getLast? else none
+
+/-- Art. 37(1), the other reading: the institution to which the refusing institution itself
+    forwarded the declaration under Art. 36(2), the next one in the chain. -/
+def informedNext (chain : List MemberState) (refusing : MemberState) : Option MemberState :=
   nextAfter chain refusing
 
 /-- Art. 37(2): the institution that makes the advance payments: the informed institution, where
@@ -781,18 +785,44 @@ theorem nextAfter_mem : ∀ (l : List MemberState) (r s : MemberState),
       simp [h]
     · exact List.mem_cons_of_mem a (nextAfter_mem (b :: l) r s h)
 
-/-- Art. 37(1): the institution informed of the appeal is one of the institutions seized under
-    Art. 36. -/
-theorem informed_in_chain (c : List MemberState) (r s : MemberState)
-    (h : informedOfAppeal c r = some s) : s ∈ c :=
+/-- Art. 37(1): the institution informed of the appeal is the last one seized under Art. 36. -/
+theorem informed_is_last (c : List MemberState) (r s : MemberState)
+    (h : informedOfAppeal c r = some s) : c.getLast? = some s := by
+  unfold informedOfAppeal at h
+  split at h
+  · exact h
+  · simp at h
+
+/-- Art. 37(1) with Art. 36 and Art. 38 of the basic Regulation: the institution informed of the
+    appeal is the institution of the Member State designated by Art. 38, the one that grants the
+    benefits. -/
+theorem informed_is_art38 (history : List MemberState) (satisfied : MemberState → Bool)
+    (r s t : MemberState) (hi : informedOfAppeal (chain history satisfied) r = some s)
+    (ht : art38State history satisfied = some t) : s = t := by
+  have h1 := informed_is_last _ r s hi
+  rw [chain_ends_art38 history satisfied t ht] at h1
+  exact (Option.some.inj h1).symm
+
+/-- Art. 37(1), under the other reading, the institution informed is also one of those seized. -/
+theorem informedNext_in_chain (c : List MemberState) (r s : MemberState)
+    (h : informedNext c r = some s) : s ∈ c :=
   nextAfter_mem c r s h
 
-/-- Art. 37(1): in a chain of two institutions, the institution informed of an appeal against
-    the refusal of the first is also the last one seized, so that both readings of "the
-    institution to which the declaration or notification was sent" agree. -/
-theorem informed_two_state_chain (a b : MemberState) :
-    informedOfAppeal [a, b] a = some b ∧ [a, b].getLast? = some b := by
-  simp [informedOfAppeal, nextAfter]
+/-- Art. 37(1): in a chain of two institutions, both readings designate the second one. -/
+theorem readings_agree_two (a b : MemberState) :
+    informedOfAppeal [a, b] a = some b ∧ informedNext [a, b] a = some b := by
+  simp [informedOfAppeal, informedNext, nextAfter]
+
+/-- Art. 37(1): in a longer chain the readings differ. Exposure in Italy, then Germany, then
+    France, with the conditions satisfied only in Italy: the declaration goes from France to
+    Germany to Italy. On an appeal against the French refusal, the default reading informs Italy,
+    which grants the benefits; the other informs Germany, which refused, so that no advance
+    payments could be made under para. 2. -/
+theorem readings_differ :
+    chain [.IT, .DE, .FR] (fun s => s == .IT) = [.FR, .DE, .IT] ∧
+      informedOfAppeal [.FR, .DE, .IT] .FR = some .IT ∧
+      informedNext [.FR, .DE, .IT] .FR = some .DE := by
+  decide
 
 /-- Art. 37(2): no advance payments where the person is not entitled under the legislation of
     the informed institution. -/
@@ -991,14 +1021,12 @@ structure CivilServantCover where
 
 /-- Art. 41(1): the provisions of Title III, Chapter 2, of the basic Regulation on benefits in
     kind apply to such a person only to the extent specified in Annex 2; Part C, which lists the
-    scheme as not covered, leaves none of them applicable. -/
+    scheme as not covered, leaves none of them applicable. Art. 41(2) with Art. 32(2), second
+    subparagraph: the institution of another Member State does not, on those grounds alone,
+    become responsible for bearing the costs of benefits in kind or in cash provided to the person
+    or the family members. -/
 def chapter2InKindApplies (c : CivilServantCover) : Bool :=
   !(c.solelySpecialScheme && annex2C.contains c.state)
-
-/-- Art. 41(2) with Art. 32(2), second subparagraph: the institution of another Member State
-    does not, on those grounds alone, become responsible for bearing the costs of benefits in kind
-    or in cash provided to the person or the family members. -/
-def otherInstitutionBecomesResponsible (_c : CivilServantCover) : Bool := false
 
 /-- Art. 41(2) with Art. 32(3): such a person residing in a Member State where the right to
     benefits in kind is not subject to conditions of insurance or activity is liable to pay the

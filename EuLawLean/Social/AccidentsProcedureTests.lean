@@ -55,10 +55,10 @@ def commute : Case :=
 #guard art33Notices commute == [⟨.residenceOrStay, .competent, .specialBenefits, .withoutDelay⟩]
 -- The same accident in France: Art. 34 does not apply.
 #guard art34Notices { commute with occurredIn := .FR } == []
--- Art. 34(4): a report billed 80 at the Belgian rate costs 80, even if the French rate is 120;
--- the Belgian institution pays and the French institution bears it.
-#guard reportFeeAmount 80 120 == 80
-#guard reportFees.paidBy == .residenceOrStay && reportFees.chargedTo == .competent
+-- Art. 34(4): the Belgian institution pays the fees of the report at its own rate and the
+-- French institution bears them.
+#guard reportFees.paidBy == .residenceOrStay && reportFees.rateOf == .residenceOrStay
+#guard reportFees.chargedTo == .competent
 
 /-! ## Art. 35: dispute about the occupational nature -/
 
@@ -123,9 +123,18 @@ def deIt : MemberState → Bool := fun s => s == .DE || s == .IT
 -- declaration; the person is entitled under German legislation, so Germany pays advances.
 #guard informedOfAppeal (chain miner deIt) .FR == some .DE
 #guard advancingInstitution (chain miner deIt) .FR deIt == some .DE
+-- Only Italy recognises the disease: France and Germany refuse, Italy grants. On an appeal
+-- against the French refusal, France informs Italy, which pays the advances.
+#guard chain miner (fun s => s == .IT) == [.FR, .DE, .IT]
+#guard informedOfAppeal [.FR, .DE, .IT] .FR == some .IT
+#guard advancingInstitution [.FR, .DE, .IT] .FR (fun s => s == .IT) == some .IT
+-- The other reading of para. 1 would inform Germany, which refused: no advances.
+#guard informedNext [.FR, .DE, .IT] .FR == some .DE
+-- No appeal procedure against the institution that grants the benefits.
+#guard informedOfAppeal [.FR, .DE] .DE == none
 -- No advances where the person is not entitled under the legislation of the informed
--- institution.
-#guard advancingInstitution [.FR, .DE, .IT] .FR (fun s => s == .IT) == none
+-- institution (here no legislation is satisfied and the chain ends in Italy).
+#guard advancingInstitution [.FR, .DE, .IT] .FR (fun _ => false) == none
 -- Ceiling: German benefit 1500, probable French benefit 1300 after consultation: at most 1300.
 #guard advanceCeiling 1500 1300 == 1300
 -- The appeal succeeds: France owes 4500 of arrears. Germany advanced 3000 and is reimbursed in
@@ -201,7 +210,6 @@ def beamter : CivilServantCover :=
 
 #guard !chapter2InKindApplies beamter
 #guard liableForFullCosts beamter
-#guard !otherInstitutionBecomesResponsible beamter
 -- Also covered by the general scheme: Chapter 2 applies.
 #guard chapter2InKindApplies { beamter with solelySpecialScheme := false }
 -- A Spanish civil servant: Annex 2, Part C lists no Spanish scheme.
