@@ -656,6 +656,9 @@ inductive Unemployment where
     one. -/
 structure UnemployedPerson where
   date : Date
+  /-- The date on which the claim for unemployment benefits was submitted (by default the date
+      of the situation). It selects the version of Title III, Chapter 6 (Art. 87b(6)). -/
+  claimDate : Date := date
   residence : MemberState
   /-- The competent Member State during the last activity. -/
   competent : MemberState
@@ -680,12 +683,16 @@ structure UnemployedPerson where
   luxembourgProlonged : Bool := false
   deriving Repr
 
-/-- Art. 91, fourth paragraph: the version of Art. 65 applicable to the person (Luxembourg keeps
-    the old Art. 65 until 2 November 2031, or 2 November 2033 if prolonged). -/
+/-- Art. 91, third and fourth paragraphs, and Art. 87b(6): the version of Art. 65 applicable to
+    the person, selected by the date of the claim. Title III, Chapter 6, in the version in force
+    before 1 November 2026, continues to apply to benefits claimed before the relevant date of
+    application: 2 November 2028, or, for persons for whom Luxembourg was the competent Member
+    State during their last activity, the end of the Luxembourg period (2 November 2031, or
+    2 November 2033 if prolonged). -/
 def art65Version (u : UnemployedPerson) : Version :=
   if u.competent = .LU &&
-      decide (u.date ≤ (if u.luxembourgProlonged then ⟨2033, 11, 2⟩ else ⟨2031, 11, 2⟩))
-  then .current else versionOn u.date
+      decide (u.claimDate ≤ (if u.luxembourgProlonged then ⟨2033, 11, 2⟩ else ⟨2031, 11, 2⟩))
+  then .current else versionOn u.claimDate
 
 /-- Art. 65(2)(c), new: 22 weeks. -/
 def frontierWeeks : Nat := 22
@@ -714,6 +721,11 @@ def reimbursementMonths (u : UnemployedPerson) : Nat :=
   if art65Version u = .current && u.kind == .wholly && unemploymentState u != u.competent then
     if 12 ≤ u.monthsInLast24 then 5 else 3
   else 0
+
+/-- Art. 87b(6): the version of Art. 65 depends on the date of the claim, not on the date of the
+    situation; benefits claimed before the reform keep the previous text afterwards. -/
+theorem art65Version_claimDate (u : UnemployedPerson) (d : Date) :
+    art65Version { u with date := d } = art65Version u := rfl
 
 /-- Art. 65(1): partially or intermittently unemployed persons are paid by the competent
     Member State, in both versions. -/
