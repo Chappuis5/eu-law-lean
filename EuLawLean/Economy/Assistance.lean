@@ -1061,4 +1061,9 @@ def art35ExaminationProcedure : Bool := true
 /-- Art. 35(2) of 32021R0241: no provision that a missing opinion bars adoption. -/
 def art35NoOpinionBars : Bool := false
 
+/-! ### Art. 11 of 32002R0332: repeal -/
+
+/-- Art. 11 of 32002R0332: Regulation (EEC) No 1969/88 is repealed. -/
+def art11Repealed : String := "Regulation (EEC) No 1969/88"
+
 end EuLaw.Economy.Assistance

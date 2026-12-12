@@ -734,4 +734,9 @@ def art129EntryIntoForce : EuLaw.Time.Date := ⟨2001, 12, 18⟩
     individuals are reached through the national measures. -/
 def art130Addressees : List String := ["Member States"]
 
+/-! ### Art. 88 of 32004R0726: repeal -/
+
+/-- Art. 88 of 32004R0726: Regulation (EEC) No 2309/93/EC is repealed. -/
+def art88Repealed : String := "Regulation (EEC) No 2309/93/EC"
+
 end EuLaw.Health.AdvancedTherapies

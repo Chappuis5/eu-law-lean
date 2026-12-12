@@ -57,4 +57,9 @@ def Flight.intraEU (f : Flight) : Bool :=
 /-- Art. 19 of 32004R0261: entry into force on 17 February 2005, that is 17 February 2005. -/
 def art19EntryIntoForce : EuLaw.Time.Date := ⟨2005, 2, 17⟩
 
+/-! ### Art. 18 of 32004R0261: repeal -/
+
+/-- Art. 18 of 32004R0261: Regulation (EEC) No 295/91 is repealed. -/
+def art18Repealed : String := "Regulation (EEC) No 295/91"
+
 end EuLaw.AirPassenger

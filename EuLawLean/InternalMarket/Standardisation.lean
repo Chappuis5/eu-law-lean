@@ -1101,4 +1101,13 @@ theorem nonvacuous :
     witnessHarmonised.kind = .harmonisedStandard ∧ mayIdentify witnessConsortiumSpec {} = true := by
   decide
 
+/-! ### Art. 29 of 32012R1025: repeal -/
+
+/-- Art. 29 of 32012R1025: Decision No 1673/2006/EC and Decision 87/95/EEC are repealed. -/
+def art29Repealed : String := "Decision No 1673/2006/EC and Decision 87/95/EEC"
+
+/-- Art. 29 of 32012R1025: references to the repealed act are read as references to this act, in
+    accordance with the correlation table in Annex IV. -/
+def art29CorrelationAnnex : String := "Annex IV"
+
 end EuLaw.InternalMarket.Standardisation

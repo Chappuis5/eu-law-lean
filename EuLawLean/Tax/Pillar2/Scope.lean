@@ -320,4 +320,8 @@ def art58Publication : EuLaw.Time.Date := ⟨2022, 12, 22⟩
 /-- Art. 58 of 32022L2523: entry into force on the day following its publication, that is 23 December 2022. -/
 def art58EntryIntoForce : EuLaw.Time.Date := ⟨2022, 12, 23⟩
 
+/-- Art. 59 of 32022L2523: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art59Addressees : List String := ["Member States"]
+
 end EuLaw.Tax.Pillar2

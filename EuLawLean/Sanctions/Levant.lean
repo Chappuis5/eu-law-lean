@@ -1091,4 +1091,25 @@ def art37Publication : EuLaw.Time.Date := ⟨2012, 1, 19⟩
 /-- Art. 37 of 32012R0036: entry into force on the day of its publication, that is 19 January 2012. -/
 def art37EntryIntoForce : EuLaw.Time.Date := ⟨2012, 1, 19⟩
 
+/-! ### Art. 8 of 32006R1412: entry into force -/
+
+/-- Art. 8 of 32006R1412: publication in the Official Journal on 27 September 2006. -/
+def art8Publication : EuLaw.Time.Date := ⟨2006, 9, 27⟩
+
+/-- Art. 8 of 32006R1412: entry into force on the day of its publication, that is 27 September 2006. -/
+def art8EntryIntoForce : EuLaw.Time.Date := ⟨2006, 9, 27⟩
+
+/-! ### Art. 11 of 32006R0305: entry into force -/
+
+/-- Art. 11 of 32006R0305: publication in the Official Journal on 22 February 2006. -/
+def art11Publication : EuLaw.Time.Date := ⟨2006, 2, 22⟩
+
+/-- Art. 11 of 32006R0305: entry into force on the day of its publication, that is 22 February 2006. -/
+def art11EntryIntoForce : EuLaw.Time.Date := ⟨2006, 2, 22⟩
+
+/-! ### Art. 36 of 32012R0036: repeal -/
+
+/-- Art. 36 of 32012R0036: Regulation (EU) No 442/2011 is repealed. -/
+def art36Repealed : String := "Regulation (EU) No 442/2011"
+
 end EuLaw.Sanctions.Levant

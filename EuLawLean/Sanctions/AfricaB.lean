@@ -931,4 +931,9 @@ def art16Publication32017R1770 : EuLaw.Time.Date := ⟨2017, 9, 29⟩
 /-- Art. 16 of 32017R1770: entry into force on the day following its publication, that is 30 September 2017. -/
 def art16EntryIntoForce32017R1770 : EuLaw.Time.Date := ⟨2017, 9, 30⟩
 
+/-! ### Art. 27 of 32015R0735: repeal -/
+
+/-- Art. 27 of 32015R0735: Regulation (EU) No 748/2014 is repealed. -/
+def art27Repealed : String := "Regulation (EU) No 748/2014"
+
 end EuLaw.Sanctions.AfricaB

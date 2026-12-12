@@ -623,4 +623,12 @@ def art30EntryIntoForce : EuLaw.Time.Date := ⟨2011, 3, 11⟩
     individuals are reached through the national measures. -/
 def art31Addressees : List String := ["Member States"]
 
+/-! ### Art. 28 of 32011L0016: repeal -/
+
+/-- Art. 28 of 32011L0016: Directive 77/799/EEC is repealed with effect from 1 January 2013; references to the repealed act are read as references to this act. -/
+def art28Repealed : String := "Directive 77/799/EEC"
+
+/-- Art. 28 of 32011L0016: the repeal takes effect on 1 January 2013. -/
+def art28RepealEffective : EuLaw.Time.Date := ⟨2013, 1, 1⟩
+
 end EuLaw.Tax.DAC.DAC6

@@ -797,4 +797,17 @@ def art11ExaminationProcedure : Bool := true
 /-- Art. 11(2) of 32007R0862: no provision that a missing opinion bars adoption. -/
 def art11NoOpinionBars : Bool := false
 
+/-! ### Art. 13 of 32007R0862: repeal -/
+
+/-- Art. 13 of 32007R0862: Regulation (EEC) No 311/76 is repealed. -/
+def art13Repealed : String := "Regulation (EEC) No 311/76"
+
+/-! ### Art. 14 of 32007R0862: entry into force -/
+
+/-- Art. 14 of 32007R0862: publication in the Official Journal on 31 July 2007. -/
+def art14Publication : EuLaw.Time.Date := ⟨2007, 7, 31⟩
+
+/-- Art. 14 of 32007R0862: entry into force on the twentieth day following its publication, that is 20 August 2007. -/
+def art14EntryIntoForce : EuLaw.Time.Date := ⟨2007, 8, 20⟩
+
 end EuLaw.Statistics.Migration

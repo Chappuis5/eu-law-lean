@@ -672,4 +672,8 @@ def Clause.void : Clause → Bool
     this Directive. -/
 theorem art15_scope : Clause.excludesOptionalException.void = false := rfl
 
+/-- Art. 17 of 31996L0009: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art17Addressees : List String := ["Member States"]
+
 end EuLaw.Copyright.Databases

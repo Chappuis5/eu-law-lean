@@ -1311,4 +1311,12 @@ def art18FinalPublication : EuLaw.Time.Date := ⟨2014, 3, 17⟩
 /-- Art. 18 of 32014R0269: entry into force on the day of its publication, that is 17 March 2014. -/
 def art18FinalEntryIntoForce : EuLaw.Time.Date := ⟨2014, 3, 17⟩
 
+/-! ### Art. 12 of 32005R1183: entry into force -/
+
+/-- Art. 12 of 32005R1183: publication in the Official Journal on 23 July 2005. -/
+def art12Publication : EuLaw.Time.Date := ⟨2005, 7, 23⟩
+
+/-- Art. 12 of 32005R1183: entry into force on the day of its publication, that is 23 July 2005. -/
+def art12EntryIntoForce : EuLaw.Time.Date := ⟨2005, 7, 23⟩
+
 end EuLaw.Sanctions.AfricaA

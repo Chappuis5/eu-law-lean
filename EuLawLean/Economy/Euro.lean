@@ -1112,4 +1112,12 @@ def art17EntryIntoForce32021R0840 : EuLaw.Time.Date := ⟨2021, 5, 27⟩
 /-- Art. 17 of 32021R0840: it applies from 1 January 2021. -/
 def art17Application : EuLaw.Time.Date := ⟨2021, 1, 1⟩
 
+/-! ### Art. 15 of 32021R0840: repeal -/
+
+/-- Art. 15 of 32021R0840: Regulation (EU) No 331/2014 is repealed with effect from 1 January 2021. -/
+def art15Repealed : String := "Regulation (EU) No 331/2014"
+
+/-- Art. 15 of 32021R0840: the repeal takes effect on 1 January 2021. -/
+def art15RepealEffective : EuLaw.Time.Date := ⟨2021, 1, 1⟩
+
 end EuLaw.Economy.Euro

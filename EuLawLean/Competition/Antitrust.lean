@@ -398,4 +398,15 @@ theorem informedInTime_earlier {a b adoption : Date} (h : a ≤ b)
   simp only [informedInTime, decide_eq_true_eq] at *
   omega
 
+/-! ### Art. 45 of 32003R0001: entry into force -/
+
+/-- Art. 45 of 32003R0001: publication in the Official Journal on 4 January 2003. -/
+def art45Publication : EuLaw.Time.Date := ⟨2003, 1, 4⟩
+
+/-- Art. 45 of 32003R0001: entry into force on the twentieth day following its publication, that is 24 January 2003. -/
+def art45EntryIntoForce : EuLaw.Time.Date := ⟨2003, 1, 24⟩
+
+/-- Art. 45 of 32003R0001: it applies from 1 May 2004. -/
+def art45Application : EuLaw.Time.Date := ⟨2004, 5, 1⟩
+
 end EuLaw.Competition.Antitrust

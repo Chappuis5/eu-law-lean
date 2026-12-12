@@ -198,4 +198,13 @@ def mayTerminateWithoutPenalty (holidays : List Date) (kind : ContractKind) (ins
     decide (requestReceived ≤ noticeGiven) &&
     decide (noticeGiven.toDays ≤ periodEnd holidays requestReceived (.days 14))
 
+/-! ### Art. 18 of 32008L0122: repeal -/
+
+/-- Art. 18 of 32008L0122: Directive 94/47/EC is repealed. -/
+def art18Repealed : String := "Directive 94/47/EC"
+
+/-- Art. 18 of 32008L0122: references to the repealed act are read as references to this act, in
+    accordance with the correlation table in Annex VI. -/
+def art18CorrelationAnnex : String := "Annex VI"
+
 end EuLaw.Consumer.Timeshare

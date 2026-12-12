@@ -1874,4 +1874,9 @@ def art51Publication : EuLaw.Time.Date := ⟨2012, 3, 24⟩
 /-- Art. 51 of 32012R0267: entry into force on the day of its publication, that is 24 March 2012. -/
 def art51EntryIntoForce : EuLaw.Time.Date := ⟨2012, 3, 24⟩
 
+/-! ### Art. 25 of 32016R0044: repeal -/
+
+/-- Art. 25 of 32016R0044: Regulation (EU) No 204/2011 is repealed. -/
+def art25Repealed : String := "Regulation (EU) No 204/2011"
+
 end EuLaw.Sanctions.IranMilitary

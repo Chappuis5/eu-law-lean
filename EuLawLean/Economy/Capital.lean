@@ -1151,4 +1151,17 @@ def art12Publication31996R2271 : EuLaw.Time.Date := ⟨1996, 11, 29⟩
 /-- Art. 12 of 31996R2271: entry into force on the day of its publication, that is 29 November 1996. -/
 def art12EntryIntoForce31996R2271 : EuLaw.Time.Date := ⟨1996, 11, 29⟩
 
+/-! ### Art. 17 of 32003R1210: repeal -/
+
+/-- Art. 17 of 32003R1210: Regulation (EC) No 2465/96 is repealed. -/
+def art17Repealed : String := "Regulation (EC) No 2465/96"
+
+/-! ### Art. 9 of 31988L0361: repeal -/
+
+/-- Art. 9 of 31988L0361: The First Directive of 11 May 1960 and Directive 72/156/EEC are repealed with effect from 1 July 1990. -/
+def art9Repealed : String := "The First Directive of 11 May 1960 and Directive 72/156/EEC"
+
+/-- Art. 9 of 31988L0361: the repeal takes effect on 1 July 1990. -/
+def art9RepealEffective : EuLaw.Time.Date := ⟨1990, 7, 1⟩
+
 end EuLaw.Economy

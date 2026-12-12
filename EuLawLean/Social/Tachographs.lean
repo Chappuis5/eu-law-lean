@@ -557,4 +557,9 @@ theorem witness :
       mayUse ⟨1, ⟨2024, 1, 15⟩, ⟨2029, 1, 14⟩, false, false⟩ 1 ⟨2026, 3, 2⟩ = true ∧
       mustProduce ⟨2026, 3, 2⟩ ⟨2026, 1, 5⟩ = true := by decide
 
+/-! ### Art. 47 of 32014R0165: repeal -/
+
+/-- Art. 47 of 32014R0165: Regulation (EEC) No 3821/85 is repealed. -/
+def art47Repealed : String := "Regulation (EEC) No 3821/85"
+
 end EuLaw.Social.Tachographs

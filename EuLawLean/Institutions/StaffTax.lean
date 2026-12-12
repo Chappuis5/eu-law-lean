@@ -553,4 +553,9 @@ theorem sample_taxed :
         < 4500 * taxable 10000 sampleOfficial := by
   decide
 
+/-! ### Art. 14 of 31968R0260: repeal -/
+
+/-- Art. 14 of 31968R0260: Regulation No 32 (EEC), 12 (EAEC) is repealed. -/
+def art14Repealed : String := "Regulation No 32 (EEC), 12 (EAEC)"
+
 end EuLaw.Institutions.StaffTax

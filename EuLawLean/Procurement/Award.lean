@@ -211,4 +211,16 @@ def art93EntryIntoForce : EuLaw.Time.Date := ⟨2014, 4, 17⟩
     individuals are reached through the national measures. -/
 def art94Addressees : List String := ["Member States"]
 
+/-! ### Art. 91 of 32014L0024: repeal -/
+
+/-- Art. 91 of 32014L0024: Directive 2004/18/EC is repealed with effect from 18 April 2016. -/
+def art91Repealed : String := "Directive 2004/18/EC"
+
+/-- Art. 91 of 32014L0024: the repeal takes effect on 18 April 2016. -/
+def art91RepealEffective : EuLaw.Time.Date := ⟨2016, 4, 18⟩
+
+/-- Art. 91 of 32014L0024: references to the repealed act are read as references to this act, in
+    accordance with the correlation table in Annex XV. -/
+def art91CorrelationAnnex : String := "Annex XV"
+
 end EuLaw.Procurement.Award

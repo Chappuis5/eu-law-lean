@@ -1054,4 +1054,9 @@ def art19Publication : EuLaw.Time.Date := ⟨2016, 9, 21⟩
 /-- Art. 19 of 32016R1686: entry into force on the day following its publication, that is 22 September 2016. -/
 def art19EntryIntoForce : EuLaw.Time.Date := ⟨2016, 9, 22⟩
 
+/-! ### Art. 12 of 32002R0881: repeal -/
+
+/-- Art. 12 of 32002R0881: Regulation (EC) No 467/2001 is repealed. -/
+def art12Repealed : String := "Regulation (EC) No 467/2001"
+
 end EuLaw.Sanctions.Terrorism

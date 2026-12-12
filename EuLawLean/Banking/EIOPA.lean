@@ -656,4 +656,12 @@ theorem board_deadline_after_appeal_deadline (hol : List Date) {s l : Date} (hs 
 /-- Art. 60(3): an appeal has no suspensive effect unless the Board of Appeal suspends. -/
 def contestedDecisionApplies (boardSuspends : Bool) : Bool := !boardSuspends
 
+/-! ### Art. 80 of 32010R1094: repeal -/
+
+/-- Art. 80 of 32010R1094: Commission Decision 2009/79/EC (establishing CEIOPS) is repealed with effect from 1 January 2011. -/
+def art80Repealed : String := "Commission Decision 2009/79/EC (establishing CEIOPS)"
+
+/-- Art. 80 of 32010R1094: the repeal takes effect on 1 January 2011. -/
+def art80RepealEffective : EuLaw.Time.Date := ⟨2011, 1, 1⟩
+
 end EuLaw.Banking.EIOPA

@@ -896,4 +896,15 @@ def commissionHolidays2026 : List Date :=
    ⟨2026, 12, 24⟩, ⟨2026, 12, 25⟩, ⟨2026, 12, 28⟩, ⟨2026, 12, 29⟩, ⟨2026, 12, 30⟩,
    ⟨2026, 12, 31⟩, ⟨2027, 1, 1⟩]
 
+/-! ### Art. 19 of 32001R1049: entry into force -/
+
+/-- Art. 19 of 32001R1049: publication in the Official Journal on 31 May 2001. -/
+def art19Publication : EuLaw.Time.Date := ⟨2001, 5, 31⟩
+
+/-- Art. 19 of 32001R1049: entry into force on the third day following its publication, that is 3 June 2001. -/
+def art19EntryIntoForce : EuLaw.Time.Date := ⟨2001, 6, 3⟩
+
+/-- Art. 19 of 32001R1049: it applies from 3 December 2001. -/
+def art19Application : EuLaw.Time.Date := ⟨2001, 12, 3⟩
+
 end EuLaw.Institutions.AccessToDocuments

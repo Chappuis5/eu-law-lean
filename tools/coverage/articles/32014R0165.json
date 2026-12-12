@@ -52,7 +52,8 @@
     ],
     "covered": [
       "27",
-      "36"
+      "36",
+      "47"
     ],
     "note": "Exemptions under Arts. 13 and 14 of 561/2006 and qualitative duties are Boolean inputs; Art. 3(4a) read as ending on 18 August 2025; type-approval, workshops and enforcement not modelled",
     "partly": [

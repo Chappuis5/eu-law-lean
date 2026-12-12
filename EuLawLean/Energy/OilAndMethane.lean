@@ -1043,4 +1043,20 @@ def art11EntryIntoForce : EuLaw.Time.Date := ⟨2009, 10, 31⟩
     individuals are reached through the national measures. -/
 def art12Addressees : List String := ["Member States"]
 
+/-! ### Art. 24 of 32009L0119: repeal -/
+
+/-- Art. 24 of 32009L0119: Directive 73/238/EEC, Directive 2006/67/EC and Decision 68/416/EEC are repealed with effect from 31 December 2012; references to the repealed act are read as references to this act. -/
+def art24Repealed : String := "Directive 73/238/EEC, Directive 2006/67/EC and Decision 68/416/EEC"
+
+/-- Art. 24 of 32009L0119: the repeal takes effect on 31 December 2012. -/
+def art24RepealEffective : EuLaw.Time.Date := ⟨2012, 12, 31⟩
+
+/-! ### Art. 26 of 32009L0119: entry into force -/
+
+/-- Art. 26 of 32009L0119: publication in the Official Journal on 9 October 2009. -/
+def art26Publication : EuLaw.Time.Date := ⟨2009, 10, 9⟩
+
+/-- Art. 26 of 32009L0119: entry into force on the twentieth day following its publication, that is 29 October 2009. -/
+def art26EntryIntoForce : EuLaw.Time.Date := ⟨2009, 10, 29⟩
+
 end EuLaw.Energy.OilAndMethane

@@ -788,4 +788,9 @@ def addressedToMemberStates : Bool := true
 
 end SkilledEmployment
 
+/-! ### Art. 18 of 32021R0948: repeal -/
+
+/-- Art. 18 of 32021R0948: Regulation (Euratom) No 237/2014 is repealed. -/
+def art18Repealed : String := "Regulation (Euratom) No 237/2014"
+
 end EuLaw.Nuclear.Safety

@@ -624,4 +624,9 @@ def oldRegimeApplies (underOldRegulation feeMatter : Bool) (expiry today : Date)
 theorem fees_new_regime (u : Bool) (e t : Date) : oldRegimeApplies u true e t = false := by
   simp [oldRegimeApplies]
 
+/-! ### Art. 18 of 32010R0066: repeal -/
+
+/-- Art. 18 of 32010R0066: Regulation (EC) No 1980/2000 is repealed. -/
+def art18Repealed : String := "Regulation (EC) No 1980/2000"
+
 end EuLaw.Environment.Ecolabel

@@ -897,4 +897,9 @@ def art24Publication : EuLaw.Time.Date := ⟨2019, 6, 14⟩
 /-- Art. 24 of 32019R0941: entry into force on the twentieth day following its publication, that is 4 July 2019. -/
 def art24EntryIntoForce : EuLaw.Time.Date := ⟨2019, 7, 4⟩
 
+/-! ### Art. 23 of 32019R0941: repeal -/
+
+/-- Art. 23 of 32019R0941: Directive 2005/89/EC is repealed. -/
+def art23Repealed : String := "Directive 2005/89/EC"
+
 end EuLaw.Energy.Electricity

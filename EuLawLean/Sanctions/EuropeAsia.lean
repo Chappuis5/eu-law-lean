@@ -2225,4 +2225,22 @@ def art12Publication : EuLaw.Time.Date := ⟨2013, 5, 3⟩
 /-- Art. 12 of 32013R0401: entry into force on the day of its publication, that is 3 May 2013. -/
 def art12EntryIntoForce : EuLaw.Time.Date := ⟨2013, 5, 3⟩
 
+/-! ### Art. 11 of 32006R0765: entry into force -/
+
+/-- Art. 11 of 32006R0765: publication in the Official Journal on 20 May 2006. -/
+def art11Publication : EuLaw.Time.Date := ⟨2006, 5, 20⟩
+
+/-- Art. 11 of 32006R0765: entry into force on the day of its publication, that is 20 May 2006. -/
+def art11EntryIntoForce : EuLaw.Time.Date := ⟨2006, 5, 20⟩
+
+/-! ### Art. 56 of 32017R1509: repeal -/
+
+/-- Art. 56 of 32017R1509: Regulation (EC) No 329/2007 is repealed. -/
+def art56Repealed : String := "Regulation (EC) No 329/2007"
+
+/-! ### Art. 11 of 32013R0401: repeal -/
+
+/-- Art. 11 of 32013R0401: Regulation (EC) No 194/2008 is repealed. -/
+def art11Repealed : String := "Regulation (EC) No 194/2008"
+
 end EuLaw.Sanctions.Belarus
