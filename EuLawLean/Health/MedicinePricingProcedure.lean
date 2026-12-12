@@ -50,9 +50,10 @@ were read for the definition referred to in Art. 1(2).
   measure to control prices. Grounds, paras 42 to 45: an appeal to bodies of experts that only
   issue recommendations is not a remedy within Art. 6(2).
 * C-229/00 Commission v Finland (12 June 2003). Operative part: decisions establishing the
-  categories of medicinal products subject to a higher rate of cover fall under the first and
-  second subparagraphs of Art. 6 (here read as Art. 6(1) and (2), as in the summary of the
-  judgment, which cites Arts. 1 and 6(1)).
+  categories of medicinal products subject to a higher rate of cover fall under the "first and
+  second subparagraphs of Article 6", which the judgment (para 5, quoting the "first, second and
+  third subparagraphs") uses for the numbered paragraphs, so Art. 6(1) and (2). The dismissed
+  second complaint concerned reasons for price refusals under Art. 2(2), not proved.
 
 ## Assumptions
 * Art. 1(2): whether a product meets either limb of the definition is an input. The current
@@ -374,9 +375,10 @@ theorem no_power_no_negative (r : Regime) (h : r.art7Applies = false) :
   obtain ⟨h1, h2⟩ := h
   cases h3 : r.positiveList <;> simp [Regime.coverageDecisions, h1, h2, h3]
 
-/-- Arts. 2 to 7: a Member State operating none of the measures of Arts. 2 to 7 owes no periodic
-    publication (sixth recital: the Directive does not affect policies relying on free
-    competition). -/
+/-- Arts. 2(3), 3(3), 6(4) and 7(4): without price approval, increase approval, positive list or
+    power to exclude individual products, none of these periodic lists is due (sixth recital: the
+    Directive does not affect policies relying on free competition). The Art. 5 publication is
+    separate (`art5Satisfied`). -/
 theorem free_competition_no_publication (r : Regime) (h2 : r.priceApproval = false)
     (h3 : r.increaseApproval = false) (h6 : r.positiveList = false)
     (h7 : r.excludeIndividual = false) : r.publications = [] := by
