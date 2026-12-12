@@ -28,8 +28,9 @@ conditions are met is an input here.
   out routine, everyday tasks, (b) allocation of and access to organs for transplants, and
   (c) public vaccination programmes against infectious diseases, except for Chapter IV.
 * Art. 3(c), (d), (e): Member State of affiliation (the State competent to authorise treatment
-  outside the State of residence under Reg 883/2004, otherwise the State where the person is
-  insured); Member State of treatment (for telemedicine, where the provider is established);
+  outside the State of residence under Reg 883/2004; for third-country nationals, the State
+  competent under Reg 859/2003 or 1231/2010, otherwise the State where the person is insured);
+  Member State of treatment (for telemedicine, where the provider is established);
   cross-border healthcare is healthcare provided or prescribed in a Member State other than the
   Member State of affiliation.
 * Art. 4(4): same scale of fees as for domestic patients in a comparable medical situation,
@@ -90,8 +91,11 @@ conditions are met is an input here.
   the Directive and is not modelled.
 
 ## Assumptions
-* Art. 3(c): the competent State under Reg 883/2004 (or 859/2003, 1231/2010) is an input; when
-  there is none, the Member State where the person is insured is used.
+* Art. 3(c): the competent State under Reg 883/2004 (or 859/2003, 1231/2010) is an input. The
+  text gives the fallback on the State where the person is insured only for third-country
+  nationals (point (ii)); `affiliationState` applies it whenever no State is competent, which
+  for persons under point (i) goes beyond the text (see `affiliationFor` in
+  `CrossBorderHealthcareRights`).
 * Art. 3(e): "provided or prescribed" in another State: an episode is cross-border if the
   Member State of treatment or the State of prescription differs from the State of affiliation.
 * Art. 4(4): under the first subparagraph the foreign patient is charged exactly the domestic
@@ -251,7 +255,7 @@ theorem vaccination_only_cooperation (s : Service) (c : Chapter)
 
 /-- Art. 3(c): the Member State of affiliation: the State competent under Reg 883/2004 (or
     859/2003, 1231/2010) to authorise treatment abroad; if none, the State where the person is
-    insured. -/
+    insured (a fallback the text gives only in point (ii), for third-country nationals). -/
 def affiliationState (competent : Option MemberState) (insuredIn : MemberState) : MemberState :=
   competent.getD insuredIn
 
