@@ -765,4 +765,17 @@ def isMetropolitan (popInLargeFUAs total : Nat) : Bool := atLeastHalf popInLarge
 def isCoastalRegion (code : String) (bordersSea : Bool) (popWithin50km total : Nat) : Bool :=
   bordersSea || atLeastHalf popWithin50km total || code == "DE600"
 
+/-! ### Art. 7 of 32003R1059: committee procedure -/
+
+/-- Art. 7(1) of 32003R1059: the Commission is assisted by the European Statistical System Committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art7Committee : String := "the European Statistical System Committee"
+
+/-- Art. 7(2) of 32003R1059: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art7ExaminationProcedure : Bool := true
+
+/-- Art. 7(2) of 32003R1059: no provision that a missing opinion bars adoption. -/
+def art7NoOpinionBars : Bool := false
+
 end EuLaw.Regional.NUTS

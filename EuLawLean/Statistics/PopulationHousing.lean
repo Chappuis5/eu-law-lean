@@ -522,4 +522,17 @@ def requestBy (g : Ground) (event : Date) : Date :=
   | .initial _ => event.addMonths 3
   | .subsequent _ => Migration.subMonths event 6
 
+/-! ### Art. 17 of 32025R2458: committee procedure -/
+
+/-- Art. 17(1) of 32025R2458: the Commission is assisted by the European Statistical System Committee established by Article 7 of Regulation (EC) No 223/2009, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art17Committee : String := "the European Statistical System Committee established by Article 7 of Regulation (EC) No 223/2009"
+
+/-- Art. 17(2) of 32025R2458: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art17ExaminationProcedure : Bool := true
+
+/-- Art. 17(2) of 32025R2458: no provision that a missing opinion bars adoption. -/
+def art17NoOpinionBars : Bool := false
+
 end EuLaw.Statistics.PopulationHousing

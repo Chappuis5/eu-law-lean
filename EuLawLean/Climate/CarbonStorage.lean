@@ -870,4 +870,17 @@ theorem deemed_transfer_no_minimum :
     individuals are reached through the national measures. -/
 def art41Addressees : List String := ["Member States"]
 
+/-! ### Art. 30 of 32009L0031: committee procedure -/
+
+/-- Art. 30(1) of 32009L0031: the Commission is assisted by the Climate Change Committee established by Article 26 of Regulation (EU) No 525/2013 of the European Parliament and of the Council ( 2 ), a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art30Committee : String := "the Climate Change Committee established by Article 26 of Regulation (EU) No 525/2013 of the European Parliament and of the Council ( 2 )"
+
+/-- Art. 30(2) of 32009L0031: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art30ExaminationProcedure : Bool := true
+
+/-- Art. 30(2) of 32009L0031: no provision that a missing opinion bars adoption. -/
+def art30NoOpinionBars : Bool := false
+
 end EuLaw.Climate.CarbonStorage

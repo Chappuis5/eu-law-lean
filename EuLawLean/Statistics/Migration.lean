@@ -784,4 +784,17 @@ theorem successor_faster (d : DataSet) (n : Nat) (h : reg2458DeadlineMonths d = 
   cases d <;> simp_all [reg2458DeadlineMonths, DataSet.deadlineMonths, DataSet.provision] <;>
     omega
 
+/-! ### Art. 11 of 32007R0862: committee procedure -/
+
+/-- Art. 11(1) of 32007R0862: the Commission is assisted by the European Statistical System Committee established by Regulation (EC) No 223/2009, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art11Committee : String := "the European Statistical System Committee established by Regulation (EC) No 223/2009"
+
+/-- Art. 11(2) of 32007R0862: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art11ExaminationProcedure : Bool := true
+
+/-- Art. 11(2) of 32007R0862: no provision that a missing opinion bars adoption. -/
+def art11NoOpinionBars : Bool := false
+
 end EuLaw.Statistics.Migration

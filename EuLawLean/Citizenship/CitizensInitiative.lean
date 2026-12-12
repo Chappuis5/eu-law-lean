@@ -679,4 +679,16 @@ theorem reg211_collection_spent {registration : Date} (hv : registration.Valid)
     exact Nat.le_trans this (by decide)
   · exact Date.addMonths_mono hv hd h' 24
 
+/-! ### Art. 41 of 32004L0038: entry into force -/
+
+/-- Art. 41 of 32004L0038: publication in the Official Journal on 30 April 2004. -/
+def art41Publication : EuLaw.Time.Date := ⟨2004, 4, 30⟩
+
+/-- Art. 41 of 32004L0038: entry into force on the day of its publication, that is 30 April 2004. -/
+def art41EntryIntoForce : EuLaw.Time.Date := ⟨2004, 4, 30⟩
+
+/-- Art. 42 of 32004L0038: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art42Addressees : List String := ["Member States"]
+
 end EuLaw.Citizenship.CitizensInitiative

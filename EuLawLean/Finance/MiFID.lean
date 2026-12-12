@@ -1091,4 +1091,17 @@ theorem branch_not_before_two_months (hol : List Date) (transmitted day : Date)
     individuals are reached through the national measures. -/
 def art97Addressees : List String := ["Member States"]
 
+/-! ### Art. 89a of 32014L0065: committee procedure -/
+
+/-- Art. 89a(1) of 32014L0065: the Commission is assisted by the European Securities Committee established by Commission Decision 2001/528/EC ( 18 ), a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art89aCommittee : String := "the European Securities Committee established by Commission Decision 2001/528/EC ( 18 )"
+
+/-- Art. 89a(2) of 32014L0065: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art89aExaminationProcedure : Bool := true
+
+/-- Art. 89a(2) of 32014L0065: no provision that a missing opinion bars adoption. -/
+def art89aNoOpinionBars : Bool := false
+
 end EuLaw.Finance.MiFID

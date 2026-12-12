@@ -1170,4 +1170,14 @@ def translationNeeded (d : ServedDoc) (understood courtOrders : Bool) : Bool :=
   | .supporting => courtOrders
   | _ => !understood
 
+/-! ### Art. 52 of 32014R0655: committee procedure -/
+
+/-- Art. 52(1) of 32014R0655: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art52Committee : String := "a committee"
+
+/-- Art. 52(2) of 32014R0655: where reference is made to that paragraph, Art. 4 of Regulation (EU)
+    No 182/2011 applies, that is the advisory procedure. -/
+def art52ExaminationProcedure : Bool := false
+
 end EuLaw.CivilJustice.AccountPreservation

@@ -558,4 +558,17 @@ theorem no_survival_at_repeal (act : FormerAct) : survives act act.repeal = fals
 in Art. 14(1) is independent of this rule of construction. -/
 def referenceIsToNewAct (act : FormerAct) (asOf : Date) : Bool := act.repeal ≤ asOf
 
+/-! ### Art. 13 of 32025R0941: committee procedure -/
+
+/-- Art. 13(1) of 32025R0941: the Commission is assisted by the European Statistical System Committee established by Regulation (EC) No 223/2009, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art13Committee : String := "the European Statistical System Committee established by Regulation (EC) No 223/2009"
+
+/-- Art. 13(2) of 32025R0941: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art13ExaminationProcedure : Bool := true
+
+/-- Art. 13(2) of 32025R0941: no provision that a missing opinion bars adoption. -/
+def art13NoOpinionBars : Bool := false
+
 end EuLaw.Statistics.LabourMarket

@@ -879,4 +879,17 @@ theorem minor_breach_outside :
     art59Applies ⟨40, false, false, false⟩ = false ∧ art59Applies ⟨40, true, false, false⟩ = true ∧
     art59Applies ⟨30, true, true, true⟩ = false := by decide
 
+/-! ### Art. 64a of 32015L0849: committee procedure -/
+
+/-- Art. 64a(1) of 32015L0849: the Commission is assisted by the Committee on the Prevention of Money Laundering and Terrorist Financing (the ‘Committee’) as referred to in Article 23 of Regulation (EU) 2015/847 of the European Parliament and of the Council ( 29 ), a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art64aCommittee : String := "the Committee on the Prevention of Money Laundering and Terrorist Financing (the ‘Committee’) as referred to in Article 23 of Regulation (EU) 2015/847 of the European Parliament and of the Council ( 29 )"
+
+/-- Art. 64a(2) of 32015L0849: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art64aExaminationProcedure : Bool := true
+
+/-- Art. 64a(2) of 32015L0849: no provision that a missing opinion bars adoption. -/
+def art64aNoOpinionBars : Bool := false
+
 end EuLaw.Finance.AMLD

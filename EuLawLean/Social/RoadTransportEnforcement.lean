@@ -1102,4 +1102,17 @@ theorem delegation_dates_ordered :
       delegationReportDue 1 < oppositionDeadline 1 ∧
       oppositionDeadline 1 < delegationPeriodEnd 1 := by decide
 
+/-! ### Art. 12 of 32006L0022: committee procedure -/
+
+/-- Art. 12(1) of 32006L0022: the Commission is assisted by the Committee established by Article 42(1) of Regulation (EU) No 165/2014, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art12Committee : String := "the Committee established by Article 42(1) of Regulation (EU) No 165/2014"
+
+/-- Art. 12(2) of 32006L0022: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art12ExaminationProcedure : Bool := true
+
+/-- Art. 12(2) of 32006L0022: where the committee delivers no opinion, the Commission does not adopt the draft (third subparagraph of Art. 5(4) of Regulation 182/2011). -/
+def art12NoOpinionBars : Bool := true
+
 end EuLaw.Social.RoadTransportEnforcement

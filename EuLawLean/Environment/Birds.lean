@@ -106,4 +106,17 @@ theorem art9_needs_no_alternative (g : Art9Derogation) (h : g.valid = true) :
   simp only [Art9Derogation.valid, Bool.and_eq_true] at h
   exact h.1.1
 
+/-! ### Art. 16a of 32009L0147: committee procedure -/
+
+/-- Art. 16a(1) of 32009L0147: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art16aCommittee : String := "a committee"
+
+/-- Art. 16a(2) of 32009L0147: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art16aExaminationProcedure : Bool := true
+
+/-- Art. 16a(2) of 32009L0147: where the committee delivers no opinion, the Commission does not adopt the draft (third subparagraph of Art. 5(4) of Regulation 182/2011). -/
+def art16aNoOpinionBars : Bool := true
+
 end EuLaw.Environment.Birds

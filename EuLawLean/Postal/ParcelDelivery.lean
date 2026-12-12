@@ -757,4 +757,17 @@ theorem fixed_dates_ordered :
     penaltyNotificationDeadline < firstReview := by
   decide
 
+/-! ### Art. 12 of 32018R0644: committee procedure -/
+
+/-- Art. 12(1) of 32018R0644: the Commission is assisted by the Postal Directive Committee established by Article 21 of Directive 97/67/EC, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art12Committee : String := "the Postal Directive Committee established by Article 21 of Directive 97/67/EC"
+
+/-- Art. 12(2) of 32018R0644: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art12ExaminationProcedure : Bool := true
+
+/-- Art. 12(2) of 32018R0644: no provision that a missing opinion bars adoption. -/
+def art12NoOpinionBars : Bool := false
+
 end EuLaw.Postal.ParcelDelivery

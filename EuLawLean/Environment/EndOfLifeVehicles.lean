@@ -1004,4 +1004,17 @@ theorem targets_until_2030 :
     individuals are reached through the national measures. -/
 def art13Addressees : List String := ["Member States"]
 
+/-! ### Art. 11 of 32000L0053: committee procedure -/
+
+/-- Art. 11(1) of 32000L0053: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art11Committee : String := "a committee"
+
+/-- Art. 11(2) of 32000L0053: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art11ExaminationProcedure : Bool := true
+
+/-- Art. 11(2) of 32000L0053: where the committee delivers no opinion, the Commission does not adopt the draft (third subparagraph of Art. 5(4) of Regulation 182/2011). -/
+def art11NoOpinionBars : Bool := true
+
 end EuLaw.Environment.EndOfLifeVehicles

@@ -1,3 +1,4 @@
+import EuLawLean.Time.Calendar
 /-!
 # Air passenger rights: shared vocabulary
 
@@ -50,5 +51,10 @@ structure Flight where
 /-- Both airports are in Member States (derived, so it cannot contradict the airports). -/
 def Flight.intraEU (f : Flight) : Bool :=
   f.departure == .memberState && f.arrival == .memberState
+
+/-! ### Art. 19 of 32004R0261: entry into force -/
+
+/-- Art. 19 of 32004R0261: entry into force on 17 February 2005, that is 17 February 2005. -/
+def art19EntryIntoForce : EuLaw.Time.Date := ⟨2005, 2, 17⟩
 
 end EuLaw.AirPassenger

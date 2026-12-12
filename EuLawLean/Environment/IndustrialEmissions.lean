@@ -1138,4 +1138,17 @@ theorem earliestLimitationStart_spec (c k s : Date) :
       omega
     exact ⟨⟨show c.toDays ≤ c.toDays from Nat.le_refl _, h'⟩, fun hs => hs.1⟩
 
+/-! ### Art. 75 of 32010L0075: committee procedure -/
+
+/-- Art. 75(1) of 32010L0075: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art75Committee : String := "a committee"
+
+/-- Art. 75(2) of 32010L0075: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art75ExaminationProcedure : Bool := true
+
+/-- Art. 75(2) of 32010L0075: no provision that a missing opinion bars adoption. -/
+def art75NoOpinionBars : Bool := false
+
 end EuLaw.Environment.IndustrialEmissions

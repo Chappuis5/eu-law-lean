@@ -416,4 +416,17 @@ def entryDate : Date :=
 and redirects references to it through Annex X. -/
 def oldReferenceRedirected (onDate : Date) : Bool := decide (entryDate ≤ onDate)
 
+/-! ### Art. 11 of 32018R0643: committee procedure -/
+
+/-- Art. 11(1) of 32018R0643: the Commission is assisted by the European Statistical System Committee established by Regulation (EC) No 223/2009, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art11Committee : String := "the European Statistical System Committee established by Regulation (EC) No 223/2009"
+
+/-- Art. 11(2) of 32018R0643: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art11ExaminationProcedure : Bool := true
+
+/-- Art. 11(2) of 32018R0643: no provision that a missing opinion bars adoption. -/
+def art11NoOpinionBars : Bool := false
+
 end EuLaw.Statistics.RailTransport

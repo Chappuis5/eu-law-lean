@@ -820,4 +820,17 @@ def personalDetailsAccess (designatedPerson absolutelyNecessary : Bool) : Bool :
     personal details. -/
 def databaseRecordAllowed (containsPersonalDetails : Bool) : Bool := !containsPersonalDetails
 
+/-! ### Art. 19 of 32014R0376: committee procedure -/
+
+/-- Art. 19(1) of 32014R0376: the Commission is assisted by the committee established by Article 65 of Regulation (EC) No 216/2008, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art19Committee : String := "the committee established by Article 65 of Regulation (EC) No 216/2008"
+
+/-- Art. 19(2) of 32014R0376: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art19ExaminationProcedure : Bool := true
+
+/-- Art. 19(2) of 32014R0376: where the committee delivers no opinion, the Commission does not adopt the draft (third subparagraph of Art. 5(4) of Regulation 182/2011). -/
+def art19NoOpinionBars : Bool := true
+
 end EuLaw.Transport.OccurrenceReporting

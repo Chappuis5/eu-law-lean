@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-11 basic acts of the Parliament and Council or of the Council: 11 formalised, 0 partial (a few articles), 0 to do (formalised in Lean: 100.0 %). Articles: 129 of 378 covered (34.1 %), 59 partly, in the 11 of 11 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 27.
+11 basic acts of the Parliament and Council or of the Council: 11 formalised, 0 partial (a few articles), 0 to do (formalised in Lean: 100.0 %). Articles: 130 of 378 covered (34.4 %), 59 partly, in the 11 of 11 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 27.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -13,7 +13,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
-| [32003R1059](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R1059) | Reg 1059/2003 | EP+C | on the establishment of a common classification of territorial units for statistics (NUTS) | 14 | 76/10 | 7/11 | core provisions: NUTS Regulation as amended by 2017/2391 (Annexes NUTS 2024 by 2023/674, NUTS 2027 by 2026/195 from 1 Jan 2027): Art. 3(2) population thresholds, class averages, small Member State rule and boundary overlaps, Art. 3(5) non-administrative units and deviations, Art. 2 codes, Extra-Regio and names, NUTS 2024/2027 sizes, Art. 4 LAU dates, Art. 5(2) 1 % test, Art. 5(3) standard deviation test, Art. 5(4) second half and three-year interval (calendar-year reading, reorganisation exception, revisions since 2013), application date and version on a date, Art. 5(5) time series with Implementing Reg 2024/1961, Art. 7a delegation, report and objection periods, Art. 4b typologies with Implementing Reg 2019/1130 |
+| [32003R1059](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R1059) | Reg 1059/2003 | EP+C | on the establishment of a common classification of territorial units for statistics (NUTS) | 14 | 76/10 | 8/11 | core provisions: NUTS Regulation as amended by 2017/2391 (Annexes NUTS 2024 by 2023/674, NUTS 2027 by 2026/195 from 1 Jan 2027): Art. 3(2) population thresholds, class averages, small Member State rule and boundary overlaps, Art. 3(5) non-administrative units and deviations, Art. 2 codes, Extra-Regio and names, NUTS 2024/2027 sizes, Art. 4 LAU dates, Art. 5(2) 1 % test, Art. 5(3) standard deviation test, Art. 5(4) second half and three-year interval (calendar-year reading, reorganisation exception, revisions since 2013), application date and version on a date, Art. 5(5) time series with Implementing Reg 2024/1961, Art. 7a delegation, report and objection periods, Art. 4b typologies with Implementing Reg 2019/1130 |
 
 ## 14.10 General principles, programmes and statistics
 

@@ -49,7 +49,11 @@
       "30",
       "31"
     ],
-    "covered": [],
+    "covered": [
+      "26",
+      "30",
+      "31"
+    ],
     "note": "DAC6 hallmarks and deadlines, DAC7 and DAC8 thresholds and exchange dates; Art. 8ae and 27d deadlines are modelled in Tax/Pillar2/Scope.lean, not in the DAC modules.",
     "partly": [
       "3",

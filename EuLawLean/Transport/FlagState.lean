@@ -719,4 +719,17 @@ def mayFlagShipInScope (derogating fullyTransposed : Bool) : Bool :=
     individuals are reached through the national measures. -/
 def art13Addressees : List String := ["Member States"]
 
+/-! ### Art. 10 of 32009L0021: committee procedure -/
+
+/-- Art. 10(1) of 32009L0021: the Commission is assisted by the Committee on Safe Seas and the Prevention of Pollution from Ships (COSS) established by Regulation (EC) No 2099/2002, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art10Committee : String := "the Committee on Safe Seas and the Prevention of Pollution from Ships (COSS) established by Regulation (EC) No 2099/2002"
+
+/-- Art. 10(2) of 32009L0021: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art10ExaminationProcedure : Bool := true
+
+/-- Art. 10(2) of 32009L0021: no provision that a missing opinion bars adoption. -/
+def art10NoOpinionBars : Bool := false
+
 end EuLaw.Transport.FlagState

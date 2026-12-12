@@ -25,7 +25,9 @@
     ],
     "covered": [
       "4",
-      "6"
+      "6",
+      "20",
+      "21"
     ],
     "note": "modelled as context in the consular protection module",
     "partly": [

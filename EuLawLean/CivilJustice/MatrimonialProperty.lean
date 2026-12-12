@@ -1060,4 +1060,14 @@ theorem no_enforcement_within_30_days (hol : List Date) (service today : Date) (
 def instrumentEffective (manifestlyContraryToPublicPolicy : Bool) : Bool :=
   !manifestlyContraryToPublicPolicy
 
+/-! ### Art. 67 of 32016R1103: committee procedure -/
+
+/-- Art. 67(1) of 32016R1103: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art67Committee : String := "a committee"
+
+/-- Art. 67(2) of 32016R1103: where reference is made to that paragraph, Art. 4 of Regulation (EU)
+    No 182/2011 applies, that is the advisory procedure. -/
+def art67ExaminationProcedure : Bool := false
+
 end EuLaw.CivilJustice.MatrimonialProperty

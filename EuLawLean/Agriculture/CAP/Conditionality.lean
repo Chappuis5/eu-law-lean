@@ -1,3 +1,4 @@
+import EuLawLean.Time.Calendar
 /-!
 # Regulation (EU) 2021/2115 (CAP Strategic Plans): conditionality
 
@@ -464,5 +465,13 @@ theorem annexIII_counts :
     (annexIII.filter fun e => match e.req with | .gaec _ => true | _ => false).length = 9 ∧
     (annexIII.filter fun e => match e.req with | .smr _ => true | _ => false).length = 11 := by
   decide
+
+/-! ### Art. 160 of 32021R2115: entry into force -/
+
+/-- Art. 160 of 32021R2115: publication in the Official Journal on 6 December 2021. -/
+def art160Publication : EuLaw.Time.Date := ⟨2021, 12, 6⟩
+
+/-- Art. 160 of 32021R2115: entry into force on the day following its publication, that is 7 December 2021. -/
+def art160EntryIntoForce : EuLaw.Time.Date := ⟨2021, 12, 7⟩
 
 end EuLaw.Agriculture.CAP.Conditionality

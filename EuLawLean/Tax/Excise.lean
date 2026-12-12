@@ -1113,4 +1113,17 @@ def art31EntryIntoForce : EuLaw.Time.Date := ⟨2003, 10, 31⟩
     individuals are reached through the national measures. -/
 def art32Addressees : List String := ["Member States"]
 
+/-! ### Art. 28a of 31992L0083: committee procedure -/
+
+/-- Art. 28a(1) of 31992L0083: the Commission is assisted by the “Committee on Excise Duty”, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art28aCommittee : String := "the “Committee on Excise Duty”"
+
+/-- Art. 28a(2) of 31992L0083: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art28aExaminationProcedure : Bool := true
+
+/-- Art. 28a(2) of 31992L0083: no provision that a missing opinion bars adoption. -/
+def art28aNoOpinionBars : Bool := false
+
 end EuLaw.Tax.Excise

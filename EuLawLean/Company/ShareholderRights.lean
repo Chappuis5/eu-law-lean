@@ -1070,4 +1070,17 @@ def answerDeemedGiven (msOption qaOnWebsite : Bool) : Bool := msOption && qaOnWe
 /-- Art. 14b: penalties notified by 10 June 2019. -/
 def penaltiesNotifiedInTime (notified : Date) : Bool := decide (notified ≤ srd2Transposition)
 
+/-! ### Art. 14a of 32007L0036: committee procedure -/
+
+/-- Art. 14a(1) of 32007L0036: the Commission is assisted by the European Securities Committee established by Commission Decision 2001/528/EC ( 17 ), a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art14aCommittee : String := "the European Securities Committee established by Commission Decision 2001/528/EC ( 17 )"
+
+/-- Art. 14a(2) of 32007L0036: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art14aExaminationProcedure : Bool := true
+
+/-- Art. 14a(2) of 32007L0036: no provision that a missing opinion bars adoption. -/
+def art14aNoOpinionBars : Bool := false
+
 end EuLaw.Company.ShareholderRights

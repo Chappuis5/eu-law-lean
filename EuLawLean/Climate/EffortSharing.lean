@@ -921,4 +921,17 @@ theorem delegation_dates : delegationEnd = ⟨2023, 7, 9⟩ ∧
 def reviewReportDue (hol : List Date) (stocktake : Date) : Date :=
   Reg1182_71.periodEndDate hol stocktake (.months 6)
 
+/-! ### Art. 14 of 32018R0842: committee procedure -/
+
+/-- Art. 14(1) of 32018R0842: the Commission is assisted by the Climate Change Committee established by Regulation (EU) No 525/2013, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art14Committee : String := "the Climate Change Committee established by Regulation (EU) No 525/2013"
+
+/-- Art. 14(2) of 32018R0842: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art14ExaminationProcedure : Bool := true
+
+/-- Art. 14(2) of 32018R0842: no provision that a missing opinion bars adoption. -/
+def art14NoOpinionBars : Bool := false
+
 end EuLaw.Climate.EffortSharing

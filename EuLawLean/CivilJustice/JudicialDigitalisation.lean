@@ -227,4 +227,17 @@ theorem missing_access_point (m : PaymentMethod) (others : List PaymentMethod)
     paymentOptionsCompliant (m :: others) = false := by
   simp [paymentOptionsCompliant, can, missing]
 
+/-! ### Art. 15 of 32023R2844: committee procedure -/
+
+/-- Art. 15(1) of 32023R2844: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art15Committee : String := "a committee"
+
+/-- Art. 15(2) of 32023R2844: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art15ExaminationProcedure : Bool := true
+
+/-- Art. 15(2) of 32023R2844: no provision that a missing opinion bars adoption. -/
+def art15NoOpinionBars : Bool := false
+
 end EuLaw.CivilJustice.JudicialDigitalisation

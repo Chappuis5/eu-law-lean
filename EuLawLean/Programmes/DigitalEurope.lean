@@ -855,4 +855,17 @@ theorem objection_after_notification (hol : List Date) {notified : Date} (hd : n
     governed by them until closure. -/
 def governedByOldRules (initiatedUnderOldActs : Bool) : Bool := initiatedUnderOldActs
 
+/-! ### Art. 31 of 32021R0694: committee procedure -/
+
+/-- Art. 31(1) of 32021R0694: the Commission is assisted by the Digital Europe Programme Coordination Committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art31Committee : String := "the Digital Europe Programme Coordination Committee"
+
+/-- Art. 31(2) of 32021R0694: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art31ExaminationProcedure : Bool := true
+
+/-- Art. 31(2) of 32021R0694: no provision that a missing opinion bars adoption. -/
+def art31NoOpinionBars : Bool := false
+
 end EuLaw.Programmes.DigitalEurope

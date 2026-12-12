@@ -1,3 +1,4 @@
+import EuLawLean.Time.Calendar
 /-!
 # Directive 2003/87/EC (EU ETS): the Union-wide quantity of allowances (cap), Art. 9
 
@@ -178,5 +179,30 @@ theorem cap_zero_from_2040 (y : Nat) (hy : 2040 ≤ y) : capOf y = 0 := by
   have := capOf_antitone hy
   rw [cap_2040] at this
   omega
+
+/-! ### Art. 22a of 32003L0087: committee procedure -/
+
+/-- Art. 22a(1) of 32003L0087: the Commission is assisted by the Climate Change Committee established by Article 26 of Regulation (EU) No 525/2013 of the European Parliament and of the Council ( 34 ), a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art22aCommittee : String := "the Climate Change Committee established by Article 26 of Regulation (EU) No 525/2013 of the European Parliament and of the Council ( 34 )"
+
+/-- Art. 22a(2) of 32003L0087: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art22aExaminationProcedure : Bool := true
+
+/-- Art. 22a(2) of 32003L0087: where the committee delivers no opinion, the Commission does not adopt the draft (third subparagraph of Art. 5(4) of Regulation 182/2011). -/
+def art22aNoOpinionBars : Bool := true
+
+/-! ### Art. 32 of 32003L0087: entry into force -/
+
+/-- Art. 32 of 32003L0087: publication in the Official Journal on 25 October 2003. -/
+def art32Publication : EuLaw.Time.Date := ⟨2003, 10, 25⟩
+
+/-- Art. 32 of 32003L0087: entry into force on the day of its publication, that is 25 October 2003. -/
+def art32EntryIntoForce : EuLaw.Time.Date := ⟨2003, 10, 25⟩
+
+/-- Art. 33 of 32003L0087: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art33Addressees : List String := ["Member States"]
 
 end EuLaw.Climate.Cap

@@ -312,4 +312,12 @@ def exchangeDeadline (filingDeadline : Date) (firstReportingYear : Bool) : Date 
 /-- Art. 27d(4): earliest first exchange. -/
 def earliestFirstExchange : Date := ⟨2026, 12, 1⟩
 
+/-! ### Art. 58 of 32022L2523: entry into force -/
+
+/-- Art. 58 of 32022L2523: publication in the Official Journal on 22 December 2022. -/
+def art58Publication : EuLaw.Time.Date := ⟨2022, 12, 22⟩
+
+/-- Art. 58 of 32022L2523: entry into force on the day following its publication, that is 23 December 2022. -/
+def art58EntryIntoForce : EuLaw.Time.Date := ⟨2022, 12, 23⟩
+
 end EuLaw.Tax.Pillar2

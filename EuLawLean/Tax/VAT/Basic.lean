@@ -1,3 +1,4 @@
+import EuLawLean.Time.Calendar
 /-!
 # VAT Directive 2006/112/EC: common definitions
 
@@ -39,5 +40,10 @@ theorem MemberState.all_length : MemberState.all.length = 27 := rfl
 
 theorem MemberState.mem_all (m : MemberState) : m ∈ MemberState.all := by
   cases m <;> simp [MemberState.all]
+
+/-! ### Art. 413 of 32006L0112: entry into force -/
+
+/-- Art. 413 of 32006L0112: entry into force on 1 January 2007, that is 1 January 2007. -/
+def art413EntryIntoForce : EuLaw.Time.Date := ⟨2007, 1, 1⟩
 
 end EuLaw.Tax.VAT

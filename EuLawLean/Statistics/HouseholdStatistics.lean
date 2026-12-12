@@ -1002,4 +1002,17 @@ def nationalRotationOK (ms : MemberState) (y years : Nat)
 def mayotteExcluded (d : Domain) (year : Nat) : Bool :=
   d == .labour && 2021 ≤ year && year ≤ 2023
 
+/-! ### Art. 18 of 32019R1700: committee procedure -/
+
+/-- Art. 18(1) of 32019R1700: the Commission is assisted by the ESSC, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art18Committee : String := "the ESSC"
+
+/-- Art. 18(2) of 32019R1700: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art18ExaminationProcedure : Bool := true
+
+/-- Art. 18(2) of 32019R1700: no provision that a missing opinion bars adoption. -/
+def art18NoOpinionBars : Bool := false
+
 end EuLaw.Statistics.HouseholdStatistics

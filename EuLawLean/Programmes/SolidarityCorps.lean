@@ -549,4 +549,17 @@ theorem noncumulative_extension (holidays : List Date) (notification : Date) :
       objectionDeadline holidays notification false true := by
   rfl
 
+/-! ### Art. 31 of 32021R0888: committee procedure -/
+
+/-- Art. 31(1) of 32021R0888: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art31Committee : String := "a committee"
+
+/-- Art. 31(2) of 32021R0888: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art31ExaminationProcedure : Bool := true
+
+/-- Art. 31(2) of 32021R0888: no provision that a missing opinion bars adoption. -/
+def art31NoOpinionBars : Bool := false
+
 end EuLaw.Programmes.SolidarityCorps

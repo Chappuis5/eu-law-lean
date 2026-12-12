@@ -532,4 +532,17 @@ def download : Contract :=
 
 example : withdrawalDeadlineDate christmas2025 coat = ⟨2026, 1, 2⟩ := by decide
 
+/-! ### Art. 27a of 32011L0083: committee procedure -/
+
+/-- Art. 27a(1) of 32011L0083: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art27aCommittee : String := "a committee"
+
+/-- Art. 27a(2) of 32011L0083: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art27aExaminationProcedure : Bool := true
+
+/-- Art. 27a(2) of 32011L0083: no provision that a missing opinion bars adoption. -/
+def art27aNoOpinionBars : Bool := false
+
 end EuLaw.Consumer.Dir2011_83

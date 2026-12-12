@@ -199,4 +199,16 @@ def aidCase : Explanation :=
 #guard decision aidCase == .mustNotReject
 #guard decision { aidCase with aidCompatibilityProved := false } == .mayReject
 
+/-! ### Art. 93 of 32014L0024: entry into force -/
+
+/-- Art. 93 of 32014L0024: publication in the Official Journal on 28 March 2014. -/
+def art93Publication : EuLaw.Time.Date := ⟨2014, 3, 28⟩
+
+/-- Art. 93 of 32014L0024: entry into force on the twentieth day following its publication, that is 17 April 2014. -/
+def art93EntryIntoForce : EuLaw.Time.Date := ⟨2014, 4, 17⟩
+
+/-- Art. 94 of 32014L0024: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art94Addressees : List String := ["Member States"]
+
 end EuLaw.Procurement.Award

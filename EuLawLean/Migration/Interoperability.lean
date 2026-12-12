@@ -992,4 +992,17 @@ def rectifier : Verifier → Rectifier
   | .memberState => .responsibleMemberState
   | .etiasCentralUnit | .noVerification => .requestedMemberState
 
+/-! ### Art. 74 of 32019R0817: committee procedure -/
+
+/-- Art. 74(1) of 32019R0817: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art74Committee : String := "a committee"
+
+/-- Art. 74(2) of 32019R0817: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art74ExaminationProcedure : Bool := true
+
+/-- Art. 74(2) of 32019R0817: where the committee delivers no opinion, the Commission does not adopt the draft (third subparagraph of Art. 5(4) of Regulation 182/2011). -/
+def art74NoOpinionBars : Bool := true
+
 end EuLaw.Migration.Interoperability

@@ -874,4 +874,14 @@ def jointAndSeveral (c : Causation) : Bool := c == .jointly
     individuals are reached through the national measures. -/
 def art39Addressees : List String := ["Member States"]
 
+/-! ### Art. 35 of 32024L1760: committee procedure -/
+
+/-- Art. 35(1) of 32024L1760: the Commission is assisted by a committee, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art35Committee : String := "a committee"
+
+/-- Art. 35(2) of 32024L1760: where reference is made to that paragraph, Art. 4 of Regulation (EU)
+    No 182/2011 applies, that is the advisory procedure. -/
+def art35ExaminationProcedure : Bool := false
+
 end EuLaw.Company.DueDiligence

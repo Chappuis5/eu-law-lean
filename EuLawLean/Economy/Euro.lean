@@ -1088,4 +1088,28 @@ def reg1103InForce : Date := (⟨1997, 6, 19⟩ : Date).addDays 1
 
 theorem reg1103InForce_eq : reg1103InForce = ⟨1997, 6, 20⟩ := by decide
 
+/-! ### Art. 17 of 31998R0974: entry into force -/
+
+/-- Art. 17 of 31998R0974: entry into force on 1 January 1999, that is 1 January 1999. -/
+def art17EntryIntoForce : EuLaw.Time.Date := ⟨1999, 1, 1⟩
+
+/-! ### Art. 7 of 32012R0651: entry into force -/
+
+/-- Art. 7 of 32012R0651: publication in the Official Journal on 27 July 2012. -/
+def art7Publication : EuLaw.Time.Date := ⟨2012, 7, 27⟩
+
+/-- Art. 7 of 32012R0651: entry into force on the twentieth day following its publication, that is 16 August 2012. -/
+def art7EntryIntoForce : EuLaw.Time.Date := ⟨2012, 8, 16⟩
+
+/-! ### Art. 17 of 32021R0840: entry into force -/
+
+/-- Art. 17 of 32021R0840: publication in the Official Journal on 27 May 2021. -/
+def art17Publication : EuLaw.Time.Date := ⟨2021, 5, 27⟩
+
+/-- Art. 17 of 32021R0840: entry into force on the day of its publication, that is 27 May 2021. -/
+def art17EntryIntoForce32021R0840 : EuLaw.Time.Date := ⟨2021, 5, 27⟩
+
+/-- Art. 17 of 32021R0840: it applies from 1 January 2021. -/
+def art17Application : EuLaw.Time.Date := ⟨2021, 1, 1⟩
+
 end EuLaw.Economy.Euro

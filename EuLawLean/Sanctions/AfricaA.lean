@@ -1303,4 +1303,12 @@ def art9Publication : EuLaw.Time.Date := ⟨2003, 1, 29⟩
 /-- Art. 9 of 32003R0147: entry into force on the day following its publication, that is 30 January 2003. -/
 def art9EntryIntoForce : EuLaw.Time.Date := ⟨2003, 1, 30⟩
 
+/-! ### Art. 18 of 32014R0269: entry into force -/
+
+/-- Art. 18 of 32014R0269: publication in the Official Journal on 17 March 2014. -/
+def art18FinalPublication : EuLaw.Time.Date := ⟨2014, 3, 17⟩
+
+/-- Art. 18 of 32014R0269: entry into force on the day of its publication, that is 17 March 2014. -/
+def art18FinalEntryIntoForce : EuLaw.Time.Date := ⟨2014, 3, 17⟩
+
 end EuLaw.Sanctions.AfricaA

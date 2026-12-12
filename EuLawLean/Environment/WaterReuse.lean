@@ -147,4 +147,17 @@ theorem directContactMinimumIsA (method : IrrigationMethod) :
 theorem exemptPilotCropsCannotBeMarketed :
     pilotCropMarketingRestrictionMet true true = false := rfl
 
+/-! ### Art. 14 of 32020R0741: committee procedure -/
+
+/-- Art. 14(1) of 32020R0741: the Commission is assisted by the Committee established by Directive 2000/60/EC, a committee within the
+    meaning of Regulation (EU) No 182/2011. -/
+def art14Committee : String := "the Committee established by Directive 2000/60/EC"
+
+/-- Art. 14(2) of 32020R0741: where reference is made to that paragraph, Art. 5 of Regulation (EU)
+    No 182/2011 applies, that is the examination procedure. -/
+def art14ExaminationProcedure : Bool := true
+
+/-- Art. 14(2) of 32020R0741: where the committee delivers no opinion, the Commission does not adopt the draft (third subparagraph of Art. 5(4) of Regulation 182/2011). -/
+def art14NoOpinionBars : Bool := true
+
 end EuLaw.Environment.WaterReuse
