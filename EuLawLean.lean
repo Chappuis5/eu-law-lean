@@ -556,6 +556,8 @@ import EuLawLean.Social.TemporaryWorkersOSH
 import EuLawLean.Social.TemporaryWorkersOSHTests
 import EuLawLean.Social.ThirdCountryNationalsSS
 import EuLawLean.Social.ThirdCountryNationalsSSTests
+import EuLawLean.Social.SicknessBenefits
+import EuLawLean.Social.SicknessBenefitsTests
 import EuLawLean.Social.PostingOfWorkers
 import EuLawLean.Social.PostingOfWorkersTests
 import EuLawLean.Trade.Dumping
