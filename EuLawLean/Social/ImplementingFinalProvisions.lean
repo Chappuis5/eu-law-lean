@@ -414,4 +414,652 @@ inductive CheckKind where
   | dependence
   deriving DecidableEq, Repr
 
+/-- A check requested by a debtor institution, concerning a recipient or claimant of benefits or
+    a member of his or her family. -/
+structure Check where
+  kind : CheckKind
+  /-- The date on which the check is carried out (Assumption: it selects the wording of
+      para. 6). -/
+  date : Date
+  /-- The Member State in which the debtor institution is located. -/
+  debtorState : MemberState
+  /-- The Member State in which the person concerned is staying or residing. -/
+  stayState : MemberState
+  /-- The debtor institution requested the check from the institution of the place of stay or
+      residence. -/
+  requested : Bool := true
+  /-- The effective amount of the expenses of the check (para. 6). -/
+  expenses : Nat := 0
+  /-- Para. 6, second sentence (new): the requested institution also uses the findings for the
+      granting of benefits for its own account to the person concerned under the legislation it
+      applies. -/
+  usedForOwnBenefits : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Art. 87(1), (3) and (4): the Member State whose institution of the place of stay or residence
+    carries out the check, under the procedures of the legislation it applies; `none` when
+    Art. 87 does not apply (the person is in the debtor institution's Member State, or no request
+    was made). -/
+def examiningState (c : Check) : Option MemberState :=
+  if c.debtorState ≠ c.stayState && c.requested then some c.stayState else none
+
+/-- Art. 87(2), applied by paras. 3 and 4: the debtor institution is bound by the findings of the
+    institution of the place of stay or residence. Assumption: unless it has the beneficiary
+    examined by a doctor of its choice (Case C-45/90 Paletta, on Art. 18 of Regulation 574/72). -/
+def findingsBind (c : Check) (ownDoctor : Bool) : Bool :=
+  (examiningState c).isSome && !ownDoctor
+
+/-- Art. 87(2), second subparagraph: the beneficiary may be asked to return to the Member State of
+    the debtor institution only if able to make the journey without prejudice to his or her health
+    and if the debtor institution pays the cost of travel and accommodation. -/
+def mayAskToReturn (fitToTravel debtorPaysTravel : Bool) : Bool := fitToTravel && debtorPaysTravel
+
+/-- The provision of the basic Regulation that identifies the long-term care benefits of
+    Art. 87(4). -/
+inductive LtcReference where
+  /-- Art. 34 of the basic Regulation (wording until 31 October 2026). -/
+  | art34
+  /-- Art. 1(vb) of the basic Regulation (wording from 1 November 2026; that definition applies
+      from 2 November 2028 under Art. 91, third paragraph, point (2)(a), of the basic
+      Regulation). -/
+  | art1vb
+  deriving DecidableEq, Repr
+
+/-- Art. 87(4) in its two wordings. -/
+def ltcReference (d : Date) : LtcReference :=
+  match wordingOn d with
+  | .original => .art34
+  | .amended => .art1vb
+
+/-- Art. 87(6): the amount the debtor institution refunds to the institution that carried out
+    the check, as an exception to the free administrative cooperation of Art. 76(2) of the basic
+    Regulation: the effective expenses; under the wording from 1 November 2026, nothing if that
+    institution also uses the findings for benefits for its own account. -/
+def refund (c : Check) : Nat :=
+  if (examiningState c).isNone then 0
+  else
+    match wordingOn c.date with
+    | .original => c.expenses
+    | .amended => if c.usedForOwnBenefits then 0 else c.expenses
+
+/-- Art. 87(1) and (3): a check is carried out by the institution of another Member State only if
+    the person is there; never by an institution of the debtor's own State under Art. 87. -/
+theorem examiningState_other (c : Check) (s : MemberState) (h : examiningState c = some s) :
+    s = c.stayState ∧ s ≠ c.debtorState := by
+  unfold examiningState at h
+  split at h
+  · rename_i hc
+    simp only [Option.some.injEq] at h
+    subst h
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at hc
+    exact ⟨rfl, fun e => hc.1 e.symm⟩
+  · cases h
+
+/-- Art. 87(2): the debtor institution that has the beneficiary examined by its own doctor is not
+    bound. -/
+theorem own_doctor_not_bound (c : Check) : findingsBind c true = false := by
+  simp [findingsBind]
+
+/-- Art. 87(6): the refund never exceeds the effective expenses. -/
+theorem refund_le (c : Check) : refund c ≤ c.expenses := by
+  unfold refund
+  split
+  · omega
+  · split
+    · omega
+    · split <;> omega
+
+/-- Art. 87(6), wording until 31 October 2026: every requested check is refunded in full. -/
+theorem refund_original (c : Check) (hd : c.date < amendmentDate)
+    (he : (examiningState c).isSome) : refund c = c.expenses := by
+  have hw : wordingOn c.date = .original := by
+    unfold wordingOn
+    have : ¬ amendmentDate ≤ c.date := by
+      show ¬ amendmentDate.toDays ≤ c.date.toDays
+      have : c.date.toDays < amendmentDate.toDays := hd
+      omega
+    simp [this]
+  have hn : (examiningState c).isNone = false := by
+    cases h : examiningState c <;> simp_all
+  simp [refund, hw, hn]
+
+/-- Art. 87(6), second sentence, from 1 November 2026: no refund when the requested institution
+    also uses the findings for benefits for its own account. -/
+theorem refund_amended_shared (c : Check) (hd : amendmentDate ≤ c.date)
+    (hu : c.usedForOwnBenefits = true) : refund c = 0 := by
+  have hw : wordingOn c.date = .amended := by simp [wordingOn, hd]
+  simp [refund, hw, hu]
+
+/-- The amendment of Art. 87(6) only ever lowers the refund. -/
+theorem refund_amendment_lowers (c : Check) :
+    refund { c with date := amendmentDate } ≤ refund { c with date := ⟨2026, 10, 31⟩ } := by
+  have h1 : wordingOn amendmentDate = .amended := by decide
+  have h2 : wordingOn ⟨2026, 10, 31⟩ = .original := by decide
+  simp only [refund, examiningState, h1, h2]
+  cases c.usedForOwnBenefits <;> simp
+
+/-! ## Evaluation (Art. 87a) -/
+
+/-- Art. 87a, first paragraph: the Commission carries out its evaluation by 2 November 2031. -/
+def evaluationDeadline : Date := ⟨2031, 11, 2⟩
+
+/-- Art. 87a: the subjects of the evaluation. -/
+inductive EvaluationSubject where
+  /-- Compliance with the time limits of Title II of the implementing Regulation. -/
+  | titleIITimeLimits
+  /-- The implementation of Art. 14(5a) of the implementing Regulation. -/
+  | art14_5a
+  /-- Whether to extend the scope of long-term care benefits to work-related benefits (second
+      paragraph). -/
+  | ltcWorkRelated
+  deriving DecidableEq, Repr
+
+/-- Art. 87a: the evaluation is on time if carried out on or before 2 November 2031; Art. 87a
+    applies from 1 November 2026 (Art. 97, second paragraph, point (1)(m)), so no earlier
+    obligation exists. -/
+def evaluationOnTime (done : Date) : Bool := decide (done ≤ evaluationDeadline)
+
+/-- The evaluation deadline of Art. 87a is the last day of the unprolonged Luxembourg timeframe of
+    Art. 97, third paragraph. -/
+theorem evaluation_at_luxembourg_end : evaluationDeadline = luxembourgLastDay false := rfl
+
+/-! ## Who does what (Arts. 87a, 88, 89, 90, 91 and 95) -/
+
+/-- The actors of Title V. -/
+inductive Actor where
+  | memberStates
+  | competentAuthorities
+  | commission
+  | administrativeCommission
+  /-- The Advisory Committee of Art. 75 of the basic Regulation. -/
+  | advisoryCommittee
+  deriving DecidableEq, Repr
+
+/-- The tasks of Title V. -/
+inductive Task where
+  /-- Art. 87a, first and third paragraphs: evaluation and report to the European Parliament,
+      the Council and the Economic and Social Committee. -/
+  | evaluateAndReport
+  /-- Art. 87a, third paragraph: provide the Commission with the information for the report. -/
+  | informForEvaluation
+  /-- Art. 88(1): notify the details of the bodies of Art. 1(m), (q) and (r) of the basic
+      Regulation, Art. 1(2)(a) and (b) of the implementing Regulation and designated
+      institutions. -/
+  | notifyBodies
+  /-- Art. 88(3): structure, content, detailed arrangements, common format and model of the
+      notification. -/
+  | notificationFormat
+  /-- Art. 88(4): establish and manage the public database of Annex 4. -/
+  | manageDatabase
+  /-- Art. 88(4): input of the national contact information into the database. -/
+  | inputContactInformation
+  /-- Art. 88(4): accuracy of that input. -/
+  | ensureAccuracy
+  /-- Art. 88(5): keep the notified information up to date. -/
+  | keepUpToDate
+  /-- Art. 89(1): prepare the information on rights and formalities, disseminate it online where
+      possible, keep it updated, monitor the quality of services. -/
+  | prepareInformation
+  /-- Art. 89(2): opinions and recommendations on the information. -/
+  | adviseOnInformation
+  /-- Art. 89(3) (until 31 October 2026): ensure that institutions are aware of and apply the
+      Union provisions, including the decisions of the Administrative Commission. -/
+  | ensureInstitutionsApply
+  /-- Art. 90: fix the date for determining the exchange rate. -/
+  | fixExchangeRateDate
+  /-- Art. 91: compile statistics and forward them to the secretariat of the Administrative
+      Commission. -/
+  | compileStatistics
+  /-- Art. 91: define the plan and method of the statistics. -/
+  | statisticsMethod
+  /-- Art. 91: disseminate the statistical information. -/
+  | disseminateStatistics
+  /-- Art. 95(1): agree an extension of the transitional periods for electronic exchanges. -/
+  | extendTransition
+  /-- Art. 95(2): lay down the practical arrangements for the transitional periods. -/
+  | transitionArrangements
+  deriving DecidableEq, Repr
+
+/-- Who is responsible for each task. -/
+def responsible : Task → Actor
+  | .evaluateAndReport => .commission
+  | .informForEvaluation => .memberStates
+  | .notifyBodies => .memberStates
+  | .notificationFormat => .administrativeCommission
+  | .manageDatabase => .commission
+  | .inputContactInformation => .memberStates
+  | .ensureAccuracy => .memberStates
+  | .keepUpToDate => .memberStates
+  | .prepareInformation => .administrativeCommission
+  | .adviseOnInformation => .advisoryCommittee
+  | .ensureInstitutionsApply => .competentAuthorities
+  | .fixExchangeRateDate => .administrativeCommission
+  | .compileStatistics => .competentAuthorities
+  | .statisticsMethod => .administrativeCommission
+  | .disseminateStatistics => .commission
+  | .extendTransition => .administrativeCommission
+  | .transitionArrangements => .administrativeCommission
+
+/-- Whether the task is an obligation ("shall") rather than a power ("may"): Art. 89(2) and
+    Art. 95(1), third subparagraph, confer powers. -/
+def mandatory : Task → Bool
+  | .adviseOnInformation | .extendTransition => false
+  | _ => true
+
+/-- The task exists on the date: Art. 87a applies from 1 November 2026 (Art. 97, second
+    paragraph, point (1)(m)); Art. 89(3) was deleted with effect from that date (point (1)(n)). -/
+def taskExists (t : Task) (d : Date) : Bool :=
+  match t with
+  | .evaluateAndReport | .informForEvaluation => decide (amendmentDate ≤ d)
+  | .ensureInstitutionsApply => decide (entryIntoForce ≤ d) && decide (d < amendmentDate)
+  | _ => decide (entryIntoForce ≤ d)
+
+/-- Art. 88(4) and (5): the Commission establishes and manages the database, but the Member States
+    alone answer for its content (input, accuracy and updating). -/
+theorem database_content_member_states :
+    responsible .manageDatabase = .commission ∧ responsible .inputContactInformation = .memberStates ∧
+      responsible .ensureAccuracy = .memberStates ∧ responsible .keepUpToDate = .memberStates :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+/-- Art. 89(3) and Art. 97, second paragraph, point (1)(n): from 1 November 2026 the competent
+    authorities' duty to ensure that institutions apply Union law no longer exists in Art. 89. -/
+theorem art89_3_gone (d : Date) (h : amendmentDate ≤ d) :
+    taskExists .ensureInstitutionsApply d = false := by
+  have : ¬ d < amendmentDate := by
+    show ¬ d.toDays < amendmentDate.toDays
+    have : amendmentDate.toDays ≤ d.toDays := h
+    omega
+  simp [taskExists, this]
+
+/-- Art. 91: the competent authorities' only obligations in Title V on 12 December 2026 are the
+    statistics (Art. 89(3) having gone). -/
+theorem competent_authorities_2026 (t : Task) (h : responsible t = .competentAuthorities)
+    (he : taskExists t ⟨2026, 12, 12⟩ = true) : t = .compileStatistics := by
+  cases t <;> first | rfl | (simp [responsible] at h) | (revert he; decide) | skip
+  all_goals exact absurd he (by decide)
+
+/-- A body notified under Art. 88(1). -/
+inductive Body where
+  /-- Art. 1(m) of the basic Regulation. -/
+  | competentAuthority
+  /-- Art. 1(q) of the basic Regulation. -/
+  | competentInstitution
+  /-- Art. 1(r) of the basic Regulation. -/
+  | institutionOfResidence
+  | institutionOfStay
+  /-- Art. 1(2)(b) of the implementing Regulation. -/
+  | liaisonBody
+  /-- Art. 1(2)(a) of the implementing Regulation. -/
+  | accessPoint
+  /-- An institution designated in accordance with the implementing Regulation. -/
+  | designatedInstitution
+  deriving DecidableEq, Repr
+
+/-- An entry of the database of Art. 88(4) and Annex 4. -/
+structure Notification where
+  state : MemberState
+  body : Body
+  /-- Art. 88(2): identification code. -/
+  identificationCode : Option String
+  /-- Art. 88(2): electronic address. -/
+  electronicAddress : Option String
+  deriving DecidableEq, Repr
+
+/-- Art. 88(2): the body has an electronic identity, an identification code and an electronic
+    address. -/
+def hasElectronicIdentity (n : Notification) : Bool :=
+  n.identificationCode.isSome && n.electronicAddress.isSome
+
+/-- Art. 88(4): the Member State responsible for the accuracy of an entry is the Member State that
+    notified it. -/
+def accuracyResponsibility (n : Notification) : MemberState := n.state
+
+/-! ## Currency conversion (Art. 90, Decision H12) -/
+
+/-- Decision H12, para. 8: it applies from its publication, 28 February 2022 (OJ C 93). -/
+def h12From : Date := ⟨2022, 2, 28⟩
+
+/-- An operation for which Decision H12 fixes the date of the rate. -/
+inductive Operation where
+  /-- Para. 2: any other operation, on the day it is performed. -/
+  | other (performed : Date)
+  /-- Paras. 3(a) and 4: first calculation or recalculation of a benefit where amounts of a
+      period before the date for which the benefit is calculated are taken into account: the
+      last day of that period. -/
+  | periodAmounts (periodEnd : Date)
+  /-- Paras. 3(b) and 4: one amount is taken into account: the first day of the month
+      immediately preceding the month when the provision must be applied. -/
+  | singleAmount (applied : Date)
+  /-- Para. 5: recalculation of a regularly indexed benefit: the first day of the month preceding
+      the month when the indexation is due, unless national legislation provides otherwise
+      (`nationalDate`). -/
+  | indexation (due : Date) (nationalDate : Option Date)
+  /-- Para. 6(a): offsetting from arrears or ongoing payments: the ECB working day immediately
+      preceding the day the applicant party sent the final request. -/
+  | offsetting (finalRequestSent : Date)
+  /-- Para. 6(b): recovery: the ECB working day immediately preceding the day the applicant party
+      sent the first request. -/
+  | recovery (firstRequestSent : Date)
+  /-- Para. 7: comparison under Art. 65(6) and (7) of the basic Regulation and Art. 70 of the
+      implementing Regulation: the first day of the calendar month in which the reimbursable
+      period ended. -/
+  | unemploymentReimbursement (periodEnd : Date)
+  deriving DecidableEq, Repr
+
+/-- The first day of the month preceding the month of the date. -/
+def firstOfPrecedingMonth (d : Date) : Date :=
+  if d.month ≤ 1 then ⟨d.year - 1, 12, 1⟩ else ⟨d.year, d.month - 1, 1⟩
+
+/-- Search backwards from day number `n` for a working day (`Reg1182_71.isWorkingDay`: neither a
+    weekend nor a listed holiday), with `fuel` steps. -/
+def searchBack (hol : List Date) : Nat → Nat → Option Nat
+  | 0, _ => none
+  | f + 1, n => if Reg1182_71.isWorkingDay hol n then some n else searchBack hol f (n - 1)
+
+/-- Decision H12, para. 6: the ECB working day immediately preceding a date. `ecbClosed` lists the
+    weekdays on which the ECB publishes no reference rate (an input: the TARGET closing days). -/
+def precedingEcbDay (ecbClosed : List Date) (d : Date) : Option Date :=
+  if d.toDays = 0 then none
+  else (searchBack ecbClosed d.toDays (d.toDays - 1)).map Date.ofDays
+
+/-- Decision H12: the date whose ECB reference rate is used. -/
+def rateDate (ecbClosed : List Date) : Operation → Option Date
+  | .other d => some d
+  | .periodAmounts e => some e
+  | .singleAmount a => some (firstOfPrecedingMonth a)
+  | .indexation due national => some (national.getD (firstOfPrecedingMonth due))
+  | .offsetting s => precedingEcbDay ecbClosed s
+  | .recovery s => precedingEcbDay ecbClosed s
+  | .unemploymentReimbursement e => some ⟨e.year, e.month, 1⟩
+
+/-- Art. 90: an ECB euro reference rate, in units of the currency per euro, in ten-thousandths
+    (the euro itself is `10000`). -/
+abbrev Rate := Nat
+
+/-- Art. 90: converts an amount from a currency quoted at `fromRate` to one quoted at `toRate`,
+    through the two ECB euro rates (Assumption: the cross rate), rounded down. -/
+def convert (amount : Nat) (fromRate toRate : Rate) : Nat := amount * toRate / fromRate
+
+/-- The search finds a working day, not after its starting point, and no working day lies between
+    the two. -/
+theorem searchBack_spec (hol : List Date) (f n m : Nat) (h : searchBack hol f n = some m) :
+    Reg1182_71.isWorkingDay hol m = true ∧ m ≤ n ∧
+      ∀ k, m < k → k ≤ n → Reg1182_71.isWorkingDay hol k = false := by
+  induction f generalizing n with
+  | zero => simp [searchBack] at h
+  | succ f ih =>
+    simp only [searchBack] at h
+    split at h
+    · rename_i hw
+      simp only [Option.some.injEq] at h
+      subst h
+      exact ⟨hw, Nat.le_refl _, fun k h1 h2 => absurd h2 (by omega)⟩
+    · rename_i hw
+      obtain ⟨h1, h2, h3⟩ := ih (n - 1) h
+      refine ⟨h1, by omega, fun k hk1 hk2 => ?_⟩
+      by_cases hk : k ≤ n - 1
+      · exact h3 k hk1 hk
+      · have : k = n := by omega
+        subst this
+        simpa using hw
+
+/-- Decision H12, para. 6: the date found is an ECB working day strictly before the request, and
+    it is the latest one. -/
+theorem precedingEcbDay_spec (hol : List Date) (d r : Date) (h : precedingEcbDay hol d = some r) :
+    Reg1182_71.isWorkingDay hol r.toDays = true ∧ r.toDays < d.toDays ∧
+      ∀ k, r.toDays < k → k < d.toDays → Reg1182_71.isWorkingDay hol k = false := by
+  unfold precedingEcbDay at h
+  split at h
+  · cases h
+  · rename_i h0
+    cases hs : searchBack hol d.toDays (d.toDays - 1) with
+    | none => simp [hs] at h
+    | some m =>
+      simp only [hs, Option.map_some, Option.some.injEq] at h
+      subst h
+      have hm := (Date.ofDays_spec m).2
+      obtain ⟨h1, h2, h3⟩ := searchBack_spec hol _ _ m hs
+      rw [hm]
+      exact ⟨h1, by omega, fun k hk1 hk2 => h3 k hk1 (by omega)⟩
+
+/-- Converting with the same rate on both sides changes nothing. -/
+theorem convert_same (amount r : Nat) (hr : 0 < r) : convert amount r r = amount := by
+  simp [convert, Nat.mul_div_cancel _ hr]
+
+/-- Rounding down never favours either side: converting and converting back never gives more
+    than the original amount. -/
+theorem convert_round_trip_le (amount a b : Nat) :
+    convert (convert amount a b) b a ≤ amount := by
+  unfold convert
+  have h1 : amount * b / a * a ≤ amount * b := Nat.div_mul_le_self _ _
+  exact Nat.div_le_of_le_mul (by rw [Nat.mul_comm b amount]; exact h1)
+
+/-- A larger amount never converts to a smaller one. -/
+theorem convert_mono (x y a b : Nat) (h : x ≤ y) : convert x a b ≤ convert y a b :=
+  Nat.div_le_div_right (Nat.mul_le_mul_right _ h)
+
+/-! ## Transitional provisions (Art. 93, with Art. 87b of the basic Regulation) -/
+
+/-- The transitional Articles of the basic Regulation. -/
+inductive BasicTransitional where
+  /-- Art. 87 (application from 1 May 2010). -/
+  | art87
+  /-- Art. 87a (Regulation (EU) No 465/2012). -/
+  | art87a
+  /-- Art. 87b (Regulation (EU) 2026/2359). -/
+  | art87b
+  deriving DecidableEq, Repr
+
+/-- Art. 93 in its two wordings: the transitional Articles of the basic Regulation that apply to
+    the situations covered by the implementing Regulation. -/
+def art93 (d : Date) : List BasicTransitional :=
+  match wordingOn d with
+  | .original => [.art87]
+  | .amended => [.art87, .art87a, .art87b]
+
+/-- Art. 93 with Art. 87b(1) and (3) of the basic Regulation: the date from which a right under a
+    provision listed in Art. 97, second paragraph, exists for a contingency on the given date. A
+    right may relate to a contingency before the date of application, but none is acquired before
+    that date. For a provision not listed, the date of the contingency. -/
+def rightFrom (q : Query) (contingency : Date) : Date :=
+  match stageOf q with
+  | some s => if contingency < s.date then s.date else contingency
+  | none => contingency
+
+/-- Art. 87b(1): no right under a listed provision before its date of application. -/
+theorem rightFrom_ge (q : Query) (s : Stage) (c : Date) (h : stageOf q = some s) :
+    s.date ≤ rightFrom q c := by
+  unfold rightFrom
+  rw [h]
+  show s.date.toDays ≤ (if c < s.date then s.date else c).toDays
+  split
+  · exact Nat.le_refl _
+  · rename_i hc
+    have : ¬ c.toDays < s.date.toDays := hc
+    omega
+
+/-- Art. 87b(3): a contingency before the date of application gives a right from that date. -/
+theorem rightFrom_earlier_contingency (q : Query) (s : Stage) (c : Date)
+    (h : stageOf q = some s) (hc : c < s.date) : rightFrom q c = s.date := by
+  simp [rightFrom, h, hc]
+
+/-! ## Transitional provisions relating to unemployment benefits (Art. 94a) -/
+
+/-- Art. 94a(1): the version of Arts. 56 and 70 and Annex 5 for an unemployment benefit applied
+    for on `submitted`, on a later date `d`: the old version continues for an application submitted
+    when the old version applied to the person (Assumption), otherwise the version on `d`. -/
+def art94a_1 (submitted d : Date) (luxembourgLast prolonged : Bool) : Version :=
+  match unemploymentVersion submitted luxembourgLast prolonged with
+  | .current => .current
+  | .reformed => unemploymentVersion d luxembourgLast prolonged
+
+/-- Art. 94a(2) and (3): the version of Art. 73 for a settlement of claims, and of Section 3 of
+    Chapter III of Title IV for a request or contestation, started or made on `start`, on a later
+    date `d`: the old version continues for anything started before 2 November 2028. -/
+def art94a_2_3 (start d : Date) : Version :=
+  match versionOn start with
+  | .current => .current
+  | .reformed => versionOn d
+
+/-- Once the new version applies, it keeps applying. -/
+theorem versionOn_mono (a b : Date) (h : a ≤ b) (ha : versionOn a = .reformed) :
+    versionOn b = .reformed := by
+  unfold versionOn at *
+  split at ha
+  · rename_i h1
+    have : reformDate ≤ b := by
+      show reformDate.toDays ≤ b.toDays
+      have : reformDate.toDays ≤ a.toDays := h1
+      have : a.toDays ≤ b.toDays := h
+      omega
+    simp [this]
+  · cases ha
+
+theorem unemploymentVersion_mono (a b : Date) (lu pr : Bool) (h : a ≤ b)
+    (ha : unemploymentVersion a lu pr = .reformed) :
+    unemploymentVersion b lu pr = .reformed := by
+  unfold unemploymentVersion at *
+  split at ha
+  · cases ha
+  · rename_i hn
+    have hb : ¬ (lu && decide (b ≤ luxembourgLastDay pr)) = true := by
+      intro hb
+      apply hn
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at hb ⊢
+      refine ⟨hb.1, ?_⟩
+      show a.toDays ≤ (luxembourgLastDay pr).toDays
+      have : a.toDays ≤ b.toDays := h
+      have : b.toDays ≤ (luxembourgLastDay pr).toDays := hb.2
+      omega
+    simp only [hb]
+    exact versionOn_mono a b h ha
+
+/-- Art. 94a(1): the version is fixed on the day of the application and does not change while
+    the claim is handled. -/
+theorem art94a_1_fixed (submitted d : Date) (lu pr : Bool) (h : submitted ≤ d) :
+    art94a_1 submitted d lu pr = unemploymentVersion submitted lu pr := by
+  unfold art94a_1
+  cases hv : unemploymentVersion submitted lu pr with
+  | current => rfl
+  | reformed => exact unemploymentVersion_mono submitted d lu pr h hv
+
+/-- Art. 94a(2) and (3): the same for settlements, requests and contestations. -/
+theorem art94a_2_3_fixed (start d : Date) (h : start ≤ d) :
+    art94a_2_3 start d = versionOn start := by
+  unfold art94a_2_3
+  cases hv : versionOn start with
+  | current => rfl
+  | reformed => exact versionOn_mono start d h hv
+
+/-- Art. 94a(2) and (3) depart from the plain switch of Art. 97: a request made on
+    1 November 2028 keeps the old version when it is handled in 2029. -/
+theorem art94a_pending_request :
+    art94a_2_3 ⟨2028, 11, 1⟩ ⟨2029, 3, 1⟩ = .current ∧ versionOn ⟨2029, 3, 1⟩ = .reformed := by
+  decide
+
+/-! ## Transitional period for electronic data exchanges (Art. 95) -/
+
+/-- Art. 95(1): the transitional period may not exceed 24 months from the entry into force of the
+    implementing Regulation (it ends before 1 May 2012), unless the Administrative Commission
+    agreed an extension (an input: the first day on which the period no longer runs). -/
+def transitionEnd (extension : Option Date) : Date :=
+  extension.getD (entryIntoForce.addMonths 24)
+
+/-- Art. 95(1): a Member State may still exchange data other than by electronic means under the
+    transitional period on the date. -/
+def inTransition (d : Date) (extension : Option Date) : Bool :=
+  decide (entryIntoForce ≤ d) && decide (d < transitionEnd extension)
+
+/-- Art. 95(1): without an extension, the transitional period ends on 30 April 2012. -/
+theorem transition_24_months : transitionEnd none = ⟨2012, 5, 1⟩ := by decide
+
+/-! ## Repeal of Regulation (EEC) No 574/72 (Art. 96) -/
+
+/-- Art. 96(1), second subparagraph: the instruments for which Regulation 574/72 remains in
+    force. -/
+inductive Residual where
+  /-- Point (a): Regulation (EC) No 859/2003 (third-country nationals). -/
+  | thirdCountryNationals
+  /-- Point (b): Regulation (EEC) No 1661/85 (Greenland). -/
+  | greenland
+  /-- Point (c): the EEA Agreement, the Agreement with Switzerland and other agreements referring
+      to Regulation 574/72. -/
+  | agreement
+  deriving DecidableEq, Repr
+
+/-- A situation for Art. 96: governed by one of the instruments of para. 1(a) to (c), or not. -/
+structure Context96 where
+  residual : Option Residual
+  /-- The instrument has been repealed or amended on the basis of the implementing Regulation
+      (an input). -/
+  updated : Bool := false
+  deriving DecidableEq, Repr
+
+/-- Art. 96(1): Regulation 574/72 applies to the situation on the date, for its Article `art`:
+    before 1 May 2010 always; afterwards only for the instruments of para. 1(a) to (c) not yet
+    updated, and, from 1 November 2026, with the exception of its Art. 107 (Art. 97, second
+    paragraph, point (1)(p)). -/
+def reg574Applies (c : Context96) (d : Date) (art : Nat) : Bool :=
+  if d < entryIntoForce then true
+  else c.residual.isSome && !c.updated && (art != 107 || decide (d < amendmentDate))
+
+/-- The currency conversion rule. -/
+inductive ConversionRule where
+  /-- Art. 107 of Regulation 574/72. -/
+  | reg574Art107
+  /-- Art. 90 of the implementing Regulation. -/
+  | art90
+  deriving DecidableEq, Repr
+
+/-- Art. 96(1a), from 1 November 2026: for the instruments of para. 1, currency conversion is
+    governed by Art. 90; before, by Art. 107 of Regulation 574/72 where that Regulation applied. -/
+def conversionRule (c : Context96) (d : Date) : ConversionRule :=
+  if reg574Applies c d 107 then .reg574Art107 else .art90
+
+/-- The Regulation a reference to Regulation 574/72 points to. -/
+inductive Implementing where
+  | reg574
+  | reg987
+  deriving DecidableEq, Repr
+
+/-- Art. 96(2): in Directive 98/49/EC and all other acts, a reference to Regulation 574/72 is read
+    as a reference to the implementing Regulation, except where Regulation 574/72 remains in
+    force under para. 1. -/
+def referenceTo574 (c : Context96) (d : Date) : Implementing :=
+  if reg574Applies c d 0 then .reg574 else .reg987
+
+/-- Art. 96(1a): from 1 November 2026, currency conversion is governed by Art. 90 in every
+    situation. -/
+theorem conversion_art90 (c : Context96) (d : Date) (h : amendmentDate ≤ d) :
+    conversionRule c d = .art90 := by
+  have h1 : ¬ d < entryIntoForce := by
+    show ¬ d.toDays < entryIntoForce.toDays
+    have : amendmentDate.toDays ≤ d.toDays := h
+    have : entryIntoForce.toDays < amendmentDate.toDays := by decide
+    omega
+  have h2 : ¬ d < amendmentDate := by
+    show ¬ d.toDays < amendmentDate.toDays
+    have : amendmentDate.toDays ≤ d.toDays := h
+    omega
+  simp [conversionRule, reg574Applies, h1, h2]
+
+/-- Art. 96(1): outside the instruments of para. 1(a) to (c), Regulation 574/72 has no effect from
+    1 May 2010. -/
+theorem repealed_general (c : Context96) (d : Date) (n : Nat) (hc : c.residual = none)
+    (h : entryIntoForce ≤ d) : reg574Applies c d n = false := by
+  have : ¬ d < entryIntoForce := by
+    show ¬ d.toDays < entryIntoForce.toDays
+    have : entryIntoForce.toDays ≤ d.toDays := h
+    omega
+  simp [reg574Applies, this, hc]
+
+/-- Art. 96(1), second subparagraph, as amended: the other provisions of Regulation 574/72 keep
+    applying to the instruments of points (a) to (c) not yet updated. -/
+theorem residual_keeps_574 (c : Context96) (d : Date) (n : Nat) (hr : c.residual.isSome)
+    (hu : c.updated = false) (hn : n ≠ 107) : reg574Applies c d n = true := by
+  unfold reg574Applies
+  split
+  · rfl
+  · simp [hr, hu, hn]
+
 end EuLaw.Social.ImplementingFinalProvisions

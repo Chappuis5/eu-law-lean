@@ -402,6 +402,8 @@ import EuLawLean.Social.WorkersFreeMovement
 import EuLawLean.Social.WorkersFreeMovementTests
 import EuLawLean.Social.RoadTransportWorkingTime
 import EuLawLean.Social.RoadTransportWorkingTimeTests
+import EuLawLean.Social.ImplementingFinalProvisions
+import EuLawLean.Social.ImplementingFinalProvisionsTests
 import EuLawLean.Social.SeafarersWorkingTime
 import EuLawLean.Social.SeafarersWorkingTimeTests
 import EuLawLean.Environment.Natura2000
