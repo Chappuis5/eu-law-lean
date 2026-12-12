@@ -20,11 +20,13 @@ Sources, retrieved from CELLAR on 10 December 2026:
   - from 1 November 2026: Art. 11(5) (flight crew, home base), Art. 50(2), Art. 72(ea),
     Arts. 75a, 86 to 88c, most Annexes; in 987/2009 e.g. Art. 1(2) (definition of fraud),
     Art. 65, Art. 87a;
-  - from 1 January 2027: Art. 64 (export of unemployment benefits: six months instead of three);
-  - from 2 November 2028: Art. 11(2), Art. 12 (posting), Art. 13(4a) and (5), Arts. 61 to 63,
-    64(1)(c) and (3), 64a, 65 (unemployed persons who resided in another Member State) and the
-    deletion of Art. 65a; in 987/2009 Art. 14(1), (1a), (3), (5a), (10), (12), Art. 15 (prior
-    notification of postings) and Art. 16;
+  - from 1 January 2027: Art. 64 of 987/2009 (monthly fixed amounts for the reimbursement of
+    benefits in kind; Art. 97, second paragraph, point (3), of 987/2009);
+  - from 2 November 2028: Art. 11(2), Art. 12 (posting), Art. 13(4a) and (5), Arts. 60a to 63,
+    64(1)(c) and (3) (export of unemployment benefits: six months instead of three), 64a, 65
+    (unemployed persons who resided in another Member State) and the deletion of Art. 65a; in
+    987/2009 Art. 14(1), (1a), (3), (5a), (10), (12), Art. 15 (prior notification of postings)
+    and Art. 16;
   - Luxembourg: for persons for whom Luxembourg was the competent Member State during their last
     activity, Arts. 65, 65a and 86 in the version in force before 1 November 2026 apply until
     2 November 2031, which Luxembourg may prolong until 2 November 2033.
@@ -626,15 +628,22 @@ theorem aggregation_monotone (minimum : Nat) (c : PensionClaim) (cs : List Pensi
 
 /-- Art. 64(1)(c): the period during which a wholly unemployed person going to another Member
     State to seek work retains benefits, in months, before any extension: three months under the
-    text applicable until 31 December 2026 (extendable up to six), six months from 1 January 2027
-    (Art. 91, third paragraph, point (3); extendable until the end of entitlement); never longer
-    than the entitlement under the competent legislation. -/
+    text applicable until 1 November 2028 (extendable up to six), six months under the text as
+    amended by Regulation (EU) 2026/2359, which applies from 2 November 2028 (Art. 91, third
+    paragraph, point (2)(l); extendable until the end of entitlement); never longer than the
+    (remaining) entitlement under the competent legislation. `d` is the date on which the claim
+    for unemployment benefits was submitted: Title III, Chapter 6, in the version in force before
+    1 November 2026, continues to apply to benefits claimed before 2 November 2028 (Art. 87b(6)). -/
 def exportMonths (d : Date) (entitlementMonths : Nat) : Nat :=
-  min entitlementMonths (if (⟨2027, 1, 1⟩ : Date) ≤ d then 6 else 3)
+  min entitlementMonths (match versionOn d with | .current => 3 | .reformed => 6)
 
-/-- Art. 64(1)(c): the maximum period to which the competent services may extend it. -/
+/-- Art. 64(1)(c): the maximum period to which the competent services may extend it (at most
+    six months under the text applicable until 1 November 2028, the end of entitlement under the
+    amended text). -/
 def exportMaxMonths (d : Date) (entitlementMonths : Nat) : Nat :=
-  if (⟨2027, 1, 1⟩ : Date) ≤ d then entitlementMonths else min entitlementMonths 6
+  match versionOn d with
+  | .current => min entitlementMonths 6
+  | .reformed => entitlementMonths
 
 /-- Degree of unemployment. -/
 inductive Unemployment where

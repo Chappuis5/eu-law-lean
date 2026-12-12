@@ -245,12 +245,17 @@ def austria : PensionClaim :=
 
 /-! ## Unemployment -/
 
--- Art. 64(1)(c): three months of export in December 2026, six from 1 January 2027.
+-- Art. 64(1)(c): three months of export for a claim submitted in December 2026 or in 2027, six
+-- for a claim submitted from 2 November 2028 (Art. 91, third paragraph, point (2)(l)); the date
+-- of 1 January 2027 in Art. 97 of 987/2009 concerns Art. 64 of that Regulation, not this one.
 #guard exportMonths today 12 == 3
-#guard exportMonths ⟨2027, 1, 1⟩ 12 == 6
-#guard exportMonths ⟨2027, 1, 1⟩ 4 == 4
+#guard exportMonths ⟨2027, 1, 1⟩ 12 == 3
+#guard exportMonths ⟨2028, 11, 1⟩ 12 == 3
+#guard exportMonths ⟨2028, 11, 2⟩ 12 == 6
+#guard exportMonths ⟨2028, 11, 2⟩ 4 == 4
 #guard exportMaxMonths today 12 == 6
-#guard exportMaxMonths ⟨2027, 1, 1⟩ 12 == 12
+#guard exportMaxMonths ⟨2027, 1, 1⟩ 12 == 6
+#guard exportMaxMonths ⟨2028, 11, 2⟩ 12 == 12
 
 /-- A frontier worker living in Belgium and working in the Netherlands becomes wholly
     unemployed. -/
