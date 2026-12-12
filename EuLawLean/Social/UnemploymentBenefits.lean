@@ -10,7 +10,8 @@ Source: Regulation (EC) No 883/2004 on the coordination of social security syste
 <https://eur-lex.europa.eu/eli/reg/2004/883/oj>, Art. 60a and Title III, Chapter 6 (Arts. 61 to
 65), in the consolidated text `02004R0883-20261101` retrieved from CELLAR on 12 December 2026,
 compared with the previous consolidated text `02004R0883-20190731`, and Regulation (EU)
-2026/2359 of 7 October 2026 (OJ L, 2026/2359, 27.10.2026), Art. 1, points (24) to (28) and (39).
+2026/2359 of 7 October 2026 (OJ L, 2026/2359, 27.10.2026), Art. 1, points (24) to (29), (36)
+and (39).
 
 ## Which text applies
 
