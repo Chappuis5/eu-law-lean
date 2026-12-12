@@ -1873,3 +1873,7 @@ import EuLawLean.Social.Invalidity
 import EuLawLean.Social.InvalidityTests
 import EuLawLean.Environment.WaterReuse
 import EuLawLean.Environment.WaterReuseTests
+import EuLawLean.Food.QuickFrozenMonitoring
+import EuLawLean.Food.QuickFrozenMonitoringTests
+import EuLawLean.Food.QuickFrozenInspection
+import EuLawLean.Food.QuickFrozenInspectionTests
