@@ -238,7 +238,8 @@ def fr : FamilyApplication :=
 #guard payments { lu with supplementDue := false } ⟨2027, 4, 9⟩ == ⟨0, 250⟩
 
 -- Para. 4 with Art. 6(3): a difference of views arising on 31 January 2027 may go to the
--- Administrative Commission from 28 February 2027 (stated reading; otherwise 1 March); referred on 1 March, it seeks reconciliation by
+-- Administrative Commission from 28 February 2027 (stated reading; otherwise 1 March);
+-- referred on 1 March, it seeks reconciliation by
 -- Wednesday 1 September 2027.
 #guard earliestReferral ⟨2027, 1, 31⟩ == ⟨2027, 2, 28⟩
 #guard reconciliationDeadline [] ⟨2027, 3, 1⟩ == ⟨2027, 9, 1⟩
