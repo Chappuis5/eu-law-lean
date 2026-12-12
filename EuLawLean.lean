@@ -538,6 +538,8 @@ import EuLawLean.Social.EqualTreatment
 import EuLawLean.Social.EqualTreatmentTests
 import EuLawLean.Social.EqualityBodies
 import EuLawLean.Social.EqualityBodiesTests
+import EuLawLean.Social.AccidentsAtWork
+import EuLawLean.Social.AccidentsAtWorkTests
 import EuLawLean.Social.EuropeanWorksCouncils
 import EuLawLean.Social.EuropeanWorksCouncilsTests
 import EuLawLean.Social.SelfEmployedEquality
