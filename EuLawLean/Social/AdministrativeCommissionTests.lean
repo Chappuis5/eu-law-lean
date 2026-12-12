@@ -88,8 +88,8 @@ def eightSmall : List Institutions.MemberState :=
 -- The Commission representative and expert advisers attend but do not vote.
 #guard !Attendee.commission.votes && !(Attendee.expertAdviser .france).votes
 #guard (Attendee.government .france).votes
--- Norway applies the Regulations through the EEA Agreement but is not a Member State in
--- Art. 71(1).
+-- Norway is not a Member State in the sense of Art. 71(1): no seat there (its participation
+-- under the EEA Agreement is not modelled).
 #guard seat .NO == none && seat .FR == some .france
 
 /-! ## Art. 72 to 74: tasks and prerequisites -/
@@ -213,7 +213,8 @@ def fifteenLargest : List Institutions.MemberState :=
 /-! ## Arts. 89 and 90 -/
 
 -- Regulation 1408/71 applies to a claim on 30 April 2010, not on 1 May 2010 outside the listed
--- purposes; for the Greenland Regulation it remains in force.
+-- purposes; for the Greenland Regulation it remains in force as long as that Regulation has
+-- been neither repealed nor modified (an input, here left at its default).
 #guard reg1408Effective ⟨2010, 4, 30⟩ none
 #guard !reg1408Effective ⟨2010, 5, 1⟩ none
 #guard reg1408Effective ⟨2026, 12, 12⟩ (some .reg1661_85)

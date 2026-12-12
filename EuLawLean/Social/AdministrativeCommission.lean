@@ -24,12 +24,16 @@ Sources, retrieved from CELLAR on 12 December 2026:
 * Regulation (EU) 2019/1149 establishing a European Labour Authority (OJ L 186, 11.7.2019), whose
   Art. 45 inserted Art. 74a, in force from 31 July 2019 (its Art. 49: twentieth day following
   publication);
-* judgment of the Court of 14 May 1981, Romano, Case 98/80, EU:C:1981:104 (CELEX 61980CJ0098),
-  operative part, point 1.
+* judgment of the Court of 14 May 1981, Romano, Case 98/80 (CELEX 61980CJ0098), operative part,
+  point 1.
 
 Arts. 71(1) and (3), 72(a) to (g), 73, 74, 75, 89 and 90 are unchanged since 2004, apart from
 "the European Commission" in place of "the Commission of the European Communities" (Regulation
-(EC) No 988/2009, marker M3), which also gave Art. 71(2) its present wording. There is no
+(EU) No 465/2012, marker M3, in force from 28 June 2012). Regulation (EU) No 465/2012 also
+replaced Art. 71(2): in 2004 only the rules (mutual agreement) and the decisions on questions of
+interpretation ("the voting rules established by the Treaty") had a voting rule; since then the
+Administrative Commission acts by a qualified majority as defined by the Treaties, except for
+its rules. The earlier wording is not modelled. There is no
 Art. 76a in the consolidated text. Regulation (EU) 2026/2359 says that Art. 75a is inserted in
 Title V; the consolidated text shows it at the end of Title IV. Nothing turns on the place.
 
@@ -111,9 +115,11 @@ Title V; the consolidated text shows it at the end of Title IV. Nothing turns on
   the committee delivers no opinion may be adopted unless a simple majority opposes it.
 * Art. 91, third paragraph: provisions amended by Regulation (EU) 2026/2359 but listed in neither
   point apply in their new version from its entry into force, 1 November 2026. Comparing Art. 1
-  of Regulation (EU) 2026/2359 and its Annex I with both points, the only such provision is the
-  title of Chapter 1 of Title III (long-term care); every amended Annex is listed. Art. 13(4a)
-  is listed in point (2)(f) although Regulation (EU) 2026/2359 does not amend it.
+  of Regulation (EU) 2026/2359 and its Annex I with both points, the only such provision, apart
+  from Art. 91 itself and the recitals, is the title of Chapter 1 of Title III (long-term care);
+  every amended Annex is listed. Art. 1, point (15), of Regulation (EU) 2026/2359 says that
+  Art. 13(5) is replaced, but the text it inserts also contains a new paragraph 4a, which
+  point (2)(f) lists with paragraph 5.
 * Art. 91, fourth paragraph, "until 2 November 2031": read as inclusive, as in
   `EuLaw.Social.SocialSecurity.art65Version`.
 
