@@ -40,7 +40,7 @@ open EuLaw.Time EuLaw.Social.SocialSecurity EuLaw.Social.Reimbursements
 #guard basis .ES .otherSickness == .actualExpenditure
 -- An accident at work: always actual costs (Art. 41(1) of the basic Regulation).
 #guard basis .SE .accidentAtWork == .actualExpenditure
--- The Member States that left Annex 3 (Finland, Malta, the Netherlands) are not in it.
+-- Finland, Malta and the Netherlands are not listed in Annex 3.
 #guard [MemberState.FI, .MT, .NL].all (fun s => !claimsFixedAmounts s)
 
 /-! ## Art. 64: fixed amounts -/

@@ -1,4 +1,5 @@
 import EuLawLean.Social.SocialSecurity
+import EuLawLean.Social.PensionersSickness
 import EuLawLean.Time.Reg1182_71
 
 /-!
@@ -37,7 +38,8 @@ Annex 3 of the implementing Regulation was not amended by Regulation (EU) 2026/2
 the same in both consolidated texts.
 
 This module reuses `MemberState`, `Version`, `versionOn`, `reformDate` and `total` from
-`EuLawLean/Social/SocialSecurity.lean`.
+`EuLawLean/Social/SocialSecurity.lean`, and Annex IV of the basic Regulation by date (`annexIV`)
+from `EuLawLean/Social/PensionersSickness.lean`.
 
 ## What is modelled
 
@@ -121,7 +123,9 @@ it is multiplied by the number of months (the Regulation sets no rounding rule);
   inputs. Art. 64(2): the expenditure and the average number of persons are inputs, and the
   schemes of Art. 23 that they cover are not listed.
 * Art. 68: how interest accrues (simple or compound, day count) is not set by the Regulation and
-  is not computed; only its starting point, its base and its rate are. Interest on claims
+  is not computed; only its starting point, its base and its rate are. Interest runs only on
+  "outstanding claims": payments made after the claim, other than the down payment, are not
+  taken into account, so the base is the claim less an accepted down payment. Interest on claims
   rejected under Art. 67(5), second sentence, is not modelled.
 * Art. 69(2): the checks of the Administrative Commission; the Audit Board's procedures and
   deadlines for notifications under Art. 69(1).
@@ -338,21 +342,11 @@ theorem art64_readings_differ :
     number, rounded down. -/
 def annualAverageCost (expenditure persons : Nat) : Nat := expenditure / persons
 
-/-- Annex IV of the basic Regulation (Art. 27(2)), in the version before 1 November 2026:
-    Belgium, Bulgaria, Czechia, Germany, Greece, Spain, France, Cyprus, Luxembourg, Hungary, the
-    Netherlands, Austria, Poland, Slovenia, Sweden. -/
-def annexIVBefore : List MemberState :=
-  [.BE, .BG, .CZ, .DE, .EL, .ES, .FR, .CY, .LU, .HU, .NL, .AT, .PL, .SI, .SE]
-
-/-- Annex IV of the basic Regulation: the Member States inserted by Regulation (EU) 2026/2359
-    (Annex I, point (4)), from 1 November 2026: Estonia, Latvia, Lithuania, Malta, Portugal,
-    Romania, Slovakia, Finland (and the United Kingdom, which has no `MemberState`
-    counterpart). -/
-def annexIVAdded : List MemberState := [.EE, .LV, .LT, .MT, .PT, .RO, .SK, .FI]
-
-/-- Annex IV of the basic Regulation on date `d`. -/
-def inAnnexIV (d : Date) (s : MemberState) : Bool :=
-  annexIVBefore.contains s || (amendmentApplication ≤ d && annexIVAdded.contains s)
+/-- Art. 64(3): the competent Member State is listed in Annex IV of the basic Regulation on date
+    `d` (`PensionersSickness.annexIV`: 15 Member States until 31 October 2026; Regulation (EU)
+    2026/2359 adds Estonia, Latvia, Lithuania, Malta, Portugal, Romania, Slovakia and Finland
+    from 1 November 2026, and the United Kingdom, which has no `MemberState` counterpart). -/
+def inAnnexIV (d : Date) (s : MemberState) : Bool := (PensionersSickness.annexIV d).contains s
 
 /-- The category of persons covered by a fixed amount (Art. 63(2)). -/
 inductive Category where
