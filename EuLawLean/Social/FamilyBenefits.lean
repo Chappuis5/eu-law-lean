@@ -953,7 +953,7 @@ def annexXBefore : List MemberState :=
   [.BE, .BG, .CZ, .DK, .DE, .EE, .IE, .EL, .ES, .FR, .IT, .CY, .LV, .LT, .LU, .HU, .MT, .NL,
    .AT, .PL, .PT, .SI, .SK, .FI, .SE]
 
-/-- Annex X as amended by Regulation (EU) 2026/2359 (Art. 1, point (8)), from 1 November 2026:
+/-- Annex X as amended by Regulation (EU) 2026/2359 (Annex I, point (8)), from 1 November 2026:
     the Czech and Slovenian entries are deleted and a Romanian entry is inserted. -/
 def annexXFrom : List MemberState :=
   [.BE, .BG, .DK, .DE, .EE, .IE, .EL, .ES, .FR, .IT, .CY, .LV, .LT, .LU, .HU, .MT, .NL, .AT,
