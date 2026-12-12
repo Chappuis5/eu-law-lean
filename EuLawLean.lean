@@ -408,6 +408,10 @@ import EuLawLean.Social.WorkersFreeMovement
 import EuLawLean.Social.WorkersFreeMovementTests
 import EuLawLean.Social.CoordinationPrinciples
 import EuLawLean.Social.CoordinationPrinciplesTests
+import EuLawLean.Social.CoordinationCooperation
+import EuLawLean.Social.CoordinationCooperationTests
+import EuLawLean.Social.CoordinationDefinitions
+import EuLawLean.Social.CoordinationDefinitionsTests
 import EuLawLean.Social.RoadTransportWorkingTime
 import EuLawLean.Social.RoadTransportWorkingTimeTests
 import EuLawLean.Social.SeafarersWorkingTime
