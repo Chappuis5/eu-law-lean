@@ -420,7 +420,8 @@ theorem longTermCare_reformed (r : StayReading) (c : Case) (ha : c.chapterApplie
 /-- Art. 40(1): the absence of insurance against accidents at work in the Member State of
     residence does not take the right away: the sickness institution provides the benefits. -/
 theorem no_insurance_at_place (r : StayReading) (c : Case) (ha : c.chapterApplies = true)
-    (hp : c.place = c.residence) (hc : c.residence ≠ c.competent) (hi : c.insuranceAtPlace = false) :
+    (hp : c.place = c.residence) (hc : c.residence ≠ c.competent)
+    (hi : c.insuranceAtPlace = false) :
     (benefitsInKind r c).map (·.providerBranch) = some .sickness := by
   rw [residence_covered r c ha hp hc]
   simp [Case.onBehalf, hi]
@@ -703,7 +704,8 @@ theorem point_b_first_ignores (g : Aggravation) (s : MemberState) (h : g.second 
     the person receives the first benefit without the aggravation plus that difference. -/
 theorem point_b_total (g : Aggravation) (s : MemberState) (h : g.second = some s)
     (hle : g.secondBefore ≤ g.secondAfter) :
-    total ((aggravationPayments g).map (·.2)) + g.secondBefore = g.firstWithout + g.secondAfter := by
+    total ((aggravationPayments g).map (·.2)) + g.secondBefore =
+      g.firstWithout + g.secondAfter := by
   simp [aggravationPayments, h, total, supplement]
   omega
 
@@ -731,12 +733,13 @@ theorem same_state_point_a (g : Aggravation) (h : g.activityElsewhere = some g.f
 /-! ## Equivalence of earlier or later accidents (Art. 40(3)) -/
 
 /-- Art. 40(3): Art. 5 applies to the competent institution as regards the equivalence of
-    accidents at work and occupational diseases which occurred or were confirmed under the
-    legislation of another Member State, when assessing the degree of incapacity, the right to
-    benefits or their amount, on condition that (a) no compensation is due in respect of an
-    accident at work or occupational disease which had occurred or been confirmed previously
-    under the legislation it applies, and (b) no compensation is due in respect of one which had
-    occurred or been confirmed subsequently, under the legislation of the other Member State. -/
+    accidents at work and occupational diseases which have occurred, or have been confirmed
+    subsequently, under the legislation of another Member State, when assessing the degree of
+    incapacity, the right to benefits or their amount, on condition that (a) no compensation is
+    due in respect of an accident at work or occupational disease which had occurred or been
+    confirmed previously under the legislation it applies, and (b) no compensation is due in
+    respect of one which had occurred or been confirmed subsequently, under the legislation of
+    the other Member State. -/
 def foreignAccidentEquivalent (compensationPrevious compensationSubsequent : Bool) : Bool :=
   !compensationPrevious && !compensationSubsequent
 
