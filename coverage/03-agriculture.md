@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-160 basic acts of the Parliament and Council or of the Council: 5 formalised, 52 partial (a few articles), 103 to do (formalised in Lean: 35.6 %). Articles: 472 of 2,682 covered (17.6 %), 657 partly, in the 57 of 57 modelled acts that have an article list; 0 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
+160 basic acts of the Parliament and Council or of the Council: 15 formalised, 52 partial (a few articles), 93 to do (formalised in Lean: 41.9 %). Articles: 502 of 2,712 covered (18.5 %), 657 partly, in the 67 of 67 modelled acts that have an article list; 10 complete. Cross-references checked, not counted as coverage: 6. Commission acts in this chapter: 2199.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -169,18 +169,18 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 03.60 Products subject to market organisation
 
-31 acts, 26 to do.
+31 acts, 22 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
-| [31976R1512](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1512) | Reg 1512/76 | C | concluding the Agreement in the form of an Exchange of Letters relating to Article 22 of the cooperation... | 03, 11 | 0/0 |  | to do |
+| [31976R1512](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1512) | Reg 1512/76 | C | concluding the Agreement in the form of an Exchange of Letters relating to Article 22 of the cooperation... | 03, 11 | 0/0 | 3/3 | complete: Tunisia: bran and sharps: Community approval, designation of the signatory, entry into force |
 | [31976R1513](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1513) | Reg 1513/76 | C | concerning imports of bran, sharps and other residues derived from the sifting, milling or other working... | 03, 11 | 1/0 |  | to do |
-| [31976R1518](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1518) | Reg 1518/76 | C | concluding the Agreement in the form of an Exchange of Letters relating to Article 21 of the cooperation... | 03, 11 | 0/0 |  | to do |
+| [31976R1518](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1518) | Reg 1518/76 | C | concluding the Agreement in the form of an Exchange of Letters relating to Article 21 of the cooperation... | 03, 11 | 0/0 | 3/3 | complete: Algeria: bran and sharps: Community approval, designation of the signatory, entry into force |
 | [31976R1519](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1519) | Reg 1519/76 | C | concerning imports of bran, sharps and other residues derived from the sifting, milling or other working... | 03, 11 | 2/0 |  | to do |
 | [31976R1520](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1520) | Reg 1520/76 | C | on imports of durum wheat originating in Morocco | 03, 11 | 1/0 |  | to do |
-| [31976R1525](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1525) | Reg 1525/76 | C | concluding the Agreement in the form of an Exchange of Letters relating to Article 23 of the Cooperation... | 03, 11 | 0/0 |  | to do |
+| [31976R1525](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1525) | Reg 1525/76 | C | concluding the Agreement in the form of an Exchange of Letters relating to Article 23 of the Cooperation... | 03, 11 | 0/0 | 3/3 | complete: Morocco: bran and sharps: Community approval, designation of the signatory, entry into force |
 | [31976R1526](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R1526) | Reg 1526/76 | C | concerning imports of bran, sharps and other residues derived from the sifting, milling or other working... | 03, 11 | 2/0 |  | to do |
-| [31977R0482](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R0482) | Reg 482/77 | C | concluding the Agreement in the form of an Exchange of Letters between the European Economic Community and... | 03, 11 | 0/0 |  | to do |
+| [31977R0482](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R0482) | Reg 482/77 | C | concluding the Agreement in the form of an Exchange of Letters between the European Economic Community and... | 03, 11 | 0/0 | 3/3 | complete: Morocco: wine with designation of origin: Community approval, designation of the signatory, entry into force |
 | [31977R1251](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R1251) | Reg 1251/77 | C | concerning imports of bran, sharps and other residues derived from the sifting, milling or other working... | 03, 11 | 2/0 |  | to do |
 | [31982R2099](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R2099) | Reg 2099/82 | C | on the transfer to the Italian intervention agency of skimmed-milk powder held by the intervention... | 03 | 0/0 |  | to do |
 | [31984R2006](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R2006) | Reg 2006/84 | C | providing for direct cooperation between the authorities of the Member States of the European Economic... | 03 | 0/0 |  | to do |
@@ -207,17 +207,17 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 03.80 Agreements with non-member countries
 
-11 acts, 11 to do.
+11 acts, 5 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
 | [31975R2109](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31975R2109) | Reg 2109/75 | C | fixing the date of application of the tariff reductions provided for in Articles 8 and 9 of Protocol 1 to... | 03, 11 | 1/0 |  | to do |
-| [31977R0150](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R0150) | Reg 150/77 | C | concluding the Agreement in the form of an Exchange of Letters relating to Article 9 of Protocol 1 to the... | 03, 11 | 0/0 |  | to do |
-| [31977R2042](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R2042) | Reg 2042/77 | C | on the conclusion of the Agreement between Austria and the European Economic Community concerning certain... | 03, 11 | 3/0 |  | to do |
-| [31978R2457](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31978R2457) | Reg 2457/78 | C | concerning the conclusion of the Agreement in the form of an exchange of letters between the European... | 03, 11 | 1/0 |  | to do |
-| [31984R1243](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R1243) | Reg 1243/84 | C | on the conclusion of an Agreement in the form of an exchange of letters between the European Economic... | 03, 11 | 0/0 |  | to do |
-| [31984R1763](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R1763) | Reg 1763/84 | C | on the conclusion of an Agreement in the form of an Exchange of Letters between the European Economic... | 03, 11 | 0/0 |  | to do |
-| [31984R1764](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R1764) | Reg 1764/84 | C | on the conclusion of an Agreement in the form of an Exchange of Letters between the European Economic... | 03, 11 | 0/0 |  | to do |
+| [31977R0150](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R0150) | Reg 150/77 | C | concluding the Agreement in the form of an Exchange of Letters relating to Article 9 of Protocol 1 to the... | 03, 11 | 0/0 | 3/3 | complete: Israel: tomato concentrates: Community approval, designation of the signatory, entry into force |
+| [31977R2042](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R2042) | Reg 2042/77 | C | on the conclusion of the Agreement between Austria and the European Economic Community concerning certain... | 03, 11 | 3/0 | 3/3 | complete: Austria: certain cheeses under GATT Art. XXVIII: Community approval, designation of the signatory, entry into force |
+| [31978R2457](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31978R2457) | Reg 2457/78 | C | concerning the conclusion of the Agreement in the form of an exchange of letters between the European... | 03, 11 | 1/0 | 3/3 | complete: Tunisia: wines with designation of origin: Community approval, designation of the signatory, entry into force |
+| [31984R1243](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R1243) | Reg 1243/84 | C | on the conclusion of an Agreement in the form of an exchange of letters between the European Economic... | 03, 11 | 0/0 | 3/3 | complete: India: restoration of preferential sugar: Community approval, designation of the signatory, entry into force |
+| [31984R1763](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R1763) | Reg 1763/84 | C | on the conclusion of an Agreement in the form of an Exchange of Letters between the European Economic... | 03, 11 | 0/0 | 3/3 | complete: ACP sugar: accession of Saint Christopher and Nevis to Protocol 7: Community approval, designation of the signatory, entry into force |
+| [31984R1764](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31984R1764) | Reg 1764/84 | C | on the conclusion of an Agreement in the form of an Exchange of Letters between the European Economic... | 03, 11 | 0/0 | 3/3 | complete: ACP sugar: accession of Ivory Coast to Protocol 7: Community approval, designation of the signatory, entry into force |
 | [31993R1108](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31993R1108) | Reg 1108/93 | C | laying down certain provisions for the application of the Bilateral Agreements on agriculture between the... | 03, 11 | 0/0 |  | to do |
 | [31995R1275](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R1275) | Reg 1275/95 | C | on certain procedures for applying the Agreement on free trade and trade related matters between the... | 03, 11 | 1/0 |  | to do |
 | [31995R1276](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R1276) | Reg 1276/95 | C | on certain procedures for applying the Agreement on free trade and trade related matters between the... | 03, 11 | 0/0 |  | to do |

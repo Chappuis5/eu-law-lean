@@ -597,6 +597,8 @@ import EuLawLean.Trade.ChinaTradeTests
 import EuLawLean.Trade.Timeline
 import EuLawLean.Trade.TradeBarriers
 import EuLawLean.Trade.TradeBarriersTests
+import EuLawLean.Trade.Conclusions
+import EuLawLean.Trade.ConclusionsTests
 import EuLawLean.Trade.IcelandSupplement
 import EuLawLean.Trade.IcelandSupplementTests
 import EuLawLean.Transport.AFIR

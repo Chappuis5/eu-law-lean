@@ -2,7 +2,7 @@
 
 [Back to COVERAGE.md](../COVERAGE.md). Generated on 10 December 2026; do not edit by hand.
 
-129 basic acts of the Parliament and Council or of the Council: 12 formalised, 10 partial (a few articles), 107 to do (formalised in Lean: 17.1 %). Articles: 113 of 1,044 covered (10.8 %), 140 partly, in the 22 of 22 modelled acts that have an article list; 10 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 841.
+129 basic acts of the Parliament and Council or of the Council: 18 formalised, 10 partial (a few articles), 101 to do (formalised in Lean: 21.7 %). Articles: 131 of 1,062 covered (12.3 %), 140 partly, in the 28 of 28 modelled acts that have an article list; 16 complete. Cross-references checked, not counted as coverage: 0. Commission acts in this chapter: 841.
 
 Citations: acts/case law. Other chapters: all chapters of the act's directory codes. Articles: articles covered/articles in force (see Methodology in COVERAGE.md); blank when the act has no article list.
 
@@ -78,7 +78,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 02.30 Application of the Common Customs Tariff
 
-49 acts, 47 to do.
+49 acts, 46 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -86,7 +86,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31974R3301](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31974R3301) | Reg 3301/74 | C | on the duty-free importation of goods in small consignments of a non-commercial character within the Community | 02 | 0/0 |  | to do |
 | [31976R0102](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31976R0102) | Reg 102/76 | C | on customs treatment to be applied to certain fishery products originating in Norway | 02, 11 | 0/0 |  | to do |
 | [31977R1694](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R1694) | Reg 1694/77 | C | extending for the sixth time the system of temporary partial suspension of the Common Customs Tariff... | 02 | 0/0 |  | to do |
-| [31980R0680](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R0680) | Reg 680/80 | C | concerning the conclusion of Agreements in the form of exchanges of letters rectifying certain duty-free... | 02, 11 | 0/0 |  | to do |
+| [31980R0680](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R0680) | Reg 680/80 | C | concerning the conclusion of Agreements in the form of exchanges of letters rectifying certain duty-free... | 02, 11 | 0/0 | 3/3 | complete: Finland, Norway and Sweden: rectified United Kingdom duty-free quotas: Community approval, designation of the signatory, entry into force |
 | [31985R3541](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31985R3541) | Reg 3541/85 | C | on the classification of goods under subheading 27.03 A of the Common Customs Tariff | 02 | 0/0 |  | to do |
 | [31995R0992](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R0992) | Reg 992/95 | C | opening and providing for the administration of Community tariff quotas for certain agricultural and... | 02 | 2/1 |  | to do |
 | [31995R2178](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995R2178) | Reg 2178/95 | C | opening and providing for the administration of Community tariff quotas and ceilings for certain... | 02 | 5/0 |  | to do |
@@ -134,7 +134,7 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 
 ## 02.40 Specific customs rules
 
-32 acts, 24 to do.
+32 acts, 19 to do.
 
 | CELEX | Act | By | Short title | Chapters | Citations | Articles | Status |
 |---|---|---|---|---|---:|---|---|
@@ -143,17 +143,17 @@ Citations: acts/case law. Other chapters: all chapters of the act's directory co
 | [31973R3573](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31973R3573) | Reg 3573/73 | C | on the application of Decision No 2/73 of the EEC/Turkey Association Council amending Decision No 5/72 of... | 02 | 0/0 |  | to do |
 | [31975R0900](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31975R0900) | Reg 900/75 | C | concluding the Supplementary Protocol to the Agreement between the European Economic Community and the... | 02, 11 | 0/0 | 3/3 | complete: Swiss supplementary protocol: Community approval, designation and grant of full powers, entry into force |
 | [31975R0901](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31975R0901) | Reg 901/75 | C | concluding the Supplementary Protocol to the Additional Agreement concerning the validity, for the... | 02, 11 | 0/0 | 3/3 | complete: Supplementary protocol to the additional agreement on Swiss treaty coverage of Liechtenstein: Community approval, designation and grant of full powers, entry into force |
-| [31977R1177](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R1177) | Reg 1177/77 | C | on the conclusion of the Agreement between the European Economic Community, the Swiss Confederation and... | 02, 11 | 0/0 |  | to do |
+| [31977R1177](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R1177) | Reg 1177/77 | C | on the conclusion of the Agreement between the European Economic Community, the Swiss Confederation and... | 02, 11 | 0/0 | 3/3 | complete: Switzerland and Austria: extension of Community transit: Community approval, notification by the Council President, entry into force |
 | [31977R1291](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R1291) | Reg 1291/77 | C | on the conclusion of the Agreement in the form of an Exchange of Letters on the amendment of the Agreement... | 02, 11 | 0/1 |  | to do |
-| [31977R3026](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R3026) | Reg 3026/77 | C | on the conclusion of the Supplementary Protocol to the Association Agreement between the European Economic... | 02, 11 | 0/0 |  | to do |
+| [31977R3026](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31977R3026) | Reg 3026/77 | C | on the conclusion of the Supplementary Protocol to the Association Agreement between the European Economic... | 02, 11 | 0/0 | 3/3 | complete: Turkey: supplementary protocol consequent on accession: Community approval, notification by the Council President, entry into force |
 | [31980R3395](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3395) | Reg 3395/80 | C | on the conclusion of the Additional Protocol to the Agreement between the European Economic Community and... | 02, 11 | 0/0 | 3/3 | complete: Iceland additional protocol on Greek accession: Community approval, notification under instrument Art. 12, entry into force |
 | [31980R3396](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3396) | Reg 3396/80 | C | on the conclusion of the Additional Protocol to the Agreement between the European Economic Community and... | 02, 11 | 0/0 | 3/3 | complete: Norway additional protocol on Greek accession: Community approval, notification under instrument Art. 13, entry into force |
 | [31980R3398](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31980R3398) | Reg 3398/80 | C | on the conclusion of the Additional Protocol to the Agreement between the European Economic Community and... | 02, 11 | 0/0 | 3/3 | complete: Swiss additional protocol on Greek accession: Community approval, notification under instrument Art. 12, entry into force |
-| [31981R1492](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31981R1492) | Reg 1492/81 | C | on the conclusion of the Agreement on the text in the Greek language of the Agreement between the European... | 02, 11 | 0/0 |  | to do |
+| [31981R1492](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31981R1492) | Reg 1492/81 | C | on the conclusion of the Agreement on the text in the Greek language of the Agreement between the European... | 02, 11 | 0/0 | 3/3 | complete: Switzerland and Austria: Greek text of the Community transit extension: Community approval, notification by the Council President, entry into force |
 | [31982R0161](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R0161) | Reg 161/82 | C | on the conclusion of the Agreement in the form of an exchange of letters on the amendment of the Agreement... | 02, 11 | 0/0 |  | to do |
-| [31982R2690](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R2690) | Reg 2690/82 | C | on the conclusion of the Agreement in the form of an exchange of letters on the amendment of the Agreement... | 02, 11 | 0/0 |  | to do |
+| [31982R2690](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31982R2690) | Reg 2690/82 | C | on the conclusion of the Agreement in the form of an exchange of letters on the amendment of the Agreement... | 02, 11 | 0/0 | 3/3 | complete: Switzerland: amendment of the Community transit agreement: Community approval, designation of the signatory, entry into force |
 | [31986R1797](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986R1797) | Reg 1797/86 | C | abolishing certain postal fees for customs presentation | 02 | 0/0 |  | to do |
-| [31986R4017](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986R4017) | Reg 4017/86 | C | on the conclusion of the Agreement on the texts in the Spanish and Portuguese languages of the Agreement... | 02 | 0/0 |  | to do |
+| [31986R4017](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31986R4017) | Reg 4017/86 | C | on the conclusion of the Agreement on the texts in the Spanish and Portuguese languages of the Agreement... | 02 | 0/0 | 3/3 | complete: Switzerland and Austria: Spanish and Portuguese texts of the Community transit extension: Community approval, notification by the Council President, entry into force |
 | [31987R3443](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31987R3443) | Reg 3443/87 | C | concerning the conclusion of an Agreement in the form of an Exchange of Letters on the amendment of the... | 02 | 0/0 |  | to do |
 | [31988R1811](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31988R1811) | Reg 1811/88 | C | concerning the application of Decision 1/88 of the EEC- EFTA Joint Committee 'Common transit' amending... | 02 | 0/0 |  | to do |
 | [31989R2011](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31989R2011) | Reg 2011/89 | C | concerning the application of Decision No 1/89 of the EEC-EFTA Joint Committee 'Simplification of... | 02 | 0/0 |  | to do |
