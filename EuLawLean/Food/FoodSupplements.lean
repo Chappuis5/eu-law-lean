@@ -660,4 +660,8 @@ theorem derogation_counterexample :
     compliant ⟨2010, 1, 1⟩ noLimits vanadium = false := by
   decide
 
+/-- Art. 17 of 32002L0046: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art17Addressees : List String := ["Member States"]
+
 end EuLaw.Food.FoodSupplements

@@ -1168,4 +1168,8 @@ theorem modification_termination (t : Nat) (c : Concession) (g : Modification.Gr
 theorem tax_not_termination :
     mayTerminate { groundAtAward := some .taxEstablished } = false := by decide
 
+/-- Art. 55 of 32014L0023: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art55Addressees : List String := ["Member States"]
+
 end EuLaw.Procurement.Concessions

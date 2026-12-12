@@ -773,4 +773,8 @@ theorem bicycle_no_business : compatible .bicycle .businessUse = false := rfl
 
 end TemporaryImportation
 
+/-- Art. 11 of 31983L0182: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art11Addressees : List String := ["Member States"]
+
 end EuLaw.Tax.Exemptions

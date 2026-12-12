@@ -571,7 +571,8 @@ structure IncomePeriod where
     period `[first, last]` of that legislation. -/
 def ownPeriods (competent : MemberState) (first last : Nat) (l : List IncomePeriod) :
     List IncomePeriod :=
-  l.filter fun p => p.state == competent && decide (first ≤ p.period) && decide (p.period ≤ last)
+  l.filter fun p =>
+    p.state == competent && decide (first ≤ p.period) && decide (p.period ≤ last)
 
 /-- Art. 21(2) to (4): the average income, contribution basis or standard income, determined
     exclusively from the periods completed under the competent legislation, also where the

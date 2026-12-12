@@ -814,4 +814,8 @@ theorem threat_exclusion_only_threats (o : NationalOptions) (r : Requester) :
 def decisionWellFormed (statesGrounds notifiedForthwith informsRemedies : Bool) : Bool :=
   statesGrounds && notifiedForthwith && informsRemedies
 
+/-- Art. 21 of 32004L0035: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art21Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.EnvironmentalLiability

@@ -758,4 +758,8 @@ def delegatedActInForce (hol : List Date) (notification today : Date) (urgency e
 /-- Art. 14(1): transposition not later than two years after adoption: 19 October 1994. -/
 def transpositionDeadline : Date := adoptionDate.addMonths 24
 
+/-- Art. 15 of 31992L0085: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art15Addressees : List String := ["Member States"]
+
 end EuLaw.Social.PregnantWorkers

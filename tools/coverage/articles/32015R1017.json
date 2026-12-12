@@ -28,7 +28,9 @@
       "24",
       "25"
     ],
-    "covered": [],
+    "covered": [
+      "25"
+    ],
     "note": "Only the guarantee caps and EIF limit (Art. 11), guarantee fund target and replenishment (Art. 12), investment period and climate target (Art. 9) and Art. 11a dates are modelled",
     "partly": [
       "4",

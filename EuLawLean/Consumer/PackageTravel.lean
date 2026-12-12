@@ -780,4 +780,12 @@ theorem witness :
      inclusivePrice := true },
    ⟨true, true, true⟩, ⟨.fuel, 9000, ⟨2027, 6, 1⟩, true⟩, by decide⟩
 
+/-! ### Art. 30 of 32015L2302: entry into force -/
+
+/-- Art. 30 of 32015L2302: publication in the Official Journal on 11 December 2015. -/
+def art30Publication : EuLaw.Time.Date := ⟨2015, 12, 11⟩
+
+/-- Art. 30 of 32015L2302: entry into force on the twentieth day following its publication, that is 31 December 2015. -/
+def art30EntryIntoForce : EuLaw.Time.Date := ⟨2015, 12, 31⟩
+
 end EuLaw.Consumer.PackageTravel

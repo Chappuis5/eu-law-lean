@@ -754,4 +754,8 @@ theorem large_group_turnover_based :
     legalMax (eur 1000000000) none = eur 50000000 := by
   decide
 
+/-- Art. 35 of 32004L0109: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art35Addressees : List String := ["Member States"]
+
 end EuLaw.Finance.Transparency

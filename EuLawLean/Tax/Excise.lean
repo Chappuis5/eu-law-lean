@@ -1093,4 +1093,24 @@ def exemptUser : ExemptUser → Bool
     passengers travelling to the United Kingdom. -/
 def taxFreeShopExempt (airOrSeaToThird coquellesToUK : Bool) : Bool := airOrSeaToThird || coquellesToUK
 
+/-- Art. 11 of 31992L0084: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art11Addressees : List String := ["Member States"]
+
+/-- Art. 6 of 31995L0060: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art6Addressees : List String := ["Member States"]
+
+/-! ### Art. 31 of 32003L0096: entry into force -/
+
+/-- Art. 31 of 32003L0096: publication in the Official Journal on 31 October 2003. -/
+def art31Publication : EuLaw.Time.Date := ⟨2003, 10, 31⟩
+
+/-- Art. 31 of 32003L0096: entry into force on the day of its publication, that is 31 October 2003. -/
+def art31EntryIntoForce : EuLaw.Time.Date := ⟨2003, 10, 31⟩
+
+/-- Art. 32 of 32003L0096: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art32Addressees : List String := ["Member States"]
+
 end EuLaw.Tax.Excise

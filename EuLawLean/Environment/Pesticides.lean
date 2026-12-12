@@ -902,4 +902,8 @@ def oppositionDeadline (k : Nat) : Date := delegationStart.addMonths (60 * (k + 
 def objectionPeriodEnd (notification : Date) (extended : Bool) : Date :=
   notification.addMonths (if extended then 4 else 2)
 
+/-- Art. 25 of 32009L0128: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art25Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.Pesticides

@@ -951,4 +951,8 @@ def objectionEnd (notified : Date) (extended : Bool) : Date :=
     is expressed; Art. 12b(2): it is repealed after an objection. -/
 def urgentActApplies (objected : Bool) : Bool := !objected
 
+/-- Art. 17 of 31998L0024: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art17Addressees : List String := ["Member States"]
+
 end EuLaw.Social.ChemicalAgents

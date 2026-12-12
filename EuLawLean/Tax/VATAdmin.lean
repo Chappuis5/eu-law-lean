@@ -1261,4 +1261,16 @@ def milestones : List (Date × String) :=
 theorem milestones_sorted :
     (milestones.map (·.1.toDays)).Pairwise (· ≤ ·) := by decide
 
+/-! ### Art. 30 of 32008L0009: entry into force -/
+
+/-- Art. 30 of 32008L0009: publication in the Official Journal on 20 February 2008. -/
+def art30Publication : EuLaw.Time.Date := ⟨2008, 2, 20⟩
+
+/-- Art. 30 of 32008L0009: entry into force on the day of its publication, that is 20 February 2008. -/
+def art30EntryIntoForce : EuLaw.Time.Date := ⟨2008, 2, 20⟩
+
+/-- Art. 31 of 32008L0009: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art31Addressees : List String := ["Member States"]
+
 end EuLaw.Tax.VATAdmin

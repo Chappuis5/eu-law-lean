@@ -995,4 +995,8 @@ def baselineAbove (s : List (Date × Nat)) (v : Nat) : Bool :=
     activity. -/
 def isInput (humanActivity : Bool) : Bool := humanActivity
 
+/-- Art. 14 of 32006L0118: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art14Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.Groundwater

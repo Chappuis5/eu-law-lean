@@ -939,4 +939,8 @@ theorem memberState_after_initial (k : Nat) :
     initialReportDeadline.toDays ≤ (memberStateReportDeadline k).toDays :=
   Date.toDays_le_addMonths initialReportDeadline_valid _
 
+/-- Art. 20 of 32010L0040: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art20Addressees : List String := ["Member States"]
+
 end EuLaw.Transport.IntelligentTransport

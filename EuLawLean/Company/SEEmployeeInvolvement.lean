@@ -920,4 +920,8 @@ def nationalParticipationRulesApply (isSE : Bool) : Bool := !isSE
 theorem c706_noLaterNegotiations :
     subsequentNegotiationsRequired ⟨.holding, false, false, false⟩ = some false := by decide
 
+/-- Art. 17 of 32001L0086: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art17Addressees : List String := ["Member States"]
+
 end EuLaw.Company.SEEmployeeInvolvement

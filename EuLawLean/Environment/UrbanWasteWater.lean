@@ -941,4 +941,8 @@ theorem reduction_only_witness :
     (table1 {} false 20000 .bod5).map (·.meets m) = some true ∧ ¬ (m.concUgL ≤ 25000) := by
   decide
 
+/-- Art. 20 of 31991L0271: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art20Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.UrbanWasteWater

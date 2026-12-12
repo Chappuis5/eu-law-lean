@@ -957,4 +957,8 @@ theorem subrogation_split (claim paid : Nat) (h : paid ≤ claim) :
     paid + residualClaim claim paid = claim := by
   unfold residualClaim; omega
 
+/-- Art. 18 of 31997L0009: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art18Addressees : List String := ["Member States"]
+
 end EuLaw.Finance.InvestorCompensation

@@ -1082,4 +1082,32 @@ theorem dates_in_order :
     entryIntoForce < transpositionDeadline ∧ transpositionDeadline < complianceReport ∧
     complianceReport < evaluation := by decide
 
+/-! ### Art. 20 of 32020R1998: entry into force -/
+
+/-- Art. 20 of 32020R1998: publication in the Official Journal on 7 December 2020. -/
+def art20Publication : EuLaw.Time.Date := ⟨2020, 12, 7⟩
+
+/-- Art. 20 of 32020R1998: entry into force on the day following its publication, that is 8 December 2020. -/
+def art20EntryIntoForce : EuLaw.Time.Date := ⟨2020, 12, 8⟩
+
+/-- Art. 22 of 32024L1226: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art22Addressees : List String := ["Member States"]
+
+/-! ### Art. 19 of 32019R0796: entry into force -/
+
+/-- Art. 19 of 32019R0796: publication in the Official Journal on 17 May 2019. -/
+def art19Publication : EuLaw.Time.Date := ⟨2019, 5, 17⟩
+
+/-- Art. 19 of 32019R0796: entry into force on the day following its publication, that is 18 May 2019. -/
+def art19EntryIntoForce : EuLaw.Time.Date := ⟨2019, 5, 18⟩
+
+/-! ### Art. 18 of 32018R1542: entry into force -/
+
+/-- Art. 18 of 32018R1542: publication in the Official Journal on 16 October 2018. -/
+def art18Publication : EuLaw.Time.Date := ⟨2018, 10, 16⟩
+
+/-- Art. 18 of 32018R1542: entry into force on the day of its publication, that is 16 October 2018. -/
+def art18EntryIntoForce : EuLaw.Time.Date := ⟨2018, 10, 16⟩
+
 end EuLaw.Sanctions.Directive2024_1226

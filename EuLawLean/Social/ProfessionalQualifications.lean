@@ -1032,4 +1032,8 @@ def epcDeemedIssued (hol : List Date) (transmitted : Date) (c : EpcHostCase) (ex
     (decided : Bool) (day : Date) : Bool :=
   !decided && decide (epcHostDeadline hol transmitted c extensions < day.toDays)
 
+/-- Art. 65 of 32005L0036: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art65Addressees : List String := ["Member States"]
+
 end EuLaw.Social.ProfessionalQualifications

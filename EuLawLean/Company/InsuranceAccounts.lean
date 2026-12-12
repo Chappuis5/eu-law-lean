@@ -1699,4 +1699,8 @@ theorem insurer_no_derogation (u : Undertaking) (h : isInsuranceUndertaking u = 
   rw [insurer_isPIE u h]
   exact EuLaw.Company.Accounting.pie_no_derogation s ih dr
 
+/-- Art. 72 of 31991L0674: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art72Addressees : List String := ["Member States"]
+
 end EuLaw.Company.InsuranceAccounts

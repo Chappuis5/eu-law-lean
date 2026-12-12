@@ -1055,4 +1055,8 @@ theorem transitional_lower (c : TransitionalCrew) (t : DeckQualification)
     (h : t.rank ≤ c.held.rank) : transitionalCertificate c t = true := by
   simp [transitionalCertificate, h]
 
+/-- Art. 41 of 32017L2397: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art41Addressees : List String := ["Member States"]
+
 end EuLaw.Transport.InlandNavigationQualifications

@@ -700,4 +700,8 @@ theorem residence_not_required  [DecidableEq S] (c : Case S) (h : c.residence â‰
     c.residence âˆ‰ compensatingStates c false := by
   simp [compensatingStates, h]
 
+/-- Art. 21 of 32004L0080: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art21Addressees : List String := ["Member States"]
+
 end EuLaw.CriminalProcedure.VictimCompensation

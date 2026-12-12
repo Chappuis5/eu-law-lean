@@ -766,4 +766,8 @@ theorem replacement_treated_differently :
     replacementWelder.guaranteed {} ⟨2026, 11, 1⟩ .otherTerm = false := by
   set_option maxRecDepth 100000 in decide
 
+/-- Art. 9 of 31996L0071: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art9Addressees : List String := ["Member States"]
+
 end EuLaw.Social.PostingOfWorkers

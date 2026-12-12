@@ -958,4 +958,8 @@ def Benefit.permitted : Benefit → Bool
 /-- Art. 12: interest is never permitted. -/
 theorem interest_prohibited : Benefit.permitted .interest = false := rfl
 
+/-- Art. 24 of 32009L0110: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art24Addressees : List String := ["Member States"]
+
 end EuLaw.Finance.EMoney

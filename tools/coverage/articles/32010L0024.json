@@ -35,7 +35,8 @@
     ],
     "covered": [
       "2",
-      "30"
+      "30",
+      "31"
     ],
     "note": "Original text 32010L0024; CELLAR records no amending act or corrigendum. Qualitative conditions (foreseeable relevance, disproportionate difficulty, hardship, what national law allows) are Boolean inputs. Assumptions: exactly 5 or 10 years old is not 'more than'; the 10-year cap applies to both contested and payment-plan claims, measured to the initial request; only in-scope claims count toward EUR 1 500. Cases read on CELLAR: C-34/17, C-695/17, C-420/19. A contest pending at the initial request delays the start of the 5 years; claims too old still count toward the EUR 1 500 total.",
     "partly": [

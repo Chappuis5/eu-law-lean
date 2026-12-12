@@ -870,4 +870,8 @@ theorem limitationLawful_five (y n : Nat) (h : limitationLawful y n = true) : 5 
 jointly with a subsidiary or business partner. -/
 def jointAndSeveral (c : Causation) : Bool := c == .jointly
 
+/-- Art. 39 of 32024L1760: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art39Addressees : List String := ["Member States"]
+
 end EuLaw.Company.DueDiligence

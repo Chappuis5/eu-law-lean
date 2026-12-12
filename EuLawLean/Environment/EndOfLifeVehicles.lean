@@ -1000,4 +1000,8 @@ theorem targets_until_2030 :
       targetsForYear 2014 = some .from2006 := by
   decide
 
+/-- Art. 13 of 32000L0053: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art13Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.EndOfLifeVehicles

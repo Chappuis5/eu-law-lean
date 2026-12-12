@@ -1000,4 +1000,8 @@ def annexAmendPublished : Date := ⟨2019, 10, 31⟩
 theorem annexAmend_inForce :
     OfficialJournal.entryIntoForce annexAmendPublished none = ⟨2019, 11, 20⟩ := by decide
 
+/-- Art. 11 of 31989L0656: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art11Addressees : List String := ["Member States"]
+
 end EuLaw.Social.PPEUse

@@ -1087,4 +1087,8 @@ theorem branch_not_before_two_months (hol : List Date) (transmitted day : Date)
   simp only [branchMayCommence, Bool.false_or, decide_eq_false_iff_not]
   omega
 
+/-- Art. 97 of 32014L0065: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art97Addressees : List String := ["Member States"]
+
 end EuLaw.Finance.MiFID

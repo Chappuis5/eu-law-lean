@@ -846,4 +846,8 @@ theorem witness_protected : meetsRequirements witnessDesign ⟨2026, 3, 1⟩ [wi
 theorem witness_late_filing :
     meetsRequirements witnessDesign ⟨2026, 6, 3⟩ [witnessFair] = false := by decide
 
+/-- Art. 21 of 31998L0071: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art21Addressees : List String := ["Member States"]
+
 end EuLaw.IP.Designs

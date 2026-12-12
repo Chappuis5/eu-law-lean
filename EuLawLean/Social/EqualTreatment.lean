@@ -925,4 +925,28 @@ theorem transparency_breach_shifts_burden :
     payBurdenOnEmployer false true false = true ∧ payBurdenOnEmployer false true true = false :=
   ⟨rfl, rfl⟩
 
+/-! ### Art. 20 of 32000L0078: entry into force -/
+
+/-- Art. 20 of 32000L0078: publication in the Official Journal on 2 December 2000. -/
+def art20Publication : EuLaw.Time.Date := ⟨2000, 12, 2⟩
+
+/-- Art. 20 of 32000L0078: entry into force on the day of its publication, that is 2 December 2000. -/
+def art20EntryIntoForce : EuLaw.Time.Date := ⟨2000, 12, 2⟩
+
+/-- Art. 21 of 32000L0078: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art21Addressees : List String := ["Member States"]
+
+/-! ### Art. 36 of 32023L0970: entry into force -/
+
+/-- Art. 36 of 32023L0970: publication in the Official Journal on 17 May 2023. -/
+def art36Publication : EuLaw.Time.Date := ⟨2023, 5, 17⟩
+
+/-- Art. 36 of 32023L0970: entry into force on the twentieth day following its publication, that is 6 June 2023. -/
+def art36EntryIntoForce : EuLaw.Time.Date := ⟨2023, 6, 6⟩
+
+/-- Art. 37 of 32023L0970: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art37Addressees : List String := ["Member States"]
+
 end EuLaw.Social.EqualTreatment

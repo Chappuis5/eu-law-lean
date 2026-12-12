@@ -1140,4 +1140,8 @@ def naturalPersonFixed : Nat := eur 700000
 /-- Art. 33(2)(e)(ii) and (f)(ii): up to twice the profits gained or losses avoided. -/
 def profitMultiple : Nat := 2
 
+/-- Art. 46 of 32016L0097: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art46Addressees : List String := ["Member States"]
+
 end EuLaw.Finance.InsuranceDistribution

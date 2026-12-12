@@ -973,4 +973,8 @@ def authorityReportDue (k : Nat) : Date :=
   else if versionAt ⟨2018 + 4 * k, 7, 9⟩ = .amended2025 then ⟨2018 + 4 * k, 11, 1⟩
   else ⟨2018 + 4 * k, 7, 9⟩
 
+/-- Art. 28 of 32013L0011: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art28Addressees : List String := ["Member States"]
+
 end EuLaw.Consumer.ADR

@@ -130,7 +130,8 @@ def careStay (d a : Date) : Case :=
 -- On 12 December 2026 the former Art. 19(1) applies: no right without a medical ground.
 #guard benefitsInKind (careStay dec2026 dec2026) == none
 -- From 2 November 2028, the new Art. 19(1) covers the need for long-term care.
-#guard benefitsInKind (careStay ⟨2028, 12, 1⟩ ⟨2028, 12, 1⟩) == some ⟨.art19, .AT, .AT, .DE⟩
+#guard benefitsInKind (careStay ⟨2028, 12, 1⟩ ⟨2028, 12, 1⟩)
+  == some ⟨.art19, .AT, .AT, .DE⟩
 -- Art. 87b(5): applied for on 1 June 2028, the former version continues to apply.
 #guard chapterVersion .longTermCare ⟨2028, 12, 1⟩ ⟨2028, 6, 1⟩ == .current
 #guard benefitsInKind (careStay ⟨2028, 12, 1⟩ ⟨2028, 6, 1⟩) == none

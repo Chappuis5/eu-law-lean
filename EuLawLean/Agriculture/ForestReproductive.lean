@@ -1081,4 +1081,8 @@ theorem council_decision_governs (i : ImportCase) (hc : i.councilDecided = true)
     (hn : i.coveredByCouncil = false) : importAllowed i = false := by
   simp [importAllowed, hc, hn]
 
+/-- Art. 31 of 31999L0105: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art31Addressees : List String := ["Member States"]
+
 end EuLaw.Agriculture.ForestReproductive

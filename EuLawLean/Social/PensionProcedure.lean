@@ -40,6 +40,13 @@ This module extends `EuLawLean/Social/SocialSecurity.lean` and reuses its `Membe
    benefit, settlement against the definitive amount, new calculation.
 8. Art. 53(1): national rules on the institution responsible or the scheme applicable use only
    the periods completed under the legislation of the Member State concerned.
+9. Art. 49: the institution authorised to decide on the degree of invalidity where a decision
+   binds the other institutions (Art. 46(3) of the basic Regulation), and each institution's own
+   examination otherwise.
+10. Art. 52: the persons concerned by the measures to accelerate the pension calculation, the
+    institution of the first personal identification number, the advance information.
+11. Art. 94: transitional rules for pensions: double award around the date of entry into force,
+    the higher previous amount kept, reassessment without reduction.
 
 Arithmetic: amounts are natural numbers (for example cents), periods are whole months.
 
@@ -58,9 +65,15 @@ Assumptions (also stated at each definition):
   para. 2, the amount paid before the definitive decision is the higher of the two, not their
   sum.
 
-Not modelled: Art. 45(3) (aggravation of invalidity), Art. 47(2), Art. 49 (degree of
-invalidity), Art. 52 (exchange of identification elements and advance information), Art. 53(2)
-(national coordination of civil servants' schemes), the content of the documents of Art. 46(1),
+* Art. 49(1): the list of legislations included in Annex VII to the basic Regulation is an
+  input (`inAnnexVII`), and so is eligibility under each legislation.
+* Art. 52(1)(b): "sufficiently in advance" has no figure in the text; the lead time is an input.
+* Art. 94: "the date of entry into force of the implementing Regulation in the territory of the
+  Member State concerned" is an input; `entryIntoForce` gives the date of Art. 97, 1 May 2010.
+
+Not modelled: Art. 45(3) (aggravation of invalidity), Art. 47(2), Art. 52(2) (procedures set by
+the Administrative Commission), Art. 53(2) (national coordination of civil servants' schemes),
+the content of the documents of Art. 46(1) and of the medical reports of Art. 49(2),
 the recovery of overpayments (Arts. 72 and 73), Art. 12(1) and (2) and Art. 13 (conversion of
 periods).
 -/
@@ -615,5 +628,151 @@ theorem periodsForNationalRules_le (s : MemberState) (cs : List PensionClaim) :
     · simp only [List.map_cons, total]
       omega
     · omega
+
+/-! ## Degree of invalidity (Art. 49) -/
+
+/-- Art. 49(1), first subparagraph: where Art. 46(3) of the basic Regulation is applicable, the
+    institution authorised in the first place to decide on the degree of invalidity: the contact
+    institution if the legislation it applies is included in Annex VII to the basic Regulation
+    or, failing that, the institution whose legislation is included in that Annex and to whose
+    legislation the claimant was last subject. `subjectTo` is in chronological order. -/
+def firstAuthorised (inAnnexVII : MemberState → Bool) (contact : MemberState)
+    (subjectTo : List MemberState) : Option MemberState :=
+  if inAnnexVII contact then some contact else (subjectTo.filter inAnnexVII).getLast?
+
+/-- Art. 49(1): the institutions to which the matter goes in turn: the institution authorised in
+    the first place; if the eligibility criteria other than the degree of invalidity are not met
+    there, the institution of the last Member State to whose legislation the claimant was subject
+    (second subparagraph); if necessary, that of the Member State to whose legislation the
+    claimant was first subject (third subparagraph). -/
+def referralOrder (inAnnexVII : MemberState → Bool) (contact : MemberState)
+    (subjectTo : List MemberState) : List MemberState :=
+  match firstAuthorised inAnnexVII contact subjectTo with
+  | none => []
+  | some s => s :: (subjectTo.getLast?.toList ++ subjectTo.head?.toList)
+
+/-- Art. 49(1): the only institution authorised to take the decision concerning the degree of
+    invalidity: the first one in the order of referral under whose legislation the conditions
+    for eligibility are met (`eligible`, taking Arts. 6 and 51 of the basic Regulation into
+    account). Its decision is notified without delay to the other institutions concerned. -/
+def decidingInstitution (inAnnexVII eligible : MemberState → Bool) (contact : MemberState)
+    (subjectTo : List MemberState) : Option MemberState :=
+  (referralOrder inAnnexVII contact subjectTo).find? eligible
+
+/-- Art. 49(2): where Art. 46(3) of the basic Regulation is not applicable, each institution may
+    have the claimant examined by a medical doctor or other expert of its choice; it takes into
+    consideration the documents, medical reports and administrative information collected by the
+    institution of any other Member State as if they had been drawn up in its own. -/
+def ownExaminationAllowed (art46_3Applicable : Bool) : Bool := !art46_3Applicable
+
+/-- Art. 49(1): the contact institution decides when its legislation is in Annex VII and the
+    claimant is eligible under it. -/
+theorem contact_decides (inAnnexVII eligible : MemberState → Bool) (contact : MemberState)
+    (l : List MemberState) (ha : inAnnexVII contact = true) (he : eligible contact = true) :
+    decidingInstitution inAnnexVII eligible contact l = some contact := by
+  simp [decidingInstitution, referralOrder, firstAuthorised, ha, he]
+
+/-- Art. 49(1): the decision is never taken by an institution under whose legislation the
+    conditions for eligibility are not met. -/
+theorem deciding_is_eligible (inAnnexVII eligible : MemberState → Bool) (contact s : MemberState)
+    (l : List MemberState) (h : decidingInstitution inAnnexVII eligible contact l = some s) :
+    eligible s = true :=
+  List.find?_some h
+
+/-- Art. 49(1): without any legislation of Annex VII in the career, no institution is authorised
+    to take a binding decision. -/
+theorem no_annexVII_no_decision (eligible : MemberState → Bool) (contact : MemberState)
+    (l : List MemberState) :
+    decidingInstitution (fun _ => false) eligible contact l = none := by
+  have hl : l.filter (fun _ : MemberState => false) = [] :=
+    List.filter_eq_nil_iff.mpr (by simp)
+  have hf : firstAuthorised (fun _ => false) contact l = none := by
+    simp only [firstAuthorised, hl]
+    rfl
+  simp [decidingInstitution, referralOrder, hf]
+
+/-! ## Measures to accelerate the pension calculation (Art. 52) -/
+
+/-- Art. 52(1): the measures concern persons who change from one applicable national legislation
+    to another. -/
+def changedLegislation (subjectTo : List MemberState) : Bool :=
+  decide (2 ≤ (dedup subjectTo).length)
+
+/-- Art. 52(3): the institution in the first Member State where the person is allocated a
+    personal identification number for social security administration should be provided with
+    the information; here the first Member State of the career. -/
+def firstIdentification (subjectTo : List MemberState) : Option MemberState := subjectTo.head?
+
+/-- Art. 52(1)(b): the information on pension entitlements is exchanged, or made available to the
+    person and to the institutions of other Member States, sufficiently in advance of the minimum
+    age for commencing pension rights or before an age determined by national legislation.
+    `leadMonths` stands for "sufficiently in advance"; ages are in months. -/
+def advanceInformationDue (ageMonths minimumAgeMonths leadMonths : Nat) : Bool :=
+  decide (minimumAgeMonths ≤ ageMonths + leadMonths)
+
+/-- Art. 52(1): a career under a single legislation is outside these measures. -/
+theorem single_legislation_outside (s : MemberState) : changedLegislation [s] = false := by
+  simp [changedLegislation, dedup]
+
+/-- Art. 52(1)(b): once due, the advance information stays due as the person grows older. -/
+theorem advanceInformation_mono (a b m l : Nat) (h : a ≤ b)
+    (hd : advanceInformationDue a m l = true) : advanceInformationDue b m l = true := by
+  simp only [advanceInformationDue, decide_eq_true_eq] at hd ⊢
+  omega
+
+/-! ## Transitional provisions relating to pensions (Art. 94) -/
+
+/-- Art. 97, first paragraph: the implementing Regulation entered into force on 1 May 2010. The
+    date "in the territory of the Member State concerned" may be later (States to which the
+    Regulation was extended afterwards); the definitions below take it as an argument. -/
+def entryIntoForce : Date := ⟨2010, 5, 1⟩
+
+/-- Art. 94(1): the claim gives rise to a double award where the contingency arose before the
+    date of entry into force, the claim for pension has not been awarded before that date, and
+    benefits must be granted for a period prior to that date. -/
+def doubleAward (inForce contingency : Date) (awardedBefore benefitsDueBefore : Bool) : Bool :=
+  decide (contingency < inForce) && !awardedBefore && benefitsDueBefore
+
+/-- Art. 94(1): the amount due for a given month under a double award. Before the date of entry
+    into force: in accordance with Regulation (EEC) No 1408/71 or with the agreements in force
+    between the Member States concerned (`previousRules`). From that date: in accordance with the
+    basic Regulation (`basicRegulation`), the person continuing to be entitled to the amount of
+    the previous rules if it is greater. -/
+def transitionalAmount (inForce month : Date) (previousRules basicRegulation : Nat) : Nat :=
+  if month < inForce then previousRules else max previousRules basicRegulation
+
+/-- Art. 94(2): a claim for invalidity, old-age or survivors' benefits submitted from the date of
+    entry into force automatically necessitates the reassessment, in accordance with the basic
+    Regulation, of the benefits awarded for the same contingency before that date. -/
+def reassessmentDue (inForce claimDate : Date) (awardedBeforeForSameContingency : Bool) : Bool :=
+  decide (inForce ≤ claimDate) && awardedBeforeForSameContingency
+
+/-- Art. 94(2): the reassessment may not give rise to any reduction in the amount of the benefit
+    awarded. -/
+def reassessed (awarded underBasicRegulation : Nat) : Nat := max awarded underBasicRegulation
+
+/-- Art. 94(1): the change of Regulation never lowers the pension: for every month the amount is
+    at least that of the previous rules. -/
+theorem transitional_no_loss (inForce month : Date) (o n : Nat) :
+    o ≤ transitionalAmount inForce month o n := by
+  unfold transitionalAmount
+  split
+  · exact Nat.le_refl _
+  · exact Nat.le_max_left _ _
+
+/-- Art. 94(1)(b): from the date of entry into force the person has at least the amount of the
+    basic Regulation. -/
+theorem transitional_new_rules (inForce month : Date) (o n : Nat) (h : ¬ month < inForce) :
+    n ≤ transitionalAmount inForce month o n := by
+  simp only [transitionalAmount, h, ↓reduceIte]
+  exact Nat.le_max_right _ _
+
+/-- Art. 94(1): a claim already awarded before the date does not give rise to a double award. -/
+theorem no_double_award_if_awarded (inForce c : Date) (b : Bool) :
+    doubleAward inForce c true b = false := by
+  simp [doubleAward]
+
+/-- Art. 94(2): no reduction on reassessment. -/
+theorem reassessed_no_reduction (a n : Nat) : a ≤ reassessed a n := Nat.le_max_left _ _
 
 end EuLaw.Social.PensionProcedure

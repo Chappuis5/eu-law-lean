@@ -1159,4 +1159,16 @@ theorem nonvacuous :
       applies .amended2026 ⟨.militaryEquipment, .supplies, 3000000, false, [], false⟩ = true := by
   decide
 
+/-! ### Art. 74 of 32009L0081: entry into force -/
+
+/-- Art. 74 of 32009L0081: publication in the Official Journal on 20 August 2009. -/
+def art74Publication : EuLaw.Time.Date := ⟨2009, 8, 20⟩
+
+/-- Art. 74 of 32009L0081: entry into force on the day following its publication, that is 21 August 2009. -/
+def art74EntryIntoForce : EuLaw.Time.Date := ⟨2009, 8, 21⟩
+
+/-- Art. 75 of 32009L0081: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art75Addressees : List String := ["Member States"]
+
 end EuLaw.Procurement.DefenceProcurement

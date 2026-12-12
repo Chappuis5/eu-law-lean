@@ -1072,4 +1072,8 @@ def reportDue (ia : Option Date) (item : ReportItem) (year : Nat) : Bool :=
 def reportingDeadline (hol : List Date) (year : Nat) : Date :=
   Reg1182_71.periodEndDate hol ⟨year, 12, 31⟩ (.months 18)
 
+/-- Art. 19 of 32019L0904: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art19Addressees : List String := ["Member States"]
+
 end EuLaw.Environment.SingleUsePlastics

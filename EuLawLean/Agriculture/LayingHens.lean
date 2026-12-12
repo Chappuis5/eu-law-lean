@@ -860,4 +860,8 @@ theorem cageRules_art5_iff (d : Date) :
 def stricterNationalRuleAllowed (respectsTreaty commissionInformed : Bool) : Bool :=
   respectsTreaty && commissionInformed
 
+/-- Art. 15 of 31999L0074: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art15Addressees : List String := ["Member States"]
+
 end EuLaw.Agriculture.LayingHens

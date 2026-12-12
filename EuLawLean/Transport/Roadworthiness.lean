@@ -912,4 +912,8 @@ theorem tractor_gap :
     inScope farmTractor ⟨2023, 1, 1⟩ = true ∧ nextTestDue farmTractor none = none := by
   decide
 
+/-- Art. 26 of 32014L0045: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art26Addressees : List String := ["Member States"]
+
 end EuLaw.Transport.Roadworthiness

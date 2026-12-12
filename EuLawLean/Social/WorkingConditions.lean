@@ -1319,4 +1319,8 @@ theorem maritime_exclusions (o : Options) (w : Worker) (h : w.category.maritime 
       w.requires .unpredictableSchedule = false ∧ w.requires .socialSecurity = false := by
   simp [applies, Worker.requires, h, Provision.maritimeExcluded]
 
+/-- Art. 26 of 32019L1152: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art26Addressees : List String := ["Member States"]
+
 end EuLaw.Social.WorkingConditions

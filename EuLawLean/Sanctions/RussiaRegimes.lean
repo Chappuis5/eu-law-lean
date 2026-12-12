@@ -1004,4 +1004,28 @@ theorem entry14_listed_through_amendment :
     entry14Listing.activeOn ⟨2025, 5, 21⟩ reg2642.applicationEnd = true ∧
     entry14Listing.activeOn ⟨2025, 5, 22⟩ reg2642.applicationEnd = true := by decide
 
+/-! ### Art. 18 of 32014R0208: entry into force -/
+
+/-- Art. 18 of 32014R0208: publication in the Official Journal on 6 March 2014. -/
+def art18Publication : EuLaw.Time.Date := ⟨2014, 3, 6⟩
+
+/-- Art. 18 of 32014R0208: entry into force on the day of its publication, that is 6 March 2014. -/
+def art18EntryIntoForce : EuLaw.Time.Date := ⟨2014, 3, 6⟩
+
+/-! ### Art. 16 of 32022R0263: entry into force -/
+
+/-- Art. 16 of 32022R0263: publication in the Official Journal on 23 February 2022. -/
+def art16Publication : EuLaw.Time.Date := ⟨2022, 2, 23⟩
+
+/-- Art. 16 of 32022R0263: entry into force on the day following its publication, that is 24 February 2022. -/
+def art16EntryIntoForce : EuLaw.Time.Date := ⟨2022, 2, 24⟩
+
+/-! ### Art. 11 of 32014R0692: entry into force -/
+
+/-- Art. 11 of 32014R0692: publication in the Official Journal on 24 June 2014. -/
+def art11Publication : EuLaw.Time.Date := ⟨2014, 6, 24⟩
+
+/-- Art. 11 of 32014R0692: entry into force on the day following its publication, that is 25 June 2014. -/
+def art11EntryIntoForce : EuLaw.Time.Date := ⟨2014, 6, 25⟩
+
 end EuLaw.Sanctions.RussiaRegimes

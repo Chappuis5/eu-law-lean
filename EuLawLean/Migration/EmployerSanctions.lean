@@ -347,4 +347,8 @@ def permitPossible (intentional : Bool) (c : Circumstances) : Bool :=
 /-- Art. 13(4): only exploitation or minors open the permit; persistence alone does not. -/
 theorem persistent_no_permit : permitPossible true { persistent := true } = false := rfl
 
+/-- Art. 19 of 32009L0052: the act is addressed to the Member States, which are bound by it;
+    individuals are reached through the national measures. -/
+def art19Addressees : List String := ["Member States"]
+
 end EuLaw.Migration.EmployerSanctions
