@@ -267,6 +267,8 @@ import EuLawLean.Consumer.TextileLabelling
 import EuLawLean.Consumer.TextileLabellingTests
 import EuLawLean.Social.SocialSecurity
 import EuLawLean.Social.SocialSecurityTests
+import EuLawLean.Social.PensionProcedure
+import EuLawLean.Social.PensionProcedureTests
 import EuLawLean.Social.SupplementaryPensions
 import EuLawLean.Social.SupplementaryPensionsTests
 import EuLawLean.Social.Tachographs

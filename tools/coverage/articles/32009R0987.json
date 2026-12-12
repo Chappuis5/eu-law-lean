@@ -104,10 +104,21 @@
       "96",
       "97"
     ],
-    "covered": [],
-    "note": "only Art. 14 (posting, multi-State activity) and the application dates",
+    "covered": [
+      "43",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48",
+      "50",
+      "51"
+    ],
+    "note": "Art. 14 (posting, multi-State activity), the pension procedure of Arts. 43 to 53 (not Arts. 49 and 52) and the application dates",
     "partly": [
+      "12",
       "14",
+      "53",
       "97"
     ],
     "version": "02009R0987-20261101"
