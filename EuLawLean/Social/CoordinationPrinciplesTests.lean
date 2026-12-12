@@ -28,7 +28,8 @@ def frenchInMorocco : Person :=
 def statelessInGermany : Person :=
   { status := .stateless, residence := .memberState .DE, subjectToLegislation := true }
 #guard coveredInOwnRight .statelessAndRefugees statelessInGermany
-#guard !coveredInOwnRight .statelessAndRefugees { statelessInGermany with residence := .thirdCountry }
+#guard !coveredInOwnRight .statelessAndRefugees
+  { statelessInGermany with residence := .thirdCountry }
 
 -- A Moroccan national who worked in Belgium and died there: not covered himself (Regulation
 -- 1231/2010 is not modelled), but his widow, a Belgian national living in Belgium, is covered as
