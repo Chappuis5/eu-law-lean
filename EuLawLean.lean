@@ -1825,3 +1825,5 @@ import EuLawLean.Social.PensionSpecialSchemes
 import EuLawLean.Social.PensionSpecialSchemesTests
 import EuLawLean.Social.Invalidity
 import EuLawLean.Social.InvalidityTests
+import EuLawLean.Environment.WaterReuse
+import EuLawLean.Environment.WaterReuseTests
