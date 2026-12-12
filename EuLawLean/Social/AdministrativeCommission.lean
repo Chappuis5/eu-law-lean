@@ -399,9 +399,12 @@ def adopted (r : QmvReading) (a : Act) (pop : Institutions.MemberState → Nat)
   | .decision, .art16_4TEU => decide (Qmv (ballot pop v))
   | .decision, .art238_2TFEU => decide (ReinforcedQmv (ballot pop v))
 
+/-- When every listed member votes in favour, all of them and all their population are in
+    favour. -/
 theorem yesCount_all (pop : Institutions.MemberState → Nat) (v : Institutions.MemberState → Vote)
     (l : List Institutions.MemberState) (h : l.all (v · == .inFavour) = true) :
-    yesCount (ballotOf pop l v) = l.length ∧ yesPop (ballotOf pop l v) = totalPop (ballotOf pop l v) := by
+    yesCount (ballotOf pop l v) = l.length ∧
+      yesPop (ballotOf pop l v) = totalPop (ballotOf pop l v) := by
   induction l with
   | nil => simp [ballotOf, yesCount, yesPop, totalPop]
   | cons s l ih =>
