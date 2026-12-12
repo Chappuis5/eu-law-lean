@@ -10,11 +10,11 @@
   "modelled_by_kind": {
    "delegated": 13,
    "implementing": 24,
-   "other (mostly pre-Lisbon)": 20
+   "other (mostly pre-Lisbon)": 21
   },
-  "modelled": 57,
+  "modelled": 58,
   "modelled_by_status": {
-   "formalised": 29,
+   "formalised": 30,
    "partial": 28
   },
   "chapters": [
@@ -58,7 +58,7 @@
     "chapter": "05",
     "name": "Freedom of movement for workers and social policy",
     "total": 149,
-    "modelled": 1,
+    "modelled": 2,
     "delegated": 35,
     "implementing": 49,
     "other (mostly pre-Lisbon)": 65
@@ -260,6 +260,16 @@
     "status": "partial",
     "modules": "Competition/TransparencyDirective",
     "title": "Commission Directive 2006/111/EC of 16 November 2006 on the transparency of financial relations between Member States and public undertakings as well as on financial transparency within certain undertakings (Codified version)   (Text with EEA relevance)"
+   },
+   {
+    "celex": "32007R1322",
+    "act": "Reg 1322/2007",
+    "by": "COM",
+    "kind": "other (mostly pre-Lisbon)",
+    "chapter": "05",
+    "status": "formalised",
+    "modules": "Statistics/ESSPROSTransmission",
+    "title": "Commission Regulation (EC) No 1322/2007 of 12 November 2007 implementing Regulation (EC) No 458/2007 of the European Parliament and of the Council of the European system of integrated social protection statistics (ESSPROS) as regards the appropriate formats for transmission, results to be transmitted and criteria for measuring quality for the ESSPROS core system and the module on pension beneficiaries"
    },
    {
     "celex": "32008L0063",
@@ -767,10 +777,10 @@
   "TEU": {
    "total": 55,
    "source": "Treaty on European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 55",
-   "cited": 14,
-   "share": "25.5 %",
-   "modelled": 10,
-   "modelled_share": "18.2 %",
+   "cited": 15,
+   "share": "27.3 %",
+   "modelled": 11,
+   "modelled_share": "20.0 %",
    "out_of_range": [],
    "articles": {
     "2": [
@@ -813,6 +823,8 @@
      "EuLawLean/Programmes/EuroHPC.lean",
      "EuLawLean/Programmes/SpaceProgramme.lean",
      "EuLawLean/Programmes/SpaceProgrammeTests.lean",
+     "EuLawLean/Social/AdministrativeCommission.lean",
+     "EuLawLean/Social/AdministrativeCommissionTests.lean",
      "EuLawLean/Trade/AntiCoercion.lean"
     ],
     "21": [
@@ -836,6 +848,9 @@
     ],
     "48": [
      "EuLawLean/Institutions/Voting.lean"
+    ],
+    "50": [
+     "EuLawLean/Social/BrexitContingency.lean"
     ]
    },
    "files": [
@@ -866,6 +881,9 @@
     "EuLawLean/Programmes/SpaceProgrammeTests.lean",
     "EuLawLean/Sanctions/Thematic.lean",
     "EuLawLean/Security/DefenceTransfers.lean",
+    "EuLawLean/Social/AdministrativeCommission.lean",
+    "EuLawLean/Social/AdministrativeCommissionTests.lean",
+    "EuLawLean/Social/BrexitContingency.lean",
     "EuLawLean/Trade/AntiCoercion.lean",
     "EuLawLean/Transport/CrossBorderTrafficOffences.lean"
    ]
@@ -873,10 +891,10 @@
   "TFEU": {
    "total": 358,
    "source": "Treaty on the Functioning of the European Union, consolidated version (OJ C 202, 7.6.2016): Arts. 1 to 358",
-   "cited": 121,
-   "share": "33.8 %",
-   "modelled": 99,
-   "modelled_share": "27.7 %",
+   "cited": 122,
+   "share": "34.1 %",
+   "modelled": 100,
+   "modelled_share": "27.9 %",
    "out_of_range": [],
    "articles": {
     "1": [
@@ -1323,6 +1341,8 @@
      "EuLawLean/Institutions/Tests.lean",
      "EuLawLean/Institutions/Theorems.lean",
      "EuLawLean/Institutions/Voting.lean",
+     "EuLawLean/Social/AdministrativeCommission.lean",
+     "EuLawLean/Social/AdministrativeCommissionTests.lean",
      "EuLawLean/Trade/AntiCoercion.lean"
     ],
     "239": [
@@ -1394,6 +1414,9 @@
     "332": [
      "EuLawLean/Budget/MFF.lean",
      "EuLawLean/Economy/MFF2014.lean"
+    ],
+    "342": [
+     "EuLawLean/Social/CoordinationCooperation.lean"
     ],
     "346": [
      "EuLawLean/InternalMarket/ATEX.lean",
@@ -1580,6 +1603,9 @@
     "EuLawLean/Sanctions/RussiaRegimes.lean",
     "EuLawLean/Security/Europol.lean",
     "EuLawLean/Security/SAFE.lean",
+    "EuLawLean/Social/AdministrativeCommission.lean",
+    "EuLawLean/Social/AdministrativeCommissionTests.lean",
+    "EuLawLean/Social/CoordinationCooperation.lean",
     "EuLawLean/Social/EURES.lean",
     "EuLawLean/Social/EqualTreatment.lean",
     "EuLawLean/Social/FixedTermWork.lean",
@@ -1928,13 +1954,13 @@
   }
  },
  "case_law": {
-  "distinct": 1122,
+  "distinct": 1137,
   "by_court": {
-   "Court of Justice": 1094,
+   "Court of Justice": 1109,
    "General Court": 26,
    "Civil Service Tribunal": 2
   },
-  "files": 631,
+  "files": 638,
   "cases": {
    "120/73": [
     "EuLawLean/Competition/StateAidProcedure.lean"
@@ -1957,6 +1983,9 @@
    "163/78": [
     "EuLawLean/InternalMarket/AerosolDispensers.lean",
     "EuLawLean/InternalMarket/AerosolDispensersTests.lean"
+   ],
+   "98/80": [
+    "EuLawLean/Social/AdministrativeCommission.lean"
    ],
    "150/80": [
     "EuLawLean/CivilJustice/Jurisdiction.lean",
@@ -2045,12 +2074,18 @@
    "C-340/89": [
     "EuLawLean/Social/ProfessionalQualifications.lean"
    ],
+   "C-45/90": [
+    "EuLawLean/Social/ImplementingFinalProvisions.lean"
+   ],
    "C-9/91": [
     "EuLawLean/Social/EqualTreatmentSocialSecurity.lean",
     "EuLawLean/Social/EqualTreatmentSocialSecurityTests.lean"
    ],
    "C-92/91": [
     "EuLawLean/Competition/TerminalEquipment.lean"
+   ],
+   "C-428/92": [
+    "EuLawLean/Social/CoordinationCooperation.lean"
    ],
    "C-68/93": [
     "EuLawLean/CivilJustice/Jurisdiction.lean",
@@ -2112,6 +2147,9 @@
    ],
    "C-129/96": [
     "EuLawLean/Environment/Waste.lean"
+   ],
+   "C-397/96": [
+    "EuLawLean/Social/CoordinationCooperation.lean"
    ],
    "C-402/96": [
     "EuLawLean/Company/EEIG.lean",
@@ -2227,6 +2265,9 @@
    ],
    "C-206/99": [
     "EuLawLean/Tax/OldIndirect.lean"
+   ],
+   "C-215/99": [
+    "EuLawLean/Social/FamilyBenefits.lean"
    ],
    "C-258/99": [
     "EuLawLean/IP/PlantProtectionSPC.lean",
@@ -2520,6 +2561,9 @@
    "C-506/04": [
     "EuLawLean/InternalMarket/LawyersEstablishment.lean",
     "EuLawLean/InternalMarket/LawyersEstablishmentTests.lean"
+   ],
+   "C-2/05": [
+    "EuLawLean/Social/ImplementingGeneralProvisions.lean"
    ],
    "C-13/05": [
     "EuLawLean/Social/EqualTreatmentTests.lean"
@@ -3410,6 +3454,10 @@
    "C-314/12": [
     "EuLawLean/Copyright/InfoSoc.lean"
    ],
+   "C-347/12": [
+    "EuLawLean/Social/FamilyBenefits.lean",
+    "EuLawLean/Social/FamilyBenefitsTests.lean"
+   ],
    "C-355/12": [
     "EuLawLean/Copyright/InfoSoc.lean",
     "EuLawLean/Copyright/InfoSocTests.lean"
@@ -3504,6 +3552,10 @@
    "C-201/13": [
     "EuLawLean/Copyright/InfoSoc.lean",
     "EuLawLean/Copyright/InfoSocTests.lean"
+   ],
+   "C-255/13": [
+    "EuLawLean/Social/ImplementingGeneralProvisions.lean",
+    "EuLawLean/Social/ImplementingGeneralProvisionsTests.lean"
    ],
    "C-268/13": [
     "EuLawLean/Social/SicknessBenefits.lean",
@@ -4016,6 +4068,9 @@
     "EuLawLean/Copyright/InfoSoc.lean",
     "EuLawLean/Copyright/InfoSocTests.lean"
    ],
+   "C-620/15": [
+    "EuLawLean/Social/ImplementingGeneralProvisions.lean"
+   ],
    "C-626/15": [
     "EuLawLean/Fisheries/CCAMLR.lean"
    ],
@@ -4152,6 +4207,9 @@
    "C-347/16": [
     "EuLawLean/Energy/CACM.lean"
    ],
+   "C-359/16": [
+    "EuLawLean/Social/ImplementingGeneralProvisions.lean"
+   ],
    "C-372/16": [
     "EuLawLean/CivilJustice/RomeIII.lean",
     "EuLawLean/CivilJustice/RomeIIITests.lean"
@@ -4186,6 +4244,9 @@
    ],
    "C-504/16": [
     "EuLawLean/Tax/DirectTax.lean"
+   ],
+   "C-527/16": [
+    "EuLawLean/Social/ImplementingGeneralProvisions.lean"
    ],
    "C-528/16": [
     "EuLawLean/Agriculture/VarietiesCatalogue.lean",
@@ -4296,6 +4357,9 @@
     "EuLawLean/Company/LatePayment.lean",
     "EuLawLean/Company/LatePaymentTests.lean"
    ],
+   "C-322/17": [
+    "EuLawLean/Social/FamilyBenefits.lean"
+   ],
    "C-323/17": [
     "EuLawLean/Environment/Natura2000.lean"
    ],
@@ -4306,6 +4370,9 @@
    "C-339/17": [
     "EuLawLean/Consumer/TextileLabelling.lean",
     "EuLawLean/Consumer/TextileLabellingTests.lean"
+   ],
+   "C-370/17": [
+    "EuLawLean/Social/ImplementingGeneralProvisions.lean"
    ],
    "C-389/17": [
     "EuLawLean/Finance/EMoney.lean"
@@ -4419,6 +4486,12 @@
     "EuLawLean/Consumer/GeoBlockingTests.lean",
     "EuLawLean/Finance/SEPA.lean",
     "EuLawLean/Finance/SEPATests.lean"
+   ],
+   "C-32/18": [
+    "EuLawLean/Social/FamilyBenefits.lean"
+   ],
+   "C-37/18": [
+    "EuLawLean/Social/ImplementingGeneralProvisions.lean"
    ],
    "C-41/18": [
     "EuLawLean/Procurement/Exclusion.lean"
@@ -6502,6 +6575,15 @@
     "C-480/06",
     "C-51/15"
    ],
+   "EuLawLean/Social/ImplementingGeneralProvisions.lean": [
+    "C-2/05",
+    "C-255/13",
+    "C-359/16",
+    "C-37/18",
+    "C-370/17",
+    "C-527/16",
+    "C-620/15"
+   ],
    "EuLawLean/Tax/Exemptions.lean": [
     "C-242/05",
     "C-302/12",
@@ -7081,6 +7163,12 @@
     "C-392/21",
     "C-455/00",
     "C-74/95"
+   ],
+   "EuLawLean/Social/FamilyBenefits.lean": [
+    "C-215/99",
+    "C-32/18",
+    "C-322/17",
+    "C-347/12"
    ],
    "EuLawLean/Social/OccupationalSafetyTests.lean": [
     "C-303/98",
@@ -7943,6 +8031,10 @@
     "C-72/11",
     "T-150/26"
    ],
+   "EuLawLean/Social/CoordinationCooperation.lean": [
+    "C-397/96",
+    "C-428/92"
+   ],
    "EuLawLean/Social/FixedTermWork.lean": [
     "C-212/04",
     "C-268/06"
@@ -8736,6 +8828,9 @@
    "EuLawLean/Security/EuropolTests.lean": [
     "C-755/21"
    ],
+   "EuLawLean/Social/AdministrativeCommission.lean": [
+    "98/80"
+   ],
    "EuLawLean/Social/BiologicalAgents.lean": [
     "C-219/24"
    ],
@@ -8751,11 +8846,20 @@
    "EuLawLean/Social/EuropeanWorksCouncilsTests.lean": [
     "C-62/99"
    ],
+   "EuLawLean/Social/FamilyBenefitsTests.lean": [
+    "C-347/12"
+   ],
    "EuLawLean/Social/GenderEqualityTests.lean": [
     "109/88"
    ],
    "EuLawLean/Social/GenderGoodsServicesTests.lean": [
     "C-236/09"
+   ],
+   "EuLawLean/Social/ImplementingFinalProvisions.lean": [
+    "C-45/90"
+   ],
+   "EuLawLean/Social/ImplementingGeneralProvisionsTests.lean": [
+    "C-255/13"
    ],
    "EuLawLean/Social/InlandWaterwaysWorkingTime.lean": [
     "C-55/18"
@@ -9579,6 +9683,10 @@
     "EuLawLean/Migration/Passports.lean",
     "EuLawLean/Migration/PassportsTests.lean"
    ],
+   "C-347/12": [
+    "EuLawLean/Social/FamilyBenefits.lean",
+    "EuLawLean/Social/FamilyBenefitsTests.lean"
+   ],
    "C-355/12": [
     "EuLawLean/Copyright/InfoSoc.lean",
     "EuLawLean/Copyright/InfoSocTests.lean"
@@ -9622,6 +9730,10 @@
    "C-201/13": [
     "EuLawLean/Copyright/InfoSoc.lean",
     "EuLawLean/Copyright/InfoSocTests.lean"
+   ],
+   "C-255/13": [
+    "EuLawLean/Social/ImplementingGeneralProvisions.lean",
+    "EuLawLean/Social/ImplementingGeneralProvisionsTests.lean"
    ],
    "C-268/13": [
     "EuLawLean/Social/SicknessBenefits.lean",
