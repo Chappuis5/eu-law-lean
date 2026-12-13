@@ -1873,3 +1873,7 @@ import EuLawLean.Social.Invalidity
 import EuLawLean.Social.InvalidityTests
 import EuLawLean.Environment.WaterReuse
 import EuLawLean.Environment.WaterReuseTests
+import EuLawLean.Transport.LicenceValidity
+import EuLawLean.Transport.LicenceValidityTests
+import EuLawLean.Transport.AccompaniedDriving
+import EuLawLean.Transport.AccompaniedDrivingTests
